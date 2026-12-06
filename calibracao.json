@@ -1,0 +1,515 @@
+{
+ "gerado": "2026-12-02",
+ "ligas": {
+  "arg": {
+   "beta_bruto": 0.053,
+   "ep": 0.008,
+   "n_trocas": 1153,
+   "competicao": 0,
+   "palpite_ln_f": -0.053,
+   "ln_f_novo": -0.053,
+   "beta_final": 0.053
+  },
+  "aus": {
+   "beta_bruto": 0.293,
+   "ep": 0.025,
+   "n_trocas": 146,
+   "competicao": 0,
+   "palpite_ln_f": -0.294,
+   "ln_f_novo": -0.293,
+   "beta_final": 0.293
+  },
+  "aut": {
+   "beta_bruto": 0.124,
+   "ep": 0.014,
+   "n_trocas": 359,
+   "competicao": 0,
+   "palpite_ln_f": -0.125,
+   "ln_f_novo": -0.124,
+   "beta_final": 0.124
+  },
+  "bel": {
+   "beta_bruto": 0.064,
+   "ep": 0.01,
+   "n_trocas": 725,
+   "competicao": 0,
+   "palpite_ln_f": -0.065,
+   "ln_f_novo": -0.064,
+   "beta_final": 0.064
+  },
+  "bra": {
+   "beta_bruto": 0.0,
+   "ep": 0.0,
+   "n_trocas": 1219,
+   "competicao": 0,
+   "palpite_ln_f": 0.0,
+   "ln_f_novo": -0.0,
+   "beta_final": 0.0
+  },
+  "bra2": {
+   "beta_bruto": 0.086,
+   "ep": 0.007,
+   "n_trocas": 677,
+   "competicao": 0,
+   "palpite_ln_f": -0.086,
+   "ln_f_novo": -0.086,
+   "beta_final": 0.086
+  },
+  "chi": {
+   "beta_bruto": 0.139,
+   "ep": 0.009,
+   "n_trocas": 571,
+   "competicao": 0,
+   "palpite_ln_f": -0.139,
+   "ln_f_novo": -0.139,
+   "beta_final": 0.139
+  },
+  "chn": {
+   "beta_bruto": 0.347,
+   "ep": 0.019,
+   "n_trocas": 177,
+   "competicao": 0,
+   "palpite_ln_f": -0.347,
+   "ln_f_novo": -0.347,
+   "beta_final": 0.347
+  },
+  "col": {
+   "beta_bruto": 0.106,
+   "ep": 0.009,
+   "n_trocas": 645,
+   "competicao": 0,
+   "palpite_ln_f": -0.106,
+   "ln_f_novo": -0.106,
+   "beta_final": 0.106
+  },
+  "cze": {
+   "beta_bruto": 0.151,
+   "ep": 0.018,
+   "n_trocas": 293,
+   "competicao": 0,
+   "palpite_ln_f": -0.152,
+   "ln_f_novo": -0.151,
+   "beta_final": 0.151
+  },
+  "egy": {
+   "beta_bruto": 0.062,
+   "ep": 0.034,
+   "n_trocas": 43,
+   "competicao": 0,
+   "palpite_ln_f": -0.062,
+   "ln_f_novo": -0.062,
+   "beta_final": 0.062
+  },
+  "eng": {
+   "beta_bruto": -0.156,
+   "ep": 0.008,
+   "n_trocas": 890,
+   "competicao": 0,
+   "palpite_ln_f": 0.156,
+   "ln_f_novo": 0.156,
+   "beta_final": -0.156
+  },
+  "eng2": {
+   "beta_bruto": 0.011,
+   "ep": 0.01,
+   "n_trocas": 715,
+   "competicao": 0,
+   "palpite_ln_f": -0.011,
+   "ln_f_novo": -0.011,
+   "beta_final": 0.011
+  },
+  "equ": {
+   "beta_bruto": 0.121,
+   "ep": 0.012,
+   "n_trocas": 448,
+   "competicao": 0,
+   "palpite_ln_f": -0.122,
+   "ln_f_novo": -0.121,
+   "beta_final": 0.121
+  },
+  "esp": {
+   "beta_bruto": -0.089,
+   "ep": 0.01,
+   "n_trocas": 951,
+   "competicao": 0,
+   "palpite_ln_f": 0.089,
+   "ln_f_novo": 0.089,
+   "beta_final": -0.089
+  },
+  "esp2": {
+   "beta_bruto": 0.039,
+   "ep": 0.011,
+   "n_trocas": 644,
+   "competicao": 0,
+   "palpite_ln_f": -0.039,
+   "ln_f_novo": -0.039,
+   "beta_final": 0.039
+  },
+  "fra": {
+   "beta_bruto": -0.026,
+   "ep": 0.008,
+   "n_trocas": 827,
+   "competicao": 0,
+   "palpite_ln_f": 0.026,
+   "ln_f_novo": 0.026,
+   "beta_final": -0.026
+  },
+  "ger": {
+   "beta_bruto": -0.061,
+   "ep": 0.011,
+   "n_trocas": 841,
+   "competicao": 0,
+   "palpite_ln_f": 0.061,
+   "ln_f_novo": 0.061,
+   "beta_final": -0.061
+  },
+  "ger2": {
+   "beta_bruto": 0.076,
+   "ep": 0.014,
+   "n_trocas": 519,
+   "competicao": 0,
+   "palpite_ln_f": -0.077,
+   "ln_f_novo": -0.076,
+   "beta_final": 0.076
+  },
+  "gre": {
+   "beta_bruto": 0.07,
+   "ep": 0.01,
+   "n_trocas": 513,
+   "competicao": 0,
+   "palpite_ln_f": -0.07,
+   "ln_f_novo": -0.07,
+   "beta_final": 0.07
+  },
+  "ita": {
+   "beta_bruto": -0.067,
+   "ep": 0.009,
+   "n_trocas": 944,
+   "competicao": 0,
+   "palpite_ln_f": 0.067,
+   "ln_f_novo": 0.067,
+   "beta_final": -0.067
+  },
+  "ita2": {
+   "beta_bruto": 0.065,
+   "ep": 0.011,
+   "n_trocas": 436,
+   "competicao": 0,
+   "palpite_ln_f": -0.065,
+   "ln_f_novo": -0.065,
+   "beta_final": 0.065
+  },
+  "jpn": {
+   "beta_bruto": 0.126,
+   "ep": 0.015,
+   "n_trocas": 227,
+   "competicao": 0,
+   "palpite_ln_f": -0.126,
+   "ln_f_novo": -0.126,
+   "beta_final": 0.126
+  },
+  "kor": {
+   "beta_bruto": 0.178,
+   "ep": 0.02,
+   "n_trocas": 139,
+   "competicao": 0,
+   "palpite_ln_f": -0.178,
+   "ln_f_novo": -0.178,
+   "beta_final": 0.178
+  },
+  "ksa": {
+   "beta_bruto": 0.076,
+   "ep": 0.014,
+   "n_trocas": 424,
+   "competicao": 0,
+   "palpite_ln_f": -0.076,
+   "ln_f_novo": -0.076,
+   "beta_final": 0.076
+  },
+  "lib": {
+   "beta_bruto": 0.04,
+   "ep": 0.006,
+   "n_trocas": 2297,
+   "competicao": 1,
+   "palpite_ln_f": -0.04,
+   "ln_f_novo": -0.04,
+   "beta_final": 0.04
+  },
+  "mar": {
+   "beta_bruto": 0.164,
+   "ep": 0.039,
+   "n_trocas": 63,
+   "competicao": 0,
+   "palpite_ln_f": -0.165,
+   "ln_f_novo": -0.164,
+   "beta_final": 0.164
+  },
+  "mls": {
+   "beta_bruto": 0.093,
+   "ep": 0.011,
+   "n_trocas": 677,
+   "competicao": 0,
+   "palpite_ln_f": -0.093,
+   "ln_f_novo": -0.093,
+   "beta_final": 0.093
+  },
+  "mxa": {
+   "beta_bruto": 0.019,
+   "ep": 0.01,
+   "n_trocas": 472,
+   "competicao": 0,
+   "palpite_ln_f": -0.019,
+   "ln_f_novo": -0.019,
+   "beta_final": 0.019
+  },
+  "ned": {
+   "beta_bruto": 0.085,
+   "ep": 0.011,
+   "n_trocas": 854,
+   "competicao": 0,
+   "palpite_ln_f": -0.086,
+   "ln_f_novo": -0.085,
+   "beta_final": 0.085
+  },
+  "ned2": {
+   "beta_bruto": 0.245,
+   "ep": 0.014,
+   "n_trocas": 539,
+   "competicao": 0,
+   "palpite_ln_f": -0.245,
+   "ln_f_novo": -0.245,
+   "beta_final": 0.245
+  },
+  "par": {
+   "beta_bruto": 0.134,
+   "ep": 0.018,
+   "n_trocas": 308,
+   "competicao": 0,
+   "palpite_ln_f": -0.135,
+   "ln_f_novo": -0.134,
+   "beta_final": 0.134
+  },
+  "per": {
+   "beta_bruto": 0.171,
+   "ep": 0.013,
+   "n_trocas": 502,
+   "competicao": 0,
+   "palpite_ln_f": -0.171,
+   "ln_f_novo": -0.171,
+   "beta_final": 0.171
+  },
+  "por": {
+   "beta_bruto": 0.046,
+   "ep": 0.011,
+   "n_trocas": 728,
+   "competicao": 0,
+   "palpite_ln_f": -0.046,
+   "ln_f_novo": -0.046,
+   "beta_final": 0.046
+  },
+  "rsa": {
+   "beta_bruto": 0.183,
+   "ep": 0.036,
+   "n_trocas": 37,
+   "competicao": 0,
+   "palpite_ln_f": -0.184,
+   "ln_f_novo": -0.183,
+   "beta_final": 0.183
+  },
+  "sco": {
+   "beta_bruto": 0.156,
+   "ep": 0.016,
+   "n_trocas": 351,
+   "competicao": 0,
+   "palpite_ln_f": -0.156,
+   "ln_f_novo": -0.156,
+   "beta_final": 0.156
+  },
+  "sui": {
+   "beta_bruto": 0.105,
+   "ep": 0.01,
+   "n_trocas": 440,
+   "competicao": 0,
+   "palpite_ln_f": -0.106,
+   "ln_f_novo": -0.105,
+   "beta_final": 0.105
+  },
+  "sul": {
+   "beta_bruto": 0.105,
+   "ep": 0.007,
+   "n_trocas": 3310,
+   "competicao": 1,
+   "palpite_ln_f": -0.105,
+   "ln_f_novo": -0.105,
+   "beta_final": 0.105
+  },
+  "tur": {
+   "beta_bruto": 0.028,
+   "ep": 0.011,
+   "n_trocas": 751,
+   "competicao": 0,
+   "palpite_ln_f": -0.028,
+   "ln_f_novo": -0.028,
+   "beta_final": 0.028
+  },
+  "ucl": {
+   "beta_bruto": -0.149,
+   "ep": 0.009,
+   "n_trocas": 2181,
+   "competicao": 1,
+   "palpite_ln_f": 0.149,
+   "ln_f_novo": 0.149,
+   "beta_final": -0.149
+  },
+  "uecl": {
+   "beta_bruto": 0.058,
+   "ep": 0.008,
+   "n_trocas": 2575,
+   "competicao": 1,
+   "palpite_ln_f": -0.058,
+   "ln_f_novo": -0.058,
+   "beta_final": 0.058
+  },
+  "uel": {
+   "beta_bruto": -0.042,
+   "ep": 0.009,
+   "n_trocas": 2985,
+   "competicao": 1,
+   "palpite_ln_f": 0.042,
+   "ln_f_novo": 0.042,
+   "beta_final": -0.042
+  },
+  "uru": {
+   "beta_bruto": 0.214,
+   "ep": 0.013,
+   "n_trocas": 522,
+   "competicao": 0,
+   "palpite_ln_f": -0.215,
+   "ln_f_novo": -0.214,
+   "beta_final": 0.214
+  },
+  "ven": {
+   "beta_bruto": 0.213,
+   "ep": 0.012,
+   "n_trocas": 378,
+   "competicao": 0,
+   "palpite_ln_f": -0.213,
+   "ln_f_novo": -0.213,
+   "beta_final": 0.213
+  }
+ },
+ "m0": 1100,
+ "mu_pos": {
+  "D": 6.791,
+  "F": 6.804,
+  "G": 6.919,
+  "M": 6.828
+ },
+ "cv_ligas": {
+  "mae": {
+   "sem ajuste": 0.2181110221521403,
+   "calibração anterior": 0.1843933027328277,
+   "calibrado": 0.18500914599779156
+  },
+  "n": 8323
+ },
+ "n_movers": 12267,
+ "n_celulas": 101495,
+ "n_jogadores_painel": 30404,
+ "celulas_comp_com_liga": 15133,
+ "projecao": {
+  "teste_cronologico": {
+   "repetir a nota anterior": {
+    "mae": 0.18558232479943215,
+    "rmse": 0.23907274066613005,
+    "n": 6612
+   },
+   "encolhimento simples": {
+    "mae": 0.1806715021570563,
+    "rmse": 0.22962337834472052,
+    "n": 6612
+   },
+   "ridge sem contexto de troca": {
+    "mae": 0.184691469938204,
+    "rmse": 0.23308482858353818,
+    "n": 6612
+   },
+   "ridge com contexto de troca": {
+    "mae": 0.17041829460901353,
+    "rmse": 0.21800215048881935,
+    "n": 6612
+   },
+   "lightgbm com contexto": {
+    "mae": 0.17063064075279769,
+    "rmse": 0.21788870736508387,
+    "n": 6612
+   }
+  },
+  "so_quem_trocou_de_clube": {
+   "repetir a nota anterior": {
+    "mae": 0.18977411428113505,
+    "rmse": 0.24389974589295632,
+    "n": 2550
+   },
+   "encolhimento simples": {
+    "mae": 0.18363053620545938,
+    "rmse": 0.2303010993900651,
+    "n": 2550
+   },
+   "ridge sem contexto de troca": {
+    "mae": 0.18911934219569523,
+    "rmse": 0.23551798852348912,
+    "n": 2550
+   },
+   "ridge com contexto de troca": {
+    "mae": 0.17272413719363058,
+    "rmse": 0.2199949005109322,
+    "n": 2550
+   },
+   "lightgbm com contexto": {
+    "mae": 0.1761673701332233,
+    "rmse": 0.22204033936464382,
+    "n": 2550
+   }
+  },
+  "coef": {
+   "dev": 0.9971604067070347,
+   "idade": -0.0016830420888054962,
+   "idade2": -2.5894250051989516e-06,
+   "pos_G": -0.011442031107072584,
+   "pos_D": -0.018539459802058848,
+   "pos_F": -0.01133209568716321,
+   "trocou": 0.04355370300623908,
+   "dbeta": 0.37428306646102283,
+   "troc_clube": -0.04137153673321299,
+   "dclube": 0.47091161773257206
+  },
+  "intercepto": 0.03723804727542436,
+  "ep_por_minutos": [
+   [
+    450,
+    900,
+    0.19369182741183633
+   ],
+   [
+    900,
+    1500,
+    0.18874190173404823
+   ],
+   [
+    1500,
+    2200,
+    0.18415940580775353
+   ],
+   [
+    2200,
+    99999,
+    0.18514566941689595
+   ]
+  ],
+  "n_pares": 33189,
+  "n_trocas_clube": 13417,
+  "n_trocas_liga": 6723
+ },
+ "tau": 0.2
+}
