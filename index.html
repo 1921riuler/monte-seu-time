@@ -260,7 +260,8 @@ function arq(p){
   arqCache.set(p,r);return r;
 }
 const foto=(i,s=34)=>FOTOS&&FOTOS[i]?`<img src="${FOTOS[i]}" width="${s}" height="${s}" alt="" style="border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:4px">`:'';
-const crest=(c,s=22)=>ESC[c]?`<img src="${ESC[c]}" width="${s}" height="${s}" alt="" style="object-fit:contain;vertical-align:middle">`:`<span class="sig" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc(String(c||'?').replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,2).toUpperCase())}</span>`;
+const GR=new Set(["alianzalima", "americadecali", "argentinosjuniors", "athletico", "atleticomineiro", "atleticonacional", "aucas", "avai", "bahia", "barracascentral", "bolivar", "botafogo", "ceara", "cienciano", "colocolo", "corinthians", "coritiba", "criciuma", "cruzeiro", "cuiaba", "defensayjusticia", "deportivocali", "deportivomaldonado", "emelec", "estudiantesdemerida", "flamengo", "fluminense", "fortaleza", "gremio", "guayaquilcity", "independientemedellin", "ldu", "libertad", "liverpooluy", "macara", "melgar", "metropolitanos", "millonarios", "mirassol", "nautico", "olimpia", "oncecaldas", "palestino", "palmeiras", "portuguesa", "redbullbragantino", "rosariocentral", "sanlorenzo", "santos", "saopaulo", "sporthuancayo", "sportivotrinidense", "universidadcatolica", "universidadcentral", "vascodagama", "vitoria"]);const nrmE=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');const bigE=(c,s)=>(s>=40&&GR.has(nrmE(c)))?'escudos_g/'+nrmE(c)+'.webp?v=2':ESC[c];
+const crest=(c,s=22)=>ESC[c]?`<img src="${bigE(c,s)}" width="${s}" height="${s}" alt="" style="object-fit:contain;vertical-align:middle">`:`<span class="sig" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px">${esc(String(c||'?').replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,2).toUpperCase())}</span>`;
 const fmtD=n=>(n>0?'+':'')+n.toFixed(2).replace('.',',');
 const fmt2=n=>n==null?'—':n.toFixed(2).replace('.',',');
 const tnd=p=>p.td==null?null:p.td>=0.25?{l:'em alta',c:'up',s:'▲'}:p.td<=-0.25?{l:'em queda',c:'down',s:'▼'}:{l:'estável',c:'',s:'●'};
@@ -283,7 +284,7 @@ const FAMN={GK:'Goleiro',CB:'Zagueiro',FB:'Lateral',CM:'Meio-campo',AM:'Meia-ata
 
 function init(j){
   D=j;J=D.jog;META=D.meta;
-  J.forEach(p=>{p.c=META.clubes[p.c];p.pa=p.pa==null?null:META.paises[p.pa];if(p.tw)p.tw=p.tw.map(i=>META.tw_chaves[i]);});
+  J.forEach(p=>{p.c=META.clubes[p.c];p.pa=p.pa==null?null:META.paises[p.pa];if(p.tw)p.tw=p.tw.map(i=>META.tw_chaves[i]);}); /* jogador cujo clube atual é da Série A mas sem minutos pelo clube (contratação recente) vinha como liga 'xx' e sumia do elenco: passa a valer como Brasil (nx=1 marca o caso) */{const SA=new Set(J.filter(p=>p.l==='bra').map(p=>p.c));J.forEach(p=>{if(p.l==='xx'&&SA.has(p.c)){p.l='bra';p.nx=1;}});}
   const lg_=Object.entries(META.ligas).filter(([k])=>k!=='xx');NL=lg_.filter(([k,v])=>!v.seg&&!v.comp).length;NSEG=lg_.filter(([k,v])=>v.seg).length;NCOMP=lg_.filter(([k,v])=>v.comp).length;   // formato enxuto: nomes viram índices
   for(const pos in META.metricas) metIdx[pos]=META.metricas[pos];
   appInit();
@@ -2106,7 +2107,7 @@ function appRender(){
   $('#forms').innerHTML=Object.keys(FORM).map(f=>`<button type="button" class="pill${f===MNT.form?' on':''}" data-f="${f}" aria-pressed="${f===MNT.form}">${f}</button>`).join('');
   $('#forms').querySelectorAll('.pill').forEach(b=>b.onclick=()=>{if(b.dataset.f===MNT.form)return;guarda();mntForm(b.dataset.f);appRender();toast('Formação '+b.dataset.f+': quem você escalou foi mantido na função.');});
   $('#b-undo').disabled=!UI.hist.length;$('#b-sw').classList.toggle('on',!!UI.sw);
-  $('#pitch').innerHTML=`<div class="lines"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div>${ESC[MNT.clube]?`<img class="wm" src="${ESC[MNT.clube]}" alt="">`:''}`+MNT.SL.map(s=>slot(s,MNT.xi[s.k],false,0)).join('');
+  $('#pitch').innerHTML=`<div class="lines"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div>${ESC[MNT.clube]?`<img class="wm" src="${bigE(MNT.clube,999)}" alt="" onerror="this.onerror=null;this.src=ESC[MNT.clube]">`:''}`+MNT.SL.map(s=>slot(s,MNT.xi[s.k],false,0)).join('');
   $('#bench').innerHTML=MNT.bn.map((b,i)=>slot(null,b,true,i)).join('');
   document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>clicaSlot(b.dataset.s));
   const sb=$('#swbar');sb.hidden=!UI.sw;if(UI.sw){const f=UI.sw.from&&getSl(UI.sw.from);sb.firstElementChild.textContent=f?'Trocando de lugar: toque em quem vai ficar no lugar de '+f.p.n+' (titular, reserva ou vaga vazia).':'Toque no primeiro jogador e depois no segundo para eles trocarem de lugar.';}
@@ -2284,7 +2285,7 @@ async function imagem(){
   const T=(t,x,y,sz,cor,w='400',al='left',fn=FN)=>{ctx.font=`${w} ${sz}px ${fn}`;ctx.fillStyle=cor;ctx.textAlign=al;ctx.fillText(String(t),x,y);};
   try{
     ctx.fillStyle='#0d3b22';ctx.fillRect(0,0,W,H);
-    const e0=await imgDe(ESC[MNT.clube]);if(e0)ctx.drawImage(e0,60,40,80,80);
+    const e0=(await imgDe(bigE(MNT.clube,999)))||(await imgDe(ESC[MNT.clube]));if(e0)ctx.drawImage(e0,60,40,80,80);
     T('MEU '+MNT.clube.toUpperCase(),e0?160:60,92,58,'#fff','700','left',FD);T('2027 · '+MNT.form,e0?160:60,128,30,AC,'700','left',FD);
     const px=60,py=160,pw=W-120,ph=840;
     for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#1c7a45':'#208a4e';ctx.fillRect(px,py+i*ph/10,pw,ph/10);}
@@ -2313,7 +2314,7 @@ async function imagem(){
 Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
   // o que só enfeita ou aparece ao abrir uma ficha chega depois: a página já está usável
   const refrescar=()=>{appRender();};
-  Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});
+  Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json?v=2').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});
 }).catch(e=>{appErro(e);});
 })();
 
