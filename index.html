@@ -463,7 +463,7 @@ const FORM={
   '5-3-2':[['GK',50,91,'GOL'],['FB',8,61,'ALA'],['CB',28,71,'ZAG'],['CB',50,74,'ZAG'],['CB',72,71,'ZAG'],['FB',92,61,'ALA'],['CM',29,48,'MC'],['CM',50,56,'VOL'],['CM',71,48,'MC'],['ST',36,16,'ATA'],['ST',64,16,'ATA']]};
 const mslots=fm=>{const c={};return FORM[fm].map(([f,x,y,r])=>{c[f]=(c[f]||0)+1;return {k:f+c[f],f,x,y,r};});};
 const VIZ={GK:[],CB:['FB','CM'],FB:['W','CB'],CM:['AM','CB'],AM:['CM','W'],W:['AM','FB','ST'],ST:['W','AM']};
-const MMX=2900,MMB=700,NB=7,MNTK='scout_mnt_v2';
+const MMX=2900,MMB=700,NB=9,MNTK='scout_mnt_v2';
 const MF0=()=>({q:'',pa:null,nac:'',idmin:17,idmax:34,min:900,vmax:'',orc:false,plaus:false,contr:0,cs:0,fit:0,niv:'-9',tend:'',pe:'',ord:'encaixe',seg:false,bra:true,bf:''});
 let MNT=null,JID=null;
 const rrv=p=>p?rr(p):6.8;
@@ -481,8 +481,13 @@ function mntInit(clube,form,restaurar){
   const used=new Set(),base={},impr={};
   SL.forEach(s=>{const p=el.find(q=>fam(q)===s.f&&!used.has(q.i));if(p){used.add(p.i);base[s.k]=p;}});
   SL.forEach(s=>{if(base[s.k])return;for(const f of VIZ[s.f]){const p=el.find(q=>fam(q)===f&&!used.has(q.i)&&q.m>=450);if(p){used.add(p.i);base[s.k]=p;impr[s.k]=true;break;}}});
-  const bn0=[];const g=el.find(p=>!used.has(p.i)&&fam(p)==='GK');if(g){used.add(g.i);bn0.push(g);}
-  el.filter(p=>!used.has(p.i)).slice(0,NB-bn0.length).forEach(p=>{used.add(p.i);bn0.push(p);});
+  // banco (9 vagas, como no Brasileirão): 1 goleiro, 2 defensores, 2 meias e 1 atacante pelos melhores da nota ajustada; o resto completa pela mesma nota.
+  // Os reservas com poucos minutos (nota encolhida para a média da posição) entram aqui em vez de ficarem todos fora.
+  const bn0=[];const q_=p=>(p.ra==null?6.8:p.ra)+Math.min(p.m,900)/9000;
+  const rest=()=>el.filter(p=>!used.has(p.i)).sort((a,b)=>q_(b)-q_(a));
+  const pega=(f,n)=>rest().filter(f).slice(0,n).forEach(p=>{used.add(p.i);bn0.push(p);});
+  pega(p=>fam(p)==='GK',1);pega(p=>p.p==='D',2);pega(p=>p.p==='M',2);pega(p=>p.p==='F',1);
+  rest().slice(0,NB-bn0.length).forEach(p=>{used.add(p.i);bn0.push(p);});
   MNT={clube,el,form,SL,base,impr,xi:{},bn:[],vend:new Set(),aberto:null,info:new Map(),F:Object.assign(MF0(),sv&&sv.F||{}),mostrar:25};
   SL.forEach(s=>{MNT.xi[s.k]=base[s.k]?{p:base[s.k],b:base[s.k]}:null;});
   for(let i=0;i<NB;i++)MNT.bn.push(bn0[i]?{p:bn0[i],b:bn0[i]}:null);
