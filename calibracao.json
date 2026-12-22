@@ -2,514 +2,604 @@
  "gerado": "2026-12-02",
  "ligas": {
   "arg": {
-   "beta_bruto": 0.053,
+   "beta_bruto": 0.055,
    "ep": 0.008,
-   "n_trocas": 1153,
+   "n_trocas": 1157,
    "competicao": 0,
    "palpite_ln_f": -0.053,
-   "ln_f_novo": -0.053,
-   "beta_final": 0.053
+   "ln_f_novo": -0.055,
+   "beta_final": 0.055
   },
   "aus": {
-   "beta_bruto": 0.293,
-   "ep": 0.025,
-   "n_trocas": 146,
+   "beta_bruto": 0.292,
+   "ep": 0.02,
+   "n_trocas": 163,
    "competicao": 0,
-   "palpite_ln_f": -0.294,
-   "ln_f_novo": -0.293,
-   "beta_final": 0.293
+   "palpite_ln_f": -0.293,
+   "ln_f_novo": -0.292,
+   "beta_final": 0.292
   },
   "aut": {
-   "beta_bruto": 0.124,
+   "beta_bruto": 0.133,
    "ep": 0.014,
-   "n_trocas": 359,
+   "n_trocas": 386,
    "competicao": 0,
-   "palpite_ln_f": -0.125,
-   "ln_f_novo": -0.124,
-   "beta_final": 0.124
+   "palpite_ln_f": -0.124,
+   "ln_f_novo": -0.133,
+   "beta_final": 0.133
   },
   "bel": {
-   "beta_bruto": 0.064,
-   "ep": 0.01,
-   "n_trocas": 725,
+   "beta_bruto": 0.076,
+   "ep": 0.009,
+   "n_trocas": 771,
    "competicao": 0,
-   "palpite_ln_f": -0.065,
-   "ln_f_novo": -0.064,
-   "beta_final": 0.064
+   "palpite_ln_f": -0.064,
+   "ln_f_novo": -0.076,
+   "beta_final": 0.076
   },
   "bra": {
    "beta_bruto": 0.0,
    "ep": 0.0,
-   "n_trocas": 1219,
+   "n_trocas": 1224,
    "competicao": 0,
    "palpite_ln_f": 0.0,
    "ln_f_novo": -0.0,
    "beta_final": 0.0
   },
   "bra2": {
-   "beta_bruto": 0.086,
-   "ep": 0.007,
-   "n_trocas": 677,
+   "beta_bruto": 0.087,
+   "ep": 0.008,
+   "n_trocas": 686,
    "competicao": 0,
    "palpite_ln_f": -0.086,
-   "ln_f_novo": -0.086,
-   "beta_final": 0.086
+   "ln_f_novo": -0.087,
+   "beta_final": 0.087
+  },
+  "can": {
+   "beta_bruto": 0.281,
+   "ep": 0.03,
+   "n_trocas": 55,
+   "competicao": 0,
+   "palpite_ln_f": -0.288,
+   "ln_f_novo": -0.281,
+   "beta_final": 0.281
   },
   "chi": {
-   "beta_bruto": 0.139,
-   "ep": 0.009,
-   "n_trocas": 571,
+   "beta_bruto": 0.14,
+   "ep": 0.008,
+   "n_trocas": 572,
    "competicao": 0,
    "palpite_ln_f": -0.139,
-   "ln_f_novo": -0.139,
-   "beta_final": 0.139
+   "ln_f_novo": -0.14,
+   "beta_final": 0.14
   },
   "chn": {
-   "beta_bruto": 0.347,
+   "beta_bruto": 0.329,
    "ep": 0.019,
-   "n_trocas": 177,
+   "n_trocas": 204,
    "competicao": 0,
    "palpite_ln_f": -0.347,
-   "ln_f_novo": -0.347,
-   "beta_final": 0.347
+   "ln_f_novo": -0.329,
+   "beta_final": 0.329
   },
   "col": {
-   "beta_bruto": 0.106,
+   "beta_bruto": 0.107,
    "ep": 0.009,
-   "n_trocas": 645,
+   "n_trocas": 648,
    "competicao": 0,
    "palpite_ln_f": -0.106,
-   "ln_f_novo": -0.106,
-   "beta_final": 0.106
+   "ln_f_novo": -0.107,
+   "beta_final": 0.107
+  },
+  "cro": {
+   "beta_bruto": 0.13,
+   "ep": 0.013,
+   "n_trocas": 351,
+   "competicao": 0,
+   "palpite_ln_f": -0.223,
+   "ln_f_novo": -0.131,
+   "beta_final": 0.131
   },
   "cze": {
-   "beta_bruto": 0.151,
-   "ep": 0.018,
-   "n_trocas": 293,
+   "beta_bruto": 0.157,
+   "ep": 0.016,
+   "n_trocas": 320,
    "competicao": 0,
-   "palpite_ln_f": -0.152,
-   "ln_f_novo": -0.151,
-   "beta_final": 0.151
+   "palpite_ln_f": -0.151,
+   "ln_f_novo": -0.157,
+   "beta_final": 0.157
+  },
+  "den": {
+   "beta_bruto": 0.141,
+   "ep": 0.013,
+   "n_trocas": 468,
+   "competicao": 0,
+   "palpite_ln_f": -0.128,
+   "ln_f_novo": -0.141,
+   "beta_final": 0.141
   },
   "egy": {
-   "beta_bruto": 0.062,
-   "ep": 0.034,
-   "n_trocas": 43,
+   "beta_bruto": 0.077,
+   "ep": 0.028,
+   "n_trocas": 46,
    "competicao": 0,
    "palpite_ln_f": -0.062,
-   "ln_f_novo": -0.062,
-   "beta_final": 0.062
+   "ln_f_novo": -0.077,
+   "beta_final": 0.077
   },
   "eng": {
-   "beta_bruto": -0.156,
-   "ep": 0.008,
-   "n_trocas": 890,
+   "beta_bruto": -0.151,
+   "ep": 0.01,
+   "n_trocas": 893,
    "competicao": 0,
    "palpite_ln_f": 0.156,
-   "ln_f_novo": 0.156,
-   "beta_final": -0.156
+   "ln_f_novo": 0.151,
+   "beta_final": -0.151
   },
   "eng2": {
-   "beta_bruto": 0.011,
-   "ep": 0.01,
-   "n_trocas": 715,
+   "beta_bruto": 0.014,
+   "ep": 0.009,
+   "n_trocas": 742,
    "competicao": 0,
    "palpite_ln_f": -0.011,
-   "ln_f_novo": -0.011,
-   "beta_final": 0.011
+   "ln_f_novo": -0.014,
+   "beta_final": 0.014
   },
   "equ": {
-   "beta_bruto": 0.121,
-   "ep": 0.012,
-   "n_trocas": 448,
+   "beta_bruto": 0.123,
+   "ep": 0.007,
+   "n_trocas": 452,
    "competicao": 0,
-   "palpite_ln_f": -0.122,
-   "ln_f_novo": -0.121,
-   "beta_final": 0.121
+   "palpite_ln_f": -0.121,
+   "ln_f_novo": -0.123,
+   "beta_final": 0.123
   },
   "esp": {
-   "beta_bruto": -0.089,
-   "ep": 0.01,
-   "n_trocas": 951,
+   "beta_bruto": -0.087,
+   "ep": 0.006,
+   "n_trocas": 957,
    "competicao": 0,
    "palpite_ln_f": 0.089,
-   "ln_f_novo": 0.089,
-   "beta_final": -0.089
+   "ln_f_novo": 0.087,
+   "beta_final": -0.087
   },
   "esp2": {
    "beta_bruto": 0.039,
-   "ep": 0.011,
-   "n_trocas": 644,
+   "ep": 0.009,
+   "n_trocas": 693,
    "competicao": 0,
    "palpite_ln_f": -0.039,
    "ln_f_novo": -0.039,
    "beta_final": 0.039
   },
   "fra": {
-   "beta_bruto": -0.026,
+   "beta_bruto": -0.02,
    "ep": 0.008,
-   "n_trocas": 827,
+   "n_trocas": 846,
    "competicao": 0,
    "palpite_ln_f": 0.026,
-   "ln_f_novo": 0.026,
-   "beta_final": -0.026
+   "ln_f_novo": 0.02,
+   "beta_final": -0.02
   },
   "ger": {
-   "beta_bruto": -0.061,
-   "ep": 0.011,
-   "n_trocas": 841,
+   "beta_bruto": -0.053,
+   "ep": 0.009,
+   "n_trocas": 848,
    "competicao": 0,
    "palpite_ln_f": 0.061,
-   "ln_f_novo": 0.061,
-   "beta_final": -0.061
+   "ln_f_novo": 0.053,
+   "beta_final": -0.053
   },
   "ger2": {
-   "beta_bruto": 0.076,
-   "ep": 0.014,
-   "n_trocas": 519,
+   "beta_bruto": 0.087,
+   "ep": 0.012,
+   "n_trocas": 572,
    "competicao": 0,
-   "palpite_ln_f": -0.077,
-   "ln_f_novo": -0.076,
-   "beta_final": 0.076
+   "palpite_ln_f": -0.076,
+   "ln_f_novo": -0.087,
+   "beta_final": 0.087
   },
   "gre": {
    "beta_bruto": 0.07,
    "ep": 0.01,
-   "n_trocas": 513,
+   "n_trocas": 570,
    "competicao": 0,
    "palpite_ln_f": -0.07,
    "ln_f_novo": -0.07,
    "beta_final": 0.07
   },
+  "hun": {
+   "beta_bruto": 0.204,
+   "ep": 0.018,
+   "n_trocas": 228,
+   "competicao": 0,
+   "palpite_ln_f": -0.248,
+   "ln_f_novo": -0.204,
+   "beta_final": 0.204
+  },
   "ita": {
-   "beta_bruto": -0.067,
+   "beta_bruto": -0.06,
    "ep": 0.009,
-   "n_trocas": 944,
+   "n_trocas": 955,
    "competicao": 0,
    "palpite_ln_f": 0.067,
-   "ln_f_novo": 0.067,
-   "beta_final": -0.067
+   "ln_f_novo": 0.06,
+   "beta_final": -0.06
   },
   "ita2": {
-   "beta_bruto": 0.065,
-   "ep": 0.011,
-   "n_trocas": 436,
+   "beta_bruto": 0.072,
+   "ep": 0.01,
+   "n_trocas": 462,
    "competicao": 0,
    "palpite_ln_f": -0.065,
-   "ln_f_novo": -0.065,
-   "beta_final": 0.065
+   "ln_f_novo": -0.072,
+   "beta_final": 0.072
   },
   "jpn": {
-   "beta_bruto": 0.126,
-   "ep": 0.015,
-   "n_trocas": 227,
+   "beta_bruto": 0.128,
+   "ep": 0.013,
+   "n_trocas": 241,
    "competicao": 0,
    "palpite_ln_f": -0.126,
-   "ln_f_novo": -0.126,
-   "beta_final": 0.126
+   "ln_f_novo": -0.128,
+   "beta_final": 0.128
   },
   "kor": {
-   "beta_bruto": 0.178,
-   "ep": 0.02,
-   "n_trocas": 139,
+   "beta_bruto": 0.174,
+   "ep": 0.019,
+   "n_trocas": 158,
    "competicao": 0,
    "palpite_ln_f": -0.178,
-   "ln_f_novo": -0.178,
-   "beta_final": 0.178
+   "ln_f_novo": -0.174,
+   "beta_final": 0.174
   },
   "ksa": {
-   "beta_bruto": 0.076,
-   "ep": 0.014,
-   "n_trocas": 424,
+   "beta_bruto": 0.073,
+   "ep": 0.012,
+   "n_trocas": 443,
    "competicao": 0,
    "palpite_ln_f": -0.076,
-   "ln_f_novo": -0.076,
-   "beta_final": 0.076
+   "ln_f_novo": -0.073,
+   "beta_final": 0.073
   },
   "lib": {
-   "beta_bruto": 0.04,
+   "beta_bruto": 0.041,
    "ep": 0.006,
-   "n_trocas": 2297,
+   "n_trocas": 2300,
    "competicao": 1,
    "palpite_ln_f": -0.04,
-   "ln_f_novo": -0.04,
-   "beta_final": 0.04
+   "ln_f_novo": -0.041,
+   "beta_final": 0.041
   },
   "mar": {
-   "beta_bruto": 0.164,
-   "ep": 0.039,
-   "n_trocas": 63,
+   "beta_bruto": 0.17,
+   "ep": 0.028,
+   "n_trocas": 70,
    "competicao": 0,
-   "palpite_ln_f": -0.165,
-   "ln_f_novo": -0.164,
-   "beta_final": 0.164
+   "palpite_ln_f": -0.164,
+   "ln_f_novo": -0.17,
+   "beta_final": 0.17
   },
   "mls": {
-   "beta_bruto": 0.093,
-   "ep": 0.011,
-   "n_trocas": 677,
+   "beta_bruto": 0.092,
+   "ep": 0.009,
+   "n_trocas": 741,
    "competicao": 0,
    "palpite_ln_f": -0.093,
-   "ln_f_novo": -0.093,
-   "beta_final": 0.093
+   "ln_f_novo": -0.092,
+   "beta_final": 0.092
   },
   "mxa": {
-   "beta_bruto": 0.019,
-   "ep": 0.01,
-   "n_trocas": 472,
+   "beta_bruto": 0.02,
+   "ep": 0.012,
+   "n_trocas": 484,
    "competicao": 0,
    "palpite_ln_f": -0.019,
-   "ln_f_novo": -0.019,
-   "beta_final": 0.019
+   "ln_f_novo": -0.02,
+   "beta_final": 0.02
   },
   "ned": {
-   "beta_bruto": 0.085,
+   "beta_bruto": 0.09,
    "ep": 0.011,
-   "n_trocas": 854,
+   "n_trocas": 897,
    "competicao": 0,
-   "palpite_ln_f": -0.086,
-   "ln_f_novo": -0.085,
-   "beta_final": 0.085
+   "palpite_ln_f": -0.085,
+   "ln_f_novo": -0.09,
+   "beta_final": 0.09
   },
   "ned2": {
-   "beta_bruto": 0.245,
-   "ep": 0.014,
-   "n_trocas": 539,
+   "beta_bruto": 0.247,
+   "ep": 0.013,
+   "n_trocas": 589,
    "competicao": 0,
    "palpite_ln_f": -0.245,
-   "ln_f_novo": -0.245,
-   "beta_final": 0.245
+   "ln_f_novo": -0.247,
+   "beta_final": 0.247
+  },
+  "nor": {
+   "beta_bruto": 0.209,
+   "ep": 0.014,
+   "n_trocas": 411,
+   "competicao": 0,
+   "palpite_ln_f": -0.163,
+   "ln_f_novo": -0.209,
+   "beta_final": 0.209
   },
   "par": {
-   "beta_bruto": 0.134,
-   "ep": 0.018,
-   "n_trocas": 308,
+   "beta_bruto": 0.137,
+   "ep": 0.014,
+   "n_trocas": 309,
    "competicao": 0,
-   "palpite_ln_f": -0.135,
-   "ln_f_novo": -0.134,
-   "beta_final": 0.134
+   "palpite_ln_f": -0.134,
+   "ln_f_novo": -0.137,
+   "beta_final": 0.137
   },
   "per": {
-   "beta_bruto": 0.171,
-   "ep": 0.013,
-   "n_trocas": 502,
+   "beta_bruto": 0.172,
+   "ep": 0.009,
+   "n_trocas": 505,
    "competicao": 0,
    "palpite_ln_f": -0.171,
-   "ln_f_novo": -0.171,
-   "beta_final": 0.171
+   "ln_f_novo": -0.172,
+   "beta_final": 0.172
+  },
+  "pol": {
+   "beta_bruto": 0.135,
+   "ep": 0.013,
+   "n_trocas": 571,
+   "competicao": 0,
+   "palpite_ln_f": -0.198,
+   "ln_f_novo": -0.136,
+   "beta_final": 0.136
   },
   "por": {
-   "beta_bruto": 0.046,
-   "ep": 0.011,
-   "n_trocas": 728,
+   "beta_bruto": 0.048,
+   "ep": 0.009,
+   "n_trocas": 782,
    "competicao": 0,
    "palpite_ln_f": -0.046,
-   "ln_f_novo": -0.046,
-   "beta_final": 0.046
+   "ln_f_novo": -0.048,
+   "beta_final": 0.048
+  },
+  "rou": {
+   "beta_bruto": 0.207,
+   "ep": 0.013,
+   "n_trocas": 346,
+   "competicao": 0,
+   "palpite_ln_f": -0.248,
+   "ln_f_novo": -0.207,
+   "beta_final": 0.207
   },
   "rsa": {
-   "beta_bruto": 0.183,
-   "ep": 0.036,
-   "n_trocas": 37,
+   "beta_bruto": 0.205,
+   "ep": 0.029,
+   "n_trocas": 44,
    "competicao": 0,
-   "palpite_ln_f": -0.184,
-   "ln_f_novo": -0.183,
-   "beta_final": 0.183
+   "palpite_ln_f": -0.183,
+   "ln_f_novo": -0.204,
+   "beta_final": 0.204
+  },
+  "rus": {
+   "beta_bruto": 0.079,
+   "ep": 0.015,
+   "n_trocas": 337,
+   "competicao": 0,
+   "palpite_ln_f": -0.163,
+   "ln_f_novo": -0.08,
+   "beta_final": 0.08
   },
   "sco": {
-   "beta_bruto": 0.156,
+   "beta_bruto": 0.15,
    "ep": 0.016,
-   "n_trocas": 351,
+   "n_trocas": 375,
    "competicao": 0,
    "palpite_ln_f": -0.156,
-   "ln_f_novo": -0.156,
-   "beta_final": 0.156
+   "ln_f_novo": -0.15,
+   "beta_final": 0.15
+  },
+  "srb": {
+   "beta_bruto": 0.224,
+   "ep": 0.016,
+   "n_trocas": 373,
+   "competicao": 0,
+   "palpite_ln_f": -0.248,
+   "ln_f_novo": -0.224,
+   "beta_final": 0.224
   },
   "sui": {
-   "beta_bruto": 0.105,
-   "ep": 0.01,
-   "n_trocas": 440,
+   "beta_bruto": 0.112,
+   "ep": 0.011,
+   "n_trocas": 464,
    "competicao": 0,
-   "palpite_ln_f": -0.106,
-   "ln_f_novo": -0.105,
-   "beta_final": 0.105
+   "palpite_ln_f": -0.105,
+   "ln_f_novo": -0.112,
+   "beta_final": 0.112
   },
   "sul": {
-   "beta_bruto": 0.105,
-   "ep": 0.007,
-   "n_trocas": 3310,
+   "beta_bruto": 0.106,
+   "ep": 0.006,
+   "n_trocas": 3311,
    "competicao": 1,
    "palpite_ln_f": -0.105,
-   "ln_f_novo": -0.105,
-   "beta_final": 0.105
+   "ln_f_novo": -0.106,
+   "beta_final": 0.106
+  },
+  "swe": {
+   "beta_bruto": 0.254,
+   "ep": 0.011,
+   "n_trocas": 465,
+   "competicao": 0,
+   "palpite_ln_f": -0.163,
+   "ln_f_novo": -0.253,
+   "beta_final": 0.253
   },
   "tur": {
-   "beta_bruto": 0.028,
-   "ep": 0.011,
-   "n_trocas": 751,
+   "beta_bruto": 0.035,
+   "ep": 0.01,
+   "n_trocas": 805,
    "competicao": 0,
    "palpite_ln_f": -0.028,
-   "ln_f_novo": -0.028,
-   "beta_final": 0.028
+   "ln_f_novo": -0.035,
+   "beta_final": 0.035
   },
   "ucl": {
-   "beta_bruto": -0.149,
+   "beta_bruto": -0.144,
    "ep": 0.009,
-   "n_trocas": 2181,
+   "n_trocas": 2216,
    "competicao": 1,
    "palpite_ln_f": 0.149,
-   "ln_f_novo": 0.149,
-   "beta_final": -0.149
+   "ln_f_novo": 0.144,
+   "beta_final": -0.144
   },
   "uecl": {
-   "beta_bruto": 0.058,
+   "beta_bruto": 0.068,
    "ep": 0.008,
-   "n_trocas": 2575,
+   "n_trocas": 2978,
    "competicao": 1,
    "palpite_ln_f": -0.058,
-   "ln_f_novo": -0.058,
-   "beta_final": 0.058
+   "ln_f_novo": -0.068,
+   "beta_final": 0.068
   },
   "uel": {
-   "beta_bruto": -0.042,
-   "ep": 0.009,
-   "n_trocas": 2985,
+   "beta_bruto": -0.036,
+   "ep": 0.008,
+   "n_trocas": 3171,
    "competicao": 1,
    "palpite_ln_f": 0.042,
-   "ln_f_novo": 0.042,
-   "beta_final": -0.042
+   "ln_f_novo": 0.036,
+   "beta_final": -0.036
   },
   "uru": {
-   "beta_bruto": 0.214,
-   "ep": 0.013,
-   "n_trocas": 522,
+   "beta_bruto": 0.216,
+   "ep": 0.011,
+   "n_trocas": 523,
    "competicao": 0,
-   "palpite_ln_f": -0.215,
-   "ln_f_novo": -0.214,
-   "beta_final": 0.214
+   "palpite_ln_f": -0.214,
+   "ln_f_novo": -0.216,
+   "beta_final": 0.216
   },
   "ven": {
-   "beta_bruto": 0.213,
+   "beta_bruto": 0.212,
    "ep": 0.012,
-   "n_trocas": 378,
+   "n_trocas": 382,
    "competicao": 0,
    "palpite_ln_f": -0.213,
-   "ln_f_novo": -0.213,
-   "beta_final": 0.213
+   "ln_f_novo": -0.212,
+   "beta_final": 0.212
   }
  },
  "m0": 1100,
  "mu_pos": {
-  "D": 6.791,
-  "F": 6.804,
-  "G": 6.919,
-  "M": 6.828
+  "D": 6.775,
+  "F": 6.785,
+  "G": 6.893,
+  "M": 6.809
  },
  "cv_ligas": {
   "mae": {
-   "sem ajuste": 0.2181110221521403,
-   "calibração anterior": 0.1843933027328277,
-   "calibrado": 0.18500914599779156
+   "sem ajuste": 0.21801328067608608,
+   "calibração anterior": 0.18678045002546514,
+   "calibrado": 0.18581541681972824
   },
-  "n": 8323
+  "n": 10290
  },
- "n_movers": 12267,
- "n_celulas": 101495,
- "n_jogadores_painel": 30404,
- "celulas_comp_com_liga": 15133,
+ "n_movers": 13993,
+ "n_celulas": 117378,
+ "n_jogadores_painel": 34816,
+ "celulas_comp_com_liga": 16893,
  "projecao": {
   "teste_cronologico": {
    "repetir a nota anterior": {
-    "mae": 0.18558232479943215,
-    "rmse": 0.23907274066613005,
-    "n": 6612
+    "mae": 0.18454062847064698,
+    "rmse": 0.23792226860665203,
+    "n": 8229
    },
    "encolhimento simples": {
-    "mae": 0.1806715021570563,
-    "rmse": 0.22962337834472052,
-    "n": 6612
+    "mae": 0.17742920913257595,
+    "rmse": 0.22590043771027668,
+    "n": 8229
    },
    "ridge sem contexto de troca": {
-    "mae": 0.184691469938204,
-    "rmse": 0.23308482858353818,
-    "n": 6612
+    "mae": 0.18134608211114672,
+    "rmse": 0.22929608594495055,
+    "n": 8229
    },
    "ridge com contexto de troca": {
-    "mae": 0.17041829460901353,
-    "rmse": 0.21800215048881935,
-    "n": 6612
+    "mae": 0.1695168558785284,
+    "rmse": 0.21671626918576212,
+    "n": 8229
    },
    "lightgbm com contexto": {
-    "mae": 0.17063064075279769,
-    "rmse": 0.21788870736508387,
-    "n": 6612
+    "mae": 0.16967720588237337,
+    "rmse": 0.21668315766234064,
+    "n": 8229
    }
   },
   "so_quem_trocou_de_clube": {
    "repetir a nota anterior": {
-    "mae": 0.18977411428113505,
-    "rmse": 0.24389974589295632,
-    "n": 2550
+    "mae": 0.18964963820878214,
+    "rmse": 0.24360441661002943,
+    "n": 3082
    },
    "encolhimento simples": {
-    "mae": 0.18363053620545938,
-    "rmse": 0.2303010993900651,
-    "n": 2550
+    "mae": 0.17997310164374702,
+    "rmse": 0.2263926784932593,
+    "n": 3082
    },
    "ridge sem contexto de troca": {
-    "mae": 0.18911934219569523,
-    "rmse": 0.23551798852348912,
-    "n": 2550
+    "mae": 0.18533109988222682,
+    "rmse": 0.23136946523644475,
+    "n": 3082
    },
    "ridge com contexto de troca": {
-    "mae": 0.17272413719363058,
-    "rmse": 0.2199949005109322,
-    "n": 2550
+    "mae": 0.17172093659429108,
+    "rmse": 0.21867985280815974,
+    "n": 3082
    },
    "lightgbm com contexto": {
-    "mae": 0.1761673701332233,
-    "rmse": 0.22204033936464382,
-    "n": 2550
+    "mae": 0.17415462188582312,
+    "rmse": 0.220008015504626,
+    "n": 3082
    }
   },
   "coef": {
-   "dev": 0.9971604067070347,
-   "idade": -0.0016830420888054962,
-   "idade2": -2.5894250051989516e-06,
-   "pos_G": -0.011442031107072584,
-   "pos_D": -0.018539459802058848,
-   "pos_F": -0.01133209568716321,
-   "trocou": 0.04355370300623908,
-   "dbeta": 0.37428306646102283,
-   "troc_clube": -0.04137153673321299,
-   "dclube": 0.47091161773257206
+   "dev": 0.991285652665857,
+   "idade": -0.0011824335440448694,
+   "idade2": -2.982991805465551e-05,
+   "pos_G": -0.012616450642807425,
+   "pos_D": -0.0186620271241404,
+   "pos_F": -0.011077219080845324,
+   "trocou": 0.039377232085222334,
+   "dbeta": 0.37497332445838494,
+   "troc_clube": -0.040406293866366724,
+   "dclube": 0.47096713969250315
   },
-  "intercepto": 0.03723804727542436,
+  "intercepto": 0.038175033580926554,
   "ep_por_minutos": [
    [
     450,
     900,
-    0.19369182741183633
+    0.19235364693628498
    ],
    [
     900,
     1500,
-    0.18874190173404823
+    0.1888185259788756
    ],
    [
     1500,
     2200,
-    0.18415940580775353
+    0.1850604821434667
    ],
    [
     2200,
     99999,
-    0.18514566941689595
+    0.18415253076909152
    ]
   ],
-  "n_pares": 33189,
-  "n_trocas_clube": 13417,
-  "n_trocas_liga": 6723
+  "n_pares": 40461,
+  "n_trocas_clube": 16240,
+  "n_trocas_liga": 8436
  },
  "tau": 0.2
 }
