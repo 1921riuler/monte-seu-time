@@ -189,6 +189,63 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-heigh
 .ovb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
 .ov .sub{color:#d4efdd}
 .ov canvas{width:min(100%,540px);height:auto;border-radius:10px}
+.ana{z-index:60}
+.ana .sheet{width:min(940px,100%)}
+.an-wrap{display:grid;gap:14px;padding-top:14px}
+.an-ver{background:var(--pn);border:1px solid var(--ln);border-left:6px solid var(--mu);border-radius:14px;padding:14px 16px}
+.an-ver.up{border-left-color:var(--up)}.an-ver.down{border-left-color:var(--dn)}
+.an-ver h3{margin:0;font:700 30px/1.05 "Barlow Condensed",sans-serif}
+.an-ver.up h3{color:var(--up)}.an-ver.down h3{color:var(--dn)}
+.an-ver p{margin:8px 0 0;font-size:15px}
+.an-k{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+.an-t{background:var(--pn);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.an-t strong{font:700 30px/1 "Barlow Condensed",sans-serif}
+.an-t strong.up{color:var(--up)}.an-t strong.down{color:var(--dn)}
+.an-t small{font-size:12px;color:var(--mu);line-height:1.25}
+.an-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.an-sec{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.an-sec>h3,.an-sec>summary{margin:0 0 8px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
+.an-sec>summary{cursor:pointer;margin:0;min-height:32px}
+details.an-sec[open]>summary{margin-bottom:10px}
+.an-sec.pos{border-top:4px solid var(--up)}.an-sec.neg{border-top:4px solid var(--dn)}
+.an-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.an-ul li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;padding-left:12px;border-left:3px solid var(--ln)}
+.an-ul li.p{border-left-color:var(--up)}.an-ul li.n{border-left-color:var(--dn)}
+.an-ul li span{color:var(--mu);font-size:13px}
+.an-ul.plain li{border-left-color:var(--ln)}
+.an-rows{display:grid;gap:7px;margin-top:8px}
+.an-row{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr) 112px;gap:10px;align-items:center;font-size:13px}
+.an-l{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.an-l em{font-style:normal;font-size:11px;font-weight:700;padding:1px 6px;border-radius:8px;margin-left:4px;background:color-mix(in srgb,var(--dn) 14%,transparent);color:var(--dn)}
+.an-l em.st{background:var(--ch);color:var(--mu)}
+.an-bar{position:relative;display:block;height:12px;border-radius:6px;background:var(--ch)}
+.an-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:var(--up)}
+.an-bar i.dn{background:var(--dn)}.an-bar i.md{background:var(--g)}
+.an-bar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:var(--ink);border-radius:2px}
+.an-bar s{position:absolute;top:-2px;bottom:-2px;width:0;border-left:2px dotted var(--mu);margin-left:-1px}
+.an-n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.an-n small{display:block;font-size:11px;color:var(--mu)}
+.an-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mu);margin:8px 0 2px;align-items:center}
+.an-leg i,.an-leg u,.an-leg s{display:inline-block;vertical-align:middle;margin-right:5px;text-decoration:none}
+.an-leg .lg1{width:18px;height:8px;border-radius:4px;background:var(--up)}
+.an-leg .lg2{width:3px;height:14px;background:var(--ink);border-radius:2px}
+.an-leg .lg3{width:0;height:14px;border-left:2px dotted var(--mu)}
+.an-tb{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.an-tb th{text-align:left;font-size:12px;color:var(--mu);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--ln)}
+.an-tb td{padding:6px;border-bottom:1px solid var(--ln);vertical-align:top}
+.an-tb .num{text-align:right;font-variant-numeric:tabular-nums}
+.an-tb tr.on{background:color-mix(in srgb,var(--g) 12%,transparent)}.an-tb tr.lo{opacity:.7}
+.an-tb .chip{min-height:30px;padding:0 10px;font-size:12px;cursor:pointer}
+.twrap{overflow-x:auto}
+.an-cmp{display:flex;align-items:center;gap:14px;margin:6px 0 12px}
+.an-cc{display:flex;flex-direction:column}.an-cc strong{font:700 44px/1 "Barlow Condensed",sans-serif}.an-cc small{color:var(--mu);font-size:13px}.an-cc.ar{font-size:30px;color:var(--mu)}
+.an-det .sec{margin:0 0 12px;font-size:14px}.an-det .sec h2{font-size:20px;margin-bottom:4px}
+.an-det .sub{margin:3px 0}
+.an-nt{margin:0 0 6px}
+.cdf .bt{display:flex;gap:6px;align-items:center;flex:none}
+.bt2{display:flex;flex-direction:column;align-items:center;gap:2px;flex:none}.bt2 .lnk2{align-self:center}
+.cdf .an{min-height:44px}
+@media(max-width:700px){.an-2{grid-template-columns:minmax(0,1fr)}.an-row{grid-template-columns:minmax(0,1fr) 104px;gap:4px 8px}.an-row .an-bar{grid-column:1/-1;order:3}.an-ver h3{font-size:26px}}
 @media(max-width:900px){.stage{grid-template-columns:minmax(0,1fr)}.placar{position:static}#below{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.sticky{display:flex;position:sticky;bottom:0;z-index:20;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--g2);color:#fff;padding:10px 16px;font-weight:600;font-size:15px;box-shadow:0 -4px 16px #0004}.sticky b{font:700 22px "Barlow Condensed",sans-serif}.sticky .up{color:#86efac}.sticky .down{color:#fca5a5}}
 @media(max-width:600px){#t-clube{font-size:30px;padding:6px 14px 6px 8px}#t-clube img,#t-clube .sig{width:46px!important;height:46px!important}.slot{width:70px}.slot b{font-size:14px}.slot small{font-size:11px}.slot .av{width:44px!important;height:44px!important}.bench .slot{width:68px}.ln{grid-template-columns:80px minmax(0,1fr) 40px 58px;font-size:13px}.ms>div{grid-template-columns:minmax(0,120px) minmax(0,1fr) 40px}.hd p{font-size:15px}.pitch{aspect-ratio:3/4}}
@@ -226,6 +283,7 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-heigh
   </ul></details>
 </footer>
 <div id="drawer" class="drawer" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div id="dr"></div></div></div>
+<div id="ana" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="an-t"><div id="an-body"></div></div></div>
 <div id="toast" class="toast" role="status"></div>
 <div id="load" class="load">Carregando 16 mil jogadores…</div>
 <script>
@@ -2049,8 +2107,8 @@ function appInit(){
   $('#b-undo').onclick=desfaz;
   $('#b-reset').onclick=()=>{guarda();const F=MNT.F;mntInit(MNT.clube,MNT.form,true);MNT.F=F;mntSalvar();appRender();toast('Elenco original de volta.');};
   $('#b-img').onclick=()=>imagem();
-  $('#drawer .scrim').onclick=fecha;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(UI.dr)fecha();else saiSw();}});
+  $('#drawer .scrim').onclick=fecha;$('#ana .scrim').onclick=anaFecha;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(UI.dr)fecha();else saiSw();}});
   $('#b-sw').onclick=()=>{if(UI.sw)saiSw();else entraSw(null);};
   $('#sw-x').onclick=saiSw;
   appRender();
@@ -2149,9 +2207,10 @@ function abaixo(E){
   const arqs={};MNT.SL.forEach(s=>{const c=MNT.xi[s.k];if(c){const k=arq(c.p).k;arqs[k]=(arqs[k]||0)+1;}});
   const falta=[];for(const f in ARQ){const sl=MNT.SL.filter(s=>s.f===f&&MNT.xi[s.k]);if(!sl.length)continue;const tem=new Set(sl.map(s=>arq(MNT.xi[s.k].p).k));ARQ[f].map(x=>x[0]).filter(n=>!tem.has(n)).slice(0,1).forEach(n=>falta.push([FAMN[f],n]));}
   $('#below').innerHTML=`
-  <section class="pn"><h2>Reforços</h2>${K.ents.length?`<ul class="ents">${K.ents.map(e=>`<li>${av(e.p,44)}<div><b>${esc(e.p.n)}</b><span>${crest(e.p.c,14)} ${esc(e.p.c)} · ${fmtV(e.p.v)}</span><span>${e.b?'no lugar de '+esc(e.b.n):'vaga que estava vazia'}${e.xi?'':' (banco)'} · chance ${pc0(e.o.ch)}</span></div><button type="button" class="lnk" data-un="${e.p.i}">Desfazer</button></li>`).join('')}</ul>`:'<p class="empty">Ninguém contratado ainda. Toque em um jogador no campo e escolha alguém do mercado.</p>'}</section>
+  <section class="pn"><h2>Reforços</h2>${K.ents.length?`<ul class="ents">${K.ents.map(e=>`<li>${av(e.p,44)}<div><b>${esc(e.p.n)}</b><span>${crest(e.p.c,14)} ${esc(e.p.c)} · ${fmtV(e.p.v)}</span><span>${e.b?'no lugar de '+esc(e.b.n):'vaga que estava vazia'}${e.xi?'':' (banco)'} · chance ${pc0(e.o.ch)}</span></div><span class="bt2"><button type="button" class="lnk2" data-ana="${e.p.i}">Analisar</button><button type="button" class="lnk" data-un="${e.p.i}">Desfazer</button></span></li>`).join('')}</ul>`:'<p class="empty">Ninguém contratado ainda. Toque em um jogador no campo e escolha alguém do mercado.</p>'}</section>
   <section class="pn"><h2>Vender quem sobrou</h2><p class="sub">Quem não está no 11 nem no banco. Marcar a venda soma o valor de mercado ao orçamento.</p><div class="vend">${resta.map(p=>`<label class="vc"><input type="checkbox" class="v-ck" data-i="${p.i}"${MNT.vend.has(p.i)?' checked':''}>${av(p,30)}<span>${esc(sobren(p))}<small>${esc(FAMN[fam(p)]||'')} · ${fmtV(p.v)}</small></span></label>`).join('')||'<p class="empty">Todo o elenco está escalado.</p>'}</div></section>
   <section class="pn"><h2>Perfis do seu 11</h2><div class="tags">${Object.entries(arqs).map(([k,n])=>`<span class="tg">${esc(k)}${n>1?' ×'+n:''}</span>`).join('')}</div>${falta.length?`<p class="sub" style="margin-top:10px">Perfis que faltam: ${falta.map(([f,n])=>`<b>${esc(f)}</b> ${esc(n)}`).join(' · ')}</p>`:''}</section>`;
+  $('#below').querySelectorAll('[data-ana]').forEach(b=>b.onclick=()=>anaAbre(+b.dataset.ana,null));
   $('#below').querySelectorAll('[data-un]').forEach(b=>b.onclick=()=>{guarda();const i=+b.dataset.un;
     MNT.SL.forEach(s=>{const c=MNT.xi[s.k];if(c&&c.p.i===i)MNT.xi[s.k]=c.b?{p:c.b,b:c.b}:null;});
     MNT.bn.forEach((c,k)=>{if(c&&c.p.i===i)MNT.bn[k]=c.b?{p:c.b,b:c.b}:null;});mntDedup();mntSalvar();appRender();toast('Contratação desfeita.');});
@@ -2189,7 +2248,8 @@ function sugRender(E){
 }
 function sugDesenha(box,cab){
   const L=SUG.L||[];
-  box.innerHTML=cab+(L.length?`<ul class="sg">${L.map((x,i)=>`<li>${av(x.p,48)}<div><b>${esc(x.p.n)}</b><span>${crest(x.p.c,14)} ${esc(x.p.c)} · ${fmtV(x.p.v)} · ${x.p.a.toFixed(0)} anos</span><span>${x.cur?'no lugar de '+esc(sobren(x.cur)):'vaga vazia'} · ${esc(x.s.r)}</span><span class="up"><b>+${x.dp.toFixed(1).replace('.',',')} pts</b> · chance ${pc0(x.o.ch)}</span></div><button type="button" class="go" data-sg="${i}">Contratar</button></li>`).join('')}</ul>`:'<p class="empty">Nenhum reforço que aceite vir e caiba no orçamento melhora o time de forma relevante. Aumente o orçamento ou procure no mercado, tocando num jogador.</p>');
+  box.innerHTML=cab+(L.length?`<ul class="sg">${L.map((x,i)=>`<li>${av(x.p,48)}<div><b>${esc(x.p.n)}</b><span>${crest(x.p.c,14)} ${esc(x.p.c)} · ${fmtV(x.p.v)} · ${x.p.a.toFixed(0)} anos</span><span>${x.cur?'no lugar de '+esc(sobren(x.cur)):'vaga vazia'} · ${esc(x.s.r)}</span><span class="up"><b>+${x.dp.toFixed(1).replace('.',',')} pts</b> · chance ${pc0(x.o.ch)}</span></div><div class="bt2"><button type="button" class="go" data-sg="${i}">Contratar</button><button type="button" class="lnk2" data-sga="${x.p.i}|${x.s.k}">Analisar</button></div></li>`).join('')}</ul>`:'<p class="empty">Nenhum reforço que aceite vir e caiba no orçamento melhora o time de forma relevante. Aumente o orçamento ou procure no mercado, tocando num jogador.</p>');
+  box.querySelectorAll('[data-sga]').forEach(b=>b.onclick=()=>{const [i,k]=b.dataset.sga.split('|');anaAbre(+i,k);});
   box.querySelectorAll('[data-sg]').forEach(b=>b.onclick=()=>{
     const x=L[+b.dataset.sg];if(!x)return;guarda();const antes=UI.E&&UI.E.ptsA;
     MNT.xi[x.s.k]={p:x.p,b:MNT.base[x.s.k]||null};MNT.vend.delete(x.p.i);mntDedup();mntSalvar();appRender();
@@ -2206,7 +2266,7 @@ function drawer(){
   const restante=E.orc-E.liq+(cur&&!ehDoClube(cur)?(cur.v||0):0),ref=mntRef(f,b),base=rrv(b||ref),placed=mntPlaced(),q=norm(F.q);
   let html=`<header class="dh"><div class="who">${av(cur,64)}<div><span class="lbl">${isB?'Banco '+(bi+1):esc(s.r)+' · '+esc(FAMN[f])}</span><h2 id="dr-t">${cur?esc(cur.n):'Vaga vazia'}</h2><span class="sub">${cur?`${crest(cur.c,14)} ${esc(cur.c)} · ${cur.a.toFixed(0)} anos · nota ${fmt2(rr(cur))}`:'Escolha alguém abaixo'}${!isB&&MNT.impr[a]&&cur&&b&&cur.i===b.i?' · improvisado':''}</span></div></div>
    <button type="button" class="x" id="d-x" aria-label="Fechar">✕</button></header>
-   <div class="dact">${cur?'<button type="button" class="ghost" id="d-sw">⇄ Trocar de lugar</button>':''}${slotv&&cur&&b&&cur.i!==b.i?`<button type="button" class="ghost" id="d-rev">Voltar ${esc(sobren(b))}</button>`:''}${isB&&cur?'<button type="button" class="ghost" id="d-vz">Deixar vaga vazia</button>':''}<span class="sub">Orçamento livre: <b class="${restante<0?'down':''}">${fmtV(restante)}</b></span></div>
+   <div class="dact">${cur?'<button type="button" class="ghost" id="d-sw">⇄ Trocar de lugar</button><button type="button" class="ghost" id="d-an">Análise × elenco</button>':''}${slotv&&cur&&b&&cur.i!==b.i?`<button type="button" class="ghost" id="d-rev">Voltar ${esc(sobren(b))}</button>`:''}${isB&&cur?'<button type="button" class="ghost" id="d-vz">Deixar vaga vazia</button>':''}<span class="sub">Orçamento livre: <b class="${restante<0?'down':''}">${fmtV(restante)}</b></span></div>
    ${isB?`<div class="chrow" role="group" aria-label="Função">${Object.keys(FAMN).map(k=>`<button type="button" class="chip${k===f?' on':''}" data-bf="${k}">${FAMN[k]}</button>`).join('')}</div>`:''}
    <div class="tabs" role="tablist"><button type="button" role="tab" class="tab${UI.tab==='mer'?' on':''}" data-t="mer" aria-selected="${UI.tab==='mer'}">Contratar</button><button type="button" role="tab" class="tab${UI.tab==='el'?' on':''}" data-t="el" aria-selected="${UI.tab==='el'}">Do elenco</button></div>
    <label class="busca"><span class="vh">Buscar jogador</span><input type="search" id="d-q" placeholder="Buscar pelo nome" value="${esc(F.q)}" autocomplete="off"></label>`;
@@ -2256,6 +2316,8 @@ function drawer(){
   D_.querySelectorAll('.d-pa').forEach(e=>e.onchange=set(()=>{const on=[...D_.querySelectorAll('.d-pa')].filter(c=>c.checked).map(c=>c.dataset.pais);F.pa=on.length===MPAIS().length?null:on;}));
   const m=$('#d-mais');if(m)m.onclick=()=>{UI.mostrar+=12;const y=$('#drawer .sheet').scrollTop;drawer();$('#drawer .sheet').scrollTop=y;};
   const sw=$('#d-sw');if(sw)sw.onclick=()=>{fecha();entraSw(a);};
+  const dan=$('#d-an');if(dan&&cur)dan.onclick=()=>anaAbre(cur.i,isB?null:a);
+  D_.querySelectorAll('[data-an]').forEach(bt=>bt.onclick=()=>anaAbre(+bt.dataset.an,isB?null:a));
   const rv=$('#d-rev');if(rv)rv.onclick=()=>{guarda();if(isB){if(slotv&&slotv.b)slotv.p=slotv.b;}else MNT.xi[a]={p:b,b};mntDedup();mntSalvar();fecha();toast(b.n+' voltou ao time.');};
   const vz=$('#d-vz');if(vz)vz.onclick=()=>{guarda();MNT.bn[bi]=null;mntSalvar();fecha();};
   D_.querySelectorAll('[data-pk]').forEach(bt=>bt.onclick=()=>{
@@ -2276,7 +2338,7 @@ function card(x,acao,restante,impr){
   return `<article class="cd"><div class="cdh">${av(p,52)}<div class="cdn"><b>${esc(p.n)}</b><span>${crest(p.c,16)} ${esc(p.c)}${p.c==='Sem clube'?'':' · '+esc(lg(p.l)?lg(p.l).pais:'')}</span><span>${p.a.toFixed(0)} anos · ${esc(nac(p))} · <b>${fmtV(p.v)}</b></span></div>
    <div class="gn ${g==null?'':g>0.005?'up':g<-0.005?'down':''}"><strong>${g==null?'—':fmtD(g)}</strong><small>na nota da vaga</small></div></div>
    <div class="ms">${o.ent?`<div><span>Chance de dar certo</span>${meter(o.ch||0)}<b>${pc0(o.ch)}</b></div>`:''}<div><span>Encaixe no time</span>${meter(o.fit||0,100)}<b>${o.fit==null?'—':o.fit.toFixed(0)}</b></div>${o.ent?`<div><span>Estilo do clube de origem</span>${meter(o.cs||0,100)}<b>${o.cs==null?'—':o.cs.toFixed(0)+'%'}</b></div>`:''}</div>
-   <div class="cdf"><div class="tags">${tags.map(([k,s])=>`<span class="tg ${k}">${esc(s)}</span>`).join('')}<span class="tg">${esc(arq(p).k)}</span></div><button type="button" class="go" data-pk="${p.i}">${acao}</button></div></article>`;
+   <div class="cdf"><div class="tags">${tags.map(([k,s])=>`<span class="tg ${k}">${esc(s)}</span>`).join('')}<span class="tg">${esc(arq(p).k)}</span></div><div class="bt"><button type="button" class="ghost an" data-an="${p.i}" title="Compara com o elenco: o que agrega, deficiências, riscos e efeito em pontos">Analisar</button><button type="button" class="go" data-pk="${p.i}">${acao}</button></div></div></article>`;
 }
 // --------- imagem para compartilhar ---------
 const folhas={};const folha=n=>folhas[n]||(folhas[n]=imgDe('fotos/s'+n+'.jpg'));
@@ -2316,7 +2378,272 @@ async function imagem(){
   $('#ov-b').onclick=()=>cv.toBlob(async bl=>{if(!bl)return;const nome='meu_'+norm(MNT.clube).replace(/[^\w]+/g,'_')+'_2027.png';try{if(DL)await DL.save({filename:nome,data:bl});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nome;document.body.appendChild(a);a.click();a.remove();}$('#ov-s').textContent='Imagem salva.';}catch(e){$('#ov-s').textContent='Não salvou.';}},'image/png');
 }
 
-Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
+// ===== Análise completa: jogador × elenco do clube (usa todo o modelo e os JSONs do Scout) =====
+// Abre por cima da gaveta de troca. Compara o jogador com o elenco do clube escolhido na mesma função:
+// o que agrega, o que falta, riscos, métrica a métrica, efeito em pontos e contexto de mercado.
+const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null};
+let RVP=null;
+const famA=p=>fam(p)||({G:'GK',D:'CB',M:'CM',F:'ST'}[p.p]);
+const anaRV=()=>{if(RV||RVP)return RVP;RVP=fetch('scout_rv.json?v=1').then(r=>r.json()).then(x=>{RV=x;if(AN.i!=null)anaRender();}).catch(()=>{RVP=null;});return RVP;};
+const pcl=v=>v==null?'—':Math.round(v);
+const sgn=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(2).replace('.',',');
+const sgn1=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(1).replace('.',',');
+const simZ=(a,b)=>{const n=Math.min(a.z.length,b.z.length);let s=0;for(let k=0;k<n;k++){const d=((a.z[k]??0)-(b.z[k]??0))/10;s+=d*d;}return Math.max(0,100*(1-Math.sqrt(s/n)/2));};
+const mediaPc=(L,n)=>Array.from({length:n},(_,k)=>{let s=0,w=0;L.forEach(q=>{if(q.pc[k]!=null){s+=q.pc[k]*q.m;w+=q.m;}});return w?s/w:null;});
+const mediaRv=(L,n)=>RV?Array.from({length:n},(_,k)=>{let s=0,w=0;L.forEach(q=>{const r=RV[q.i];if(r&&r[k]!=null){s+=r[k]*q.m;w+=q.m;}});return w?s/w:null;}):null;
+const medN=(L,f)=>{let s=0,w=0;L.forEach(q=>{const v=f(q);if(v!=null){s+=v*q.m;w+=q.m;}});return w?s/w:null;};
+const nomes=L=>L.map(q=>q.n).join(', ');
+const statusEsc=q=>{const s=MNT.SL.find(x=>MNT.xi[x.k]&&MNT.xi[x.k].p.i===q.i);return s?'no 11 ('+s.r+')':MNT.bn.some(b=>b&&b.p.i===q.i)?'no banco':'fora do 11 e do banco';};
+
+function anaAbre(i,slot){
+  const p=mntIdx().get(+i);if(!p)return;
+  AN.i=p.i;AN.slot=slot||null;AN.ord='vant';AN.todas=false;
+  const {L}=anaElenco(p),b=slot&&MNT.base[slot];
+  AN.ref=(b&&b.i!==p.i&&L.some(q=>q.i===b.i))?b.i:'grp';
+  $('#ana').hidden=false;document.body.classList.add('lock');anaRV();anaRender();
+  const s=$('#ana .sheet');if(s)s.scrollTop=0;
+}
+function anaFecha(){AN.i=null;$('#ana').hidden=true;if(!UI.dr)document.body.classList.remove('lock');}
+// elenco do clube na mesma função do jogador (sem ele); se não houver ninguém, usa a posição ampla
+function anaElenco(p){
+  const f=famA(p);let L=MNT.el.filter(q=>q.i!==p.i&&q.p===p.p&&famA(q)===f),amplo=false;
+  if(!L.some(q=>q.m>=450)){L=MNT.el.filter(q=>q.i!==p.i&&q.p===p.p);amplo=true;}
+  const base=L.filter(q=>q.m>=450),tit=base.slice().sort((a,b)=>b.m-a.m).slice(0,VAGAS[f]||1);
+  return {f,L:L.slice().sort((a,b)=>b.m-a.m),base,tit,amplo};
+}
+// melhor vaga do 11 para ele e o efeito em pontos (mesma conta da Sugestão do Scout)
+function anaEfeito(p){
+  const E=UI.E||estado();if(!E.me||mntPlaced().has(p.i))return null;
+  const f=famA(p),B=bPts(),J_=jogosT();let slots=MNT.SL.filter(s=>s.f===f);
+  if(AN.slot){const s=MNT.SL.find(x=>x.k===AN.slot);if(s)slots=[s];}
+  if(!slots.length)return null;
+  const Kb=mntCalc();let best=null;
+  for(const s of slots){
+    const old=MNT.xi[s.k],b=MNT.base[s.k]||null;MNT.xi[s.k]={p,b};let K2;
+    try{K2=mntCalc();}finally{MNT.xi[s.k]=old;}
+    const dS=K2.dS-Kb.dS,dSa=K2.dSa-Kb.dSa,dp=J_*B.mid*dSa;
+    if(!best||dp>best.dp)best={s,old:old&&old.p,dS,dSa,dp,dr:J_*B.mid*dS,lo:J_*Math.min(B.lo,B.hi)*dSa,hi:J_*Math.max(B.lo,B.hi)*dSa};
+  }
+  try{best.sim=simCustom(MNT.clube,E.K.dS+best.dS,E.K.dSa+best.dSa);}catch(e){best.sim=null;}
+  return best;
+}
+function anaDados(p){
+  const E=UI.E||estado(),clube=MNT.clube,ent=!ehDoClube(p);
+  const {f,L,base,tit,amplo}=anaElenco(p),ms=metIdx[p.p],n=ms.length;
+  const T=TM[clube]||null,wN=(T&&T.needs)||{},wS=(T&&T.styleW)||{};
+  const mlab=T?Object.fromEntries((T.metricas||[]).map(m=>[m.k,m.l])):{};
+  const avg=mediaPc(base,n),avgT=mediaPc(tit,n);
+  const refP=AN.ref==='grp'||AN.ref==='tit'?null:L.find(q=>q.i===AN.ref)||null;
+  if(AN.ref!=='grp'&&AN.ref!=='tit'&&!refP)AN.ref='grp';
+  const grupoRef=refP?[refP]:AN.ref==='tit'?tit:base;
+  const R=refP?refP.pc:AN.ref==='tit'?avgT:avg;
+  const refNome=refP?refP.n:AN.ref==='tit'?(tit.length?'titulares da função':'elenco da função'):'elenco da função';
+  const refRa=refP?refP.ra:medN(grupoRef,q=>q.ra),refIx=refP?refP.ix:medN(grupoRef,q=>q.ix);
+  const rvp=rvOf(p),rr_=RV?(refP?(RV[refP.i]||null):mediaRv(grupoRef,n)):null;
+  const ref0=refP||tit[0]||base[0]||MNT.el[0]||null;
+  const o=mntInfo(p,ref0&&ref0.p===p.p?ref0:(MNT.el.find(q=>q.p===p.p)||ref0||MNT.el[0]));
+  const ef=anaEfeito(p);
+  const restante=E.orc-E.liq;
+  // ---- métricas ----
+  const rows=ms.map((m,k)=>{
+    const v=p.pc[k],r=R[k],a=avg[k];let melhor=null;
+    base.forEach(q=>{if(q.pc[k]!=null&&(!melhor||q.pc[k]>melhor.v))melhor={v:q.pc[k],n:q.n};});
+    return {k,key:m[0],l:m[1],v,r,a,melhor,d:v!=null&&r!=null?v-r:null,need:wN[m[0]]||0,sty:wS[m[0]]||0,raw:rvp&&rvp[k]!=null?rvp[k]:null,rraw:rr_&&rr_[k]!=null?rr_[k]:null};
+  });
+  const tg=x=>[x.need>0.3?'deficiência do time':'',x.sty>=0.4&&x.need<=0.3?'estilo do time':'',x.a!=null&&x.a<=45?'lacuna do elenco':''].filter(Boolean);
+  const detM=x=>`percentil ${pcl(x.v)} contra ${pcl(x.r)} ${refP?'de '+esc(sobren(refP)):'do elenco'}${x.raw!=null?` · ${fmtN(x.raw,x.key)}${PCT.has(x.key)?'':' por 90'}${x.rraw!=null?' contra '+fmtN(x.rraw,x.key):''}`:''}`;
+  // ---- o que agrega / deficiências ----
+  const pos=[],neg=[],P=(w,h,d)=>pos.push({w,h,d}),N=(w,h,d)=>neg.push({w,h,d});
+  rows.forEach(x=>{
+    if(x.d==null)return;const t=tg(x),tt=t.length?' · '+t.join(', '):'';
+    if(x.d>=10)P(x.d+(x.need>0.3?30:0)+(x.sty>=0.4?10:0)+(x.a!=null&&x.a<=45?15:0)+(x.v>=70?8:0),`${x.l}: acima do ${refP?esc(sobren(refP)):'elenco'}`,detM(x)+tt);
+    else if(x.d<=-10)N(-x.d+(x.need>0.3?25:0)+(x.sty>=0.4?8:0)+(x.v<=35?8:0),`${x.l}: abaixo do ${refP?esc(sobren(refP)):'elenco'}`,detM(x)+tt);
+    else if(x.v<=30)N((30-x.v)+(x.need>0.3?25:0)+(x.sty>=0.4?6:0),`Ponto fraco: ${x.l}`,detM(x)+tt);
+  });
+  const mtr=[pos,neg].map(a=>{const m=a.sort((x,y)=>y.w-x.w).slice(0,6);a.length=0;return m;});
+  const posM=mtr[0],negM=mtr[1];
+  // perfis
+  const perfT=new Set(tit.map(q=>arq(q).k)),meuP=arq(p).k,falta=(ARQ[f]||[]).map(x=>x[0]).filter(x=>!perfT.has(x));
+  if(meuP!=='Perfil equilibrado'&&falta.includes(meuP))P(40,`Perfil que falta no grupo: ${meuP}`,`Os titulares da função (${nomes(tit)||'—'}) não têm esse perfil.`);
+  const igual=tit.filter(q=>arq(q).k===meuP&&meuP!=='Perfil equilibrado');
+  if(igual.length)N(22,`Mesmo perfil de quem já joga: ${meuP}`,`${nomes(igual)} já cumpre${igual.length>1?'m':''} esse papel; ele não muda o jeito de jogar da função.`);
+  const sims=L.filter(q=>q.m>=450).map(q=>({q,s:simZ(p,q)})).sort((a,b)=>b.s-a.s);
+  if(sims.length){if(sims[0].s>=82)N(10,`Joga quase igual a ${sims[0].q.n} (${sims[0].s.toFixed(0)}% de semelhança)`,'Pouca variedade: serve mais como disputa pela vaga do que como novidade.');
+    else if(sims[0].s<62)P(14,'Perfil diferente de todos do elenco na função',`O mais parecido é ${sims[0].q.n}, com só ${sims[0].s.toFixed(0)}% de semelhança de estilo.`);}
+  // nota, projeção, tendência
+  const ra=p.ra;
+  if(ra!=null&&refRa!=null){const d=ra-refRa;
+    if(d>=0.08)P(30+d*40,`Nota ajustada acima: ${fmt2(ra)} contra ${fmt2(refRa)}`,`${sgn(d)} sobre ${refP?esc(refP.n):'o elenco da função'}; a nota já desconta a força da liga de origem.`);
+    else if(d<=-0.08)N(30-d*40,`Nota ajustada abaixo: ${fmt2(ra)} contra ${fmt2(refRa)}`,`${sgn(d)} em relação a ${refP?esc(refP.n):'o elenco da função'}.`);}
+  if(ent&&o.proj!=null&&ra!=null){const dd=o.proj-ra;
+    if(dd<=-0.1)N(18+(-dd)*40,`A nota projetada no ${clube} cai para ${fmt2(o.proj)}`,`Troca de liga e de clube costuma custar rendimento (${sgn(dd)} sobre a nota atual).`);
+    else if(dd>=0.08)P(14,`A nota projetada no ${clube} sobe para ${fmt2(o.proj)}`,`${sgn(dd)} sobre a nota atual, pelo contexto de liga e de clube.`);}
+  const tt=tnd(p);
+  if(tt&&tt.c==='up')P(18,`Em alta: ${sgn(p.td)} na nota ajustada`,`Subiu de ${fmt2(p.ta)} para ${fmt2(p.tc)} entre as duas últimas temporadas.`);
+  if(tt&&tt.c==='down')N(18,`Em queda: ${sgn(p.td)} na nota ajustada`,`Foi de ${fmt2(p.ta)} para ${fmt2(p.tc)}${p.tdc!=null?` (média do clube dele ${sgn(p.tdc)})`:''}.`);
+  if(p.ts)P(22,'Talento que a nota ainda não mostra',`As métricas preveem nota ${fmt2(p.tp)} contra ${fmt2(p.tb)} só pela nota e idade${(p.tw||[]).length?': '+(p.tw||[]).map(k=>(TAL.rotulos||{})[k]||k).join(', '):''}.`);
+  if(p.pj!=null&&refRa!=null&&p.pj-refRa>=0.1)P(8,`Projeção da próxima temporada: ${fmt2(p.pj)}`,`±${fmt2(p.pq)}; modelo de projeção com idade, posição e contexto.`);
+  // idade, amostra, titularidade
+  if(p.a<=23&&(p.ix||0)>=50)P(16,`Jovem (${p.a.toFixed(0)} anos) já com bom nível`,`Índice ${p.ix}; valor de mercado ${fmtV(p.v)} tende a subir se a nota se mantiver.`);
+  else if(p.a>=24&&p.a<=29)P(6,`Idade de auge (${p.a.toFixed(0)} anos)`,'Longe do declive físico e do período de maior valorização.');
+  if(p.a>=31)N(14+(p.a-31)*3,`${p.a.toFixed(0)} anos: ciclo curto`,'Risco de queda de rendimento e pouco valor de revenda.');
+  if(p.m<900)N(20,`Amostra pequena: ${p.m} minutos`,'Percentis e nota podem mudar bastante com mais jogos.');
+  if(p.ti!=null&&p.ti>=80&&p.m>=1800)P(10,`Titular absoluto no clube atual (${p.ti}%)`,'Tem sequência e ritmo de jogo.');
+  else if(p.ti!=null&&p.ti<=40&&p.m>=450)N(10,`Reserva no clube atual (${p.ti}% de titularidade)`,'Pode precisar de tempo para ganhar ritmo.');
+  // forma
+  const fo=FORMA.jogadores&&FORMA.jogadores[p.i];
+  if(fo){
+    if(fo.u5!=null&&fo.m!=null){const d=fo.u5-fo.m;if(d>=0.3)P(14,`Boa fase: ${fmtN1(fo.u5)} nos últimos 5 jogos`,`Contra ${fmtN1(fo.m)} da temporada no Brasileirão.`);else if(d<=-0.3)N(12,`Fase ruim: ${fmtN1(fo.u5)} nos últimos 5 jogos`,`Contra ${fmtN1(fo.m)} da temporada no Brasileirão.`);}
+    if(fo.n>=15&&fo.dp<=0.5&&fo.fr<=0.1)P(12,'Regular de jogo a jogo',`Desvio da nota ${fmtN1(fo.dp)} e só ${(fo.fr*100).toFixed(0)}% de jogos fracos.`);
+    if(fo.n>=15&&(fo.dp>=0.7||fo.fr>=0.25))N(12,'Irregular de jogo a jogo',`Desvio da nota ${fmtN1(fo.dp)} e ${(fo.fr*100).toFixed(0)}% de jogos abaixo de 6,0.`);
+  }
+  // disponibilidade
+  const di=DISP.jogadores&&DISP.jogadores[p.i],rk=riscoLesao(p);
+  if(di){
+    if(di.agora)N(40,'Está fora por lesão no fim da temporada',`Tipo mais comum nele: ${di.tp||'não informado'}.`);
+    if(rk&&rk.nivel.l==='alto')N(22,`Risco alto de lesão (${(rk.pr*100).toFixed(0)}%)`,`${di.les} jogos perdidos por lesão em ${di.jan} do clube, ${di.per} ${di.per===1?'período':'períodos'}.`);
+    else if(di.jan>=20&&di.les===0)P(12,'Sem nenhuma lesão no Brasileirão 2026',`Esteve disponível em ${di.jog} de ${di.jan} jogos do ${di.cl}.`);
+  }
+  // bola parada e goleiro
+  const bj=BP.jogadores&&BP.jogadores[p.i],bg=BP.goleiros&&BP.goleiros[p.i];
+  if(bj){
+    const sq=k=>Math.max(0,...MNT.el.map(q=>{const j=BP.jogadores&&BP.jogadores[q.i];return j&&j[k]&&j.cl===clube?(k==='cab'?j.cab[3]:j.fk[1]):0;}));
+    if(bj.cab&&bj.cab[2]>=3)P(14,`Ameaça de cabeça: ${bj.cab[2]} gols`,`${bj.cab[0]} finalizações de cabeça, xG ${fmtN1(bj.cab[1])} (${fmtN1(bj.cab[3])} por 90); o melhor do elenco tem ${fmtN1(sq('cab'))} por 90.`);
+    if(bj.fk&&(bj.fk[2]>=2||bj.fk[0]>=15))P(14,'Cobra falta direta',`${bj.fk[0]} chutes, ${bj.fk[2]} gols, xG ${fmtN1(bj.fk[1])} (o melhor do elenco tem xG ${fmtN1(sq('fk'))}).`);
+    if(bj.pen&&bj.pen[0]>=3)P(8,`Cobrador de pênalti: ${bj.pen[1]} em ${bj.pen[0]}`,'A conversão de pênalti oscila muito; vale como opção, não como garantia.');
+  }
+  if(bg){if(bg.prev>=2)P(16,`Evita gols: ${sgn1(bg.prev)} acima do esperado`,`${bg.g} gols sofridos contra ${fmtN1(bg.xgot)} esperados pela qualidade dos chutes. Esse índice se repete pouco entre períodos.`);
+    else if(bg.prev<=-2)N(16,`Gols a mais que o esperado: ${sgn1(bg.prev)}`,`${bg.g} gols sofridos contra ${fmtN1(bg.xgot)} esperados. Esse índice oscila bastante.`);}
+  // encaixe, estilo, mercado
+  if(o.fit!=null){if(o.fit>=65)P(20,`Encaixa no estilo do ${clube} (encaixe ${o.fit.toFixed(0)})`,'Forte nas métricas que o time mais precisa e no estilo de jogo dele.');else if(o.fit<=45)N(16,`Encaixe baixo no estilo do time (${o.fit.toFixed(0)})`,'Fraco nas métricas que o time mais precisa.');}
+  if(ent&&o.cs!=null){if(o.cs>=70)P(14,`Vem de clube de estilo parecido (${o.cs.toFixed(0)}%)`,'Já joga num sistema semelhante ao do seu clube.');else if(o.cs<=40)N(10,`Vem de clube de estilo bem diferente (${o.cs.toFixed(0)}%)`,'Pode precisar de tempo para se adaptar ao modo de jogar.');}
+  if(ent){
+    if(p.c==='Sem clube')P(25,'Livre no mercado','Sem taxa de transferência; o custo é só salário e luvas.');
+    else if(p.k&&p.k<=2026)P(18,`Contrato até ${p.k}`,'Negociação mais barata e pode assinar pré-contrato.');
+    const tx=taxaEst(p),custo=custoEf(p);
+    if(custo!=null&&custo>restante&&restante>=0)N(28,`Custa mais do que o orçamento livre`,`Custo estimado ${fmtV(custo)}${tx?` (faixa ${fmtV(tx.lo)} a ${fmtV(tx.hi)})`:''} contra ${fmtV(restante)} livres.`);
+    else if(custo!=null&&custo>0)P(8,`Cabe no orçamento: ${fmtV(custo)} de custo estimado`,`Sobram ${fmtV(restante-custo)} depois dele.`);
+    if(o.pl){
+      if(o.pl.logit<PL_MIN)N(32,'Dificilmente aceitaria vir',(o.pl.mot||[]).filter(m=>m[0]==='b').map(m=>m[1]).join('; ')||'O modelo de mercado vê o destino como pouco provável.');
+      else{const g=(o.pl.mot||[]).filter(m=>m[0]==='g').map(m=>m[1]);if(o.pl.nota>=60)P(14,'Tende a aceitar vir',g.join('; ')||'O perfil de clube e de liga favorece a transferência.');
+        const b=(o.pl.mot||[]).filter(m=>m[0]==='b').map(m=>m[1]);if(b.length)N(12,'Fatores contra a vinda',b.join('; '));}
+    }
+    if(p.l==='bra')P(14,'Já joga no futebol brasileiro','Sem custo de adaptação de liga, clima e viagens.');
+    else if(p.c!=='Sem clube'){const A=ADP.liga&&ADP.liga[p.l];if(adaptNota(p)<70)N(18,`Adaptação difícil: nota ${adaptNota(p).toFixed(0)} de 100`,A?`Só ${(A.sucesso*100).toFixed(0)}% dos vindos de ${A.pais} deram certo na Série A (${A.n} chegadas) contra ${(ADP.sucesso_de_clube_bra*100).toFixed(0)}% de quem veio de clube brasileiro.`:'Sem amostra suficiente da liga de origem.');}
+    if(o.ch!=null){if(o.ch>=0.55)P(16,`Boa chance de dar certo: ${pc0(o.ch)}`,'Modelo treinado em contratações reais: virar titular e render acima da média do elenco.');else if(o.ch<0.3)N(20,`Chance baixa de dar certo: ${pc0(o.ch)}`,'O ganho de nota sobre o elenco é pequeno para esse nível de risco.');}
+  }
+  const se=SEL[String(p.i)];if(se&&se[0]>=10)P(8,`${se[0]} jogos pela seleção (${se[1]})`,'Nível comprovado em jogos internacionais.');
+  if(AN.slot){const s=MNT.SL.find(x=>x.k===AN.slot);if(s&&famA(p)!==s.f)N(15,`Fora da função: joga de ${FAMN[famA(p)]}, a vaga é de ${s.r}`,'O rendimento fora da posição de origem costuma cair.');}
+  pos.push(...posM);neg.push(...negM);
+  pos.sort((a,b)=>b.w-a.w);neg.sort((a,b)=>b.w-a.w);
+  return {p,E,ent,f,L,base,tit,amplo,ms,T,rows,R,refP,refNome,refRa,refIx,avg,o,ef,restante,pos:pos.slice(0,9),neg:neg.slice(0,9),falta,sims,mlab,rvp,wN,wS};
+}
+const anaChip=(a,v,l,on)=>`<button type="button" class="chip${on?' on':''}" data-${a}="${esc(v)}">${l}</button>`;
+function anaRender(){
+  const p=AN.i!=null&&mntIdx().get(AN.i);if(!p||!MNT)return;
+  const box=$('#an-body'),sh=$('#ana .sheet'),y=sh?sh.scrollTop:0;
+  let D;try{D=anaDados(p);}catch(e){box.innerHTML='<p class="empty" style="padding:16px">Não foi possível montar a análise: '+esc(e.message)+'</p>';console.error(e);return;}
+  const {E,o,ef,L,tit,rows,refP}=D,ent=D.ent,f=D.f,clube=MNT.clube;
+  const arqs=arq(p),art2=arqs.all[1]&&arqs.all[1].v>=55&&arqs.k!=='Perfil equilibrado'?' · também '+arqs.all[1].n.toLowerCase():'';
+  // ---- veredicto ----
+  let ver,cls='';
+  if(ef){if(ef.dp>=1.5){ver='Melhora o time';cls='up';}else if(ef.dp>=0.4){ver='Melhora um pouco';cls='up';}else if(ef.dp>-0.4)ver='Praticamente não muda o time';else{ver='Piora o time';cls='down';}}
+  else ver=ent?'Sem vaga no 11 para comparar':'Já é do elenco do '+clube;
+  const nM=rows.filter(x=>x.d!=null),mel=nM.filter(x=>x.d>=10).length,pio=nM.filter(x=>x.d<=-10).length;
+  const dRa=p.ra!=null&&D.refRa!=null?p.ra-D.refRa:null;
+  const par=[`<b>${esc(p.n)}</b> é <b>${esc(arqs.k.toLowerCase())}</b>${esc(art2)} (${esc(pdn(p).toLowerCase())}, ${p.a.toFixed(0)} anos${p.c==='Sem clube'?', livre no mercado':', '+esc(p.c)}). `+
+    (nM.length?`Contra ${refP?'<b>'+esc(refP.n)+'</b>':'o elenco do '+esc(clube)+' na função'}, ele fica acima em <b>${mel}</b> de ${nM.length} métricas (10 pontos de percentil ou mais) e abaixo em <b>${pio}</b>${dRa!=null?`; na nota ajustada pela liga, ${Math.abs(dRa)<0.05?'é praticamente igual':'está '+fmt2(Math.abs(dRa))+(dRa>0?' acima':' abaixo')}`:''}.`:'Faltam métricas comparáveis.')];
+  if(ef)par.push(`Colocado ${ef.old?'no lugar de <b>'+esc(sobren(ef.old))+'</b>':'na vaga de '+esc(ef.s.r)} (${esc(ef.s.r)}), o time vai de <b>${E.ptsA.toFixed(0)}</b> para cerca de <b>${(E.ptsA+ef.dp).toFixed(0)}</b> pontos contando o risco de adaptação (${sgn1(ef.dp)}; sem o risco, ${sgn1(ef.dr)}). Os pontos têm faixa de incerteza grande: ${sgn1(ef.lo)} a ${sgn1(ef.hi)}.`);
+  else if(!ent)par.push(`Hoje está <b>${esc(statusEsc(p))}</b> no seu time.`);
+  // ---- tiles ----
+  const tl=(l,v,s,c)=>`<div class="an-t"><span class="lbl">${l}</span><strong class="${c||''}">${v}</strong><small>${s||''}</small></div>`;
+  const dIx=p.ix!=null&&D.refIx!=null?p.ix-D.refIx:null;
+  const tiles=[
+    tl('Índice Scout',p.ix??'—',D.refIx!=null?`${D.refNome}: ${D.refIx.toFixed(0)}${dIx!=null?' ('+(dIx>=0?'+':'−')+Math.abs(dIx).toFixed(0)+')':''}`:'',dIx>=3?'up':dIx<=-3?'down':''),
+    tl('Nota ajustada',fmt2(p.ra),D.refRa!=null?`${D.refNome}: ${fmt2(D.refRa)}`:'',dRa!=null&&dRa>=0.05?'up':dRa<=-0.05?'down':''),
+    ent&&o.proj!=null?tl(`Projeção no ${esc(clube)}`,fmt2(o.proj),'já com a correção de otimismo'):'',
+    ent&&o.ch!=null?tl('Chance de dar certo',pc0(o.ch),'virar titular e render acima da média',o.ch>=0.55?'up':o.ch<0.3?'down':''):'',
+    ent&&o.pl?tl('Aceitaria vir?',o.pl.logit<PL_MIN?'Dificilmente':o.pl.nota>=60?'Provável':'Possível',`nota de plausibilidade ${o.pl.nota.toFixed(0)}`,o.pl.logit<PL_MIN?'down':o.pl.nota>=60?'up':''):'',
+    ef?tl('Efeito em pontos',sgn1(ef.dp),`no lugar de ${ef.old?esc(sobren(ef.old)):'vaga vazia'}`,ef.dp>=0.4?'up':ef.dp<=-0.4?'down':''):'',
+    tl('Valor de mercado',fmtV(p.v),ent?(p.c==='Sem clube'?'livre no mercado':(p.k?'contrato até '+p.k:'contrato —')):(p.k?'contrato até '+p.k:'contrato —'))
+  ].filter(Boolean).join('');
+  // ---- bullets ----
+  const li=(x,c)=>`<li class="${c}"><b>${x.h}</b><span>${x.d}</span></li>`;
+  const bl=(a,c,v)=>a.length?`<ul class="an-ul">${a.map(x=>li(x,c)).join('')}</ul>`:`<p class="empty">${v}</p>`;
+  // ---- comparador ----
+  const refChips=[anaChip('ref','grp','Elenco da função (média)',AN.ref==='grp'),D.tit.length?anaChip('ref','tit','Só os titulares da função',AN.ref==='tit'):'',...D.L.filter(q=>q.m>=450).map(q=>anaChip('ref',q.i,esc(sobren(q)),AN.ref===q.i))].join('');
+  const ordem={vant:(a,b)=>(b.d??-99)-(a.d??-99),desv:(a,b)=>(a.d??99)-(b.d??99),time:(a,b)=>(b.need*2+b.sty)-(a.need*2+a.sty)||(b.d??0)-(a.d??0),pad:(a,b)=>a.k-b.k}[AN.ord];
+  const lista=rows.slice().sort(ordem),vis=AN.todas?lista:lista.slice(0,10);
+  const bar=x=>{const c=x.d==null?'':x.d>=10?'':x.d<=-10?' dn':' md';
+    return `<div class="an-row"><span class="an-l" title="${esc(x.l)}">${esc(x.l)}${x.need>0.3?' <em class="nd" title="O time tem deficiência nesta métrica">time precisa</em>':x.sty>=0.4?' <em class="st" title="Faz parte do estilo de jogo do time">estilo</em>':''}</span>
+     <span class="an-bar" aria-hidden="true"><i class="${c.trim()}" style="width:${x.v==null?0:x.v}%"></i>${x.r!=null?`<u style="left:${x.r}%" title="${esc(D.refNome)}: ${pcl(x.r)}"></u>`:''}${x.melhor&&!refP?`<s style="left:${x.melhor.v}%" title="Melhor do elenco: ${esc(x.melhor.n)} (${x.melhor.v})"></s>`:''}</span>
+     <span class="an-n"><b>${pcl(x.v)}</b> <span class="sub">× ${pcl(x.r)}</span> <b class="${x.d==null?'':x.d>=10?'up':x.d<=-10?'down':'sub'}">${x.d==null?'':(x.d>0?'+':x.d<0?'−':'')+Math.abs(Math.round(x.d))}</b>${x.raw!=null?`<small>${fmtN(x.raw,x.key)}${x.rraw!=null?' × '+fmtN(x.rraw,x.key):''}</small>`:''}</span></div>`;};
+  // ---- tabela do elenco ----
+  const tab=D.L.map(q=>{
+    const sim=q.p===p.p?simZ(p,q):null;let a=0,b=0;D.ms.forEach((m,k)=>{if(p.pc[k]!=null&&q.pc[k]!=null){const d=p.pc[k]-q.pc[k];if(d>=8)a++;else if(d<=-8)b++;}});
+    const dr=p.ra!=null&&q.ra!=null?p.ra-q.ra:null,t=tnd(q);
+    return `<tr class="${AN.ref===q.i?'on':''}${q.m<450?' lo':''}"><td><b>${esc(q.n)}</b><div class="sub">${esc(statusEsc(q))}</div></td><td>${esc(arq(q).k)}</td><td class="num">${q.a.toFixed(0)}</td><td class="num">${q.m}${q.ti!=null?`<div class="sub">${q.ti}% tit.</div>`:''}</td><td class="num">${fmt2(q.ra)}${t?`<div class="${t.c}">${t.s}</div>`:''}</td><td class="num">${q.ix??'—'}</td><td class="num ${dr==null?'':dr>=0.05?'up':dr<=-0.05?'down':''}">${dr==null?'—':sgn(dr)}</td><td class="num"><span class="up">${a}</span> / <span class="down">${b}</span></td><td class="num">${sim==null?'—':sim.toFixed(0)+'%'}</td><td><button type="button" class="chip" data-ref="${q.i}">Comparar</button></td></tr>`;}).join('');
+  // ---- efeito ----
+  const s0=E.sim,s1=ef&&ef.sim;
+  const efHtml=ef?`<p class="sub" style="margin:0 0 8px">Simulação da temporada 2027 (2.000 rodadas) com ele no lugar de ${ef.old?esc(ef.old.n):'vaga vazia'} (${esc(ef.s.r)}), contando o risco de adaptação. O resto do elenco fica como está agora.</p>
+    <div class="an-cmp"><div class="an-cc"><span class="lbl">Hoje</span><strong>${E.ptsA.toFixed(0)}</strong><small>pontos${s0?' · '+p1(s0.a.pos)+'º':''}</small></div><div class="an-cc ar">→</div><div class="an-cc"><span class="lbl">Com ele</span><strong>${(E.ptsA+ef.dp).toFixed(0)}</strong><small>pontos${s1?' · '+p1(s1.a.pos)+'º':''}</small></div></div>
+    ${s0&&s1?`<div class="chs">${[['Título','t1'],['G4','g4'],['G6','g6'],['Rebaixamento','z4']].map(([l,k])=>{const a=s0.a[k],b=s1.a[k],dd=b-a,inv=k==='z4';return `<div class="ln"><span>${l}</span>${meter(b,1,inv?'neg':'')}<b>${pc0(b)}</b><small class="${Math.abs(dd)<0.005?'':(dd>0)!==inv?'up':'down'}">${Math.abs(dd)<0.005?'=':(dd>0?'+':'−')+Math.abs(dd*100).toFixed(0)+' p.p.'}</small></div>`;}).join('')}</div>`:''}`
+    :`<p class="empty">${ent?'Sem vaga no 11 para simular: já está escalado ou a função não existe na formação atual.':'Ele já está no seu time ou no banco: o efeito dele está no placar principal.'}</p>`;
+  // ---- mercado e contrato ----
+  const tx=ent?taxaEst(p):null,hist=p.hist&&p.hist.length?p.hist.map(h=>`${esc(h[0])} (${esc((META.ligas[h[1]]||{pais:h[1]}).pais)}) ${h[2]} min`).join(' · '):'';
+  const eo=estiloClube(p),et=TM[clube];
+  const mer=`<ul class="an-ul plain">
+    <li><b>Contrato e valor</b><span>${fmtV(p.v)}${p.k?' · contrato até '+p.k:' · contrato —'}${p.c==='Sem clube'?' · livre':''}${p.pe?' · pé '+(p.pe==='R'?'direito':'esquerdo'):''}${p.h?' · '+p.h+' cm':''}</span></li>
+    ${ent?`<li><b>Custo estimado de aquisição</b><span>${tx?`${fmtV(custoEf(p))} (faixa de 80%: ${fmtV(tx.lo)} a ${fmtV(tx.hi)}), calculado sobre ${CUST.n?CUST.n.toLocaleString('pt-BR'):'—'} transferências reais`:'sem estimativa'}. Orçamento livre do clube: ${fmtV(D.restante)}.</span></li>`:''}
+    ${ent&&o.pl&&(o.pl.mot||[]).length?`<li><b>Aceitaria vir?</b><span>${o.pl.mot.map(m=>`<span class="tg ${m[0]}">${esc(m[1])}</span>`).join(' ')}</span></li>`:''}
+    ${hist?`<li><b>Passagens somadas na análise</b><span>${hist}</span></li>`:''}
+    ${p.tl?`<li><b>Veio da liga</b><span>${esc(lgNome(p.tl))}</span></li>`:''}
+    ${eo&&ent?`<li><b>Estilo do clube de origem</b><span>${(eo.estilo||[]).slice(0,4).map(x=>`<span class="tg" title="${esc(x[1])}">${esc(x[0])}</span>`).join(' ')||'sem traço destacado'}${o.cs!=null?` · ${o.cs.toFixed(0)}% parecido com o do ${esc(clube)}`:''}</span></li>`:''}
+    ${et?`<li><b>Estilo do ${esc(clube)}</b><span>${(et.estilo||[]).map(x=>`<span class="tg" title="${esc(x[1])}">${esc(x[0])}</span>`).join(' ')||'sem traço destacado'}</span></li>`:''}
+    ${et&&(et.deficits||[]).length?`<li><b>Deficiências do ${esc(clube)}</b><span>${et.deficits.map(k=>`<span class="tg b">${esc(D.mlab[k]||k)}</span>`).join(' ')}</span></li>`:''}
+    ${D.falta.length?`<li><b>Perfis que faltam no grupo</b><span>${D.falta.map(x=>`<span class="tg ${x===arqs.k?'g':''}">${esc(x)}</span>`).join(' ')}</span></li>`:''}
+  </ul>`;
+  const det=[formaBloco(p),dispBloco(p),bpBloco(p),adaptBloco(p)].filter(Boolean).join('');
+  const rvMsg=RV?'':'<p class="sub">Carregando os valores por 90 minutos…</p>';
+  // ---- ação ----
+  const alvo=ef?ef.s:null,podeIr=ent&&alvo;
+  const acao=podeIr?`<button type="button" class="go" data-ago="1">Contratar no lugar de ${ef.old?esc(sobren(ef.old)):'vaga vazia'}</button>`:'';
+  box.innerHTML=`<header class="dh"><div class="who">${av(p,64)}<div><span class="lbl">Análise × elenco do ${esc(clube)}</span><h2 id="an-t">${esc(p.n)}</h2><span class="sub">${crest(p.c,14)} ${esc(p.c)}${p.c==='Sem clube'?'':' · '+esc(lgNome(p.l))} · ${esc(pdn(p))} · ${p.a.toFixed(0)} anos</span></div></div><button type="button" class="x" id="an-x" aria-label="Fechar análise">✕</button></header>
+  <div class="an-wrap">
+   <section class="an-ver ${cls}"><div class="an-vh"><span class="lbl">Resultado</span><h3>${esc(ver)}</h3></div><p>${par.join('</p><p>')}</p>${acao?`<div class="dact">${acao}<span class="sub">Fecha a análise e põe o jogador no 11.</span></div>`:''}</section>
+   <div class="an-k">${tiles}</div>
+   <div class="an-2"><section class="an-sec pos"><h3>O que ele agrega</h3>${bl(D.pos,'p','Nada que se destaque frente ao elenco.')}</section>
+   <section class="an-sec neg"><h3>Deficiências e riscos</h3>${bl(D.neg,'n','Nenhum ponto de atenção relevante.')}</section></div>
+   <section class="an-sec"><h3>Métrica a métrica</h3>
+    <div class="fl"><span class="lbl">Comparar com${D.amplo?' (função parecida, poucos jogadores na exata)':''}</span><div class="chrow">${refChips}</div></div>
+    <div class="fl"><span class="lbl">Ordenar</span><div class="chrow">${[['vant','Maior vantagem'],['desv','Maior desvantagem'],['time','O que o time precisa'],['pad','Ordem padrão']].map(([v,l])=>anaChip('ord',v,l,AN.ord===v)).join('')}</div></div>
+    <div class="an-leg"><span><i class="lg1"></i>barra = percentil dele entre ${POS[p.p]==='GOL'?'goleiros':POS[p.p]==='DEF'?'defensores':POS[p.p]==='MEI'?'meio-campistas':'atacantes'} das ${NL} ligas</span><span><u class="lg2"></u>${esc(D.refNome)}</span>${!refP?'<span><s class="lg3"></s>melhor do elenco</span>':''}<span>números: dele × referência, diferença; abaixo, valor real por 90 min</span></div>
+    <div class="an-rows">${vis.map(bar).join('')}</div>${lista.length>vis.length?`<button type="button" class="more" data-todas="1">Mostrar as ${lista.length} métricas</button>`:''}${rvMsg}</section>
+   <section class="an-sec"><h3>O elenco do ${esc(clube)} na função (${esc(FAMN[f]||'')})</h3>${D.L.length?`<div class="twrap"><table class="an-tb"><thead><tr><th>Jogador</th><th>Perfil</th><th>Idade</th><th>Min</th><th>Nota aj.</th><th>Índice</th><th title="Nota ajustada dele menos a do jogador da linha">Dele −</th><th title="Métricas em que ele está 8+ pontos acima / abaixo">Acima / abaixo</th><th title="Semelhança de estilo de jogo">Estilo</th><th></th></tr></thead><tbody>${tab}</tbody></table></div><p class="sub">“Dele −” mostra a nota ajustada dele menos a de cada jogador. “Estilo” é a semelhança de jogo: perto de 100% é o mesmo tipo de jogador.</p>`:'<p class="empty">Nenhum jogador do elenco nessa posição.</p>'}</section>
+   <section class="an-sec"><h3>Efeito no time</h3>${efHtml}</section>
+   <details class="an-sec"><summary>Mercado, contrato e contexto do clube</summary>${mer}</details>
+   ${det?`<details class="an-sec an-det"><summary>Forma, disponibilidade, bola parada e adaptação</summary>${det}</details>`:''}
+   <p class="sub an-nt">Notas e percentis: Sofascore, ajustados pela força da liga. É uma estimativa para estudar e brincar, não uma previsão: o efeito em pontos de um único jogador tem faixa de incerteza grande, e vantagens de poucos pontos de percentil são ruído.</p>
+  </div>`;
+  box.onclick=ev=>{
+    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],#an-x');if(!t)return;
+    if(t.id==='an-x'){anaFecha();return;}
+    if(t.dataset.ref!=null){const v=t.dataset.ref;AN.ref=(v==='grp'||v==='tit')?v:+v;}
+    else if(t.dataset.ord!=null)AN.ord=t.dataset.ord;
+    else if(t.dataset.todas!=null)AN.todas=true;
+    else if(t.dataset.ago!=null){anaContrata(p,ef);return;}
+    anaRender();
+  };
+  if(sh)sh.scrollTop=y;
+}
+function anaContrata(p,ef){
+  if(!ef)return;guarda();const antes=UI.E&&UI.E.pts;
+  MNT.xi[ef.s.k]={p,b:MNT.base[ef.s.k]||null};MNT.vend.delete(p.i);mntDedup();mntSalvar();
+  anaFecha();if(UI.dr)fecha();else appRender();
+  const dep=UI.E&&UI.E.pts;toast(`${p.n} ${ehDoClube(p)?'escalado':'contratado'}${antes!=null&&dep!=null?`: pontos ${antes.toFixed(0)} → ${dep.toFixed(0)}`:''}.`);
+}
+
+Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
   // o que só enfeita ou aparece ao abrir uma ficha chega depois: a página já está usável
   const refrescar=()=>{appRender();};
   Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json?v=2').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});
