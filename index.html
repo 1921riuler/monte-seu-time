@@ -2105,6 +2105,7 @@ const SPN=10,FAB={GK:'GOL',CB:'ZAG',FB:'LAT',CM:'VOL',AM:'MEI',W:'PON',ST:'ATA'}
 const sprSt=(i,s)=>{const e=SPR&&SPR[i];if(!e)return '';return `background-image:url(fotos/s${e[0]}.jpg);background-size:${SPN*100}% ${SPN*100}%;background-position:${(e[1]%SPN)/(SPN-1)*100}% ${Math.floor(e[1]/SPN)/(SPN-1)*100}%`;};
 const inic=n=>esc(String(n||'').split(/\s+/).filter(Boolean).map(x=>x[0]).slice(0,2).join(''));
 const av=(p,s,cls='')=>{const st=p?sprSt(p.i,s):'';return `<span class="av ${cls}" style="width:${s}px;height:${s}px;${st}">${st?'':(p?inic(p.n):'+')}</span>`;};
+const nomeG=p=>{const w=String(p.n).split(/\s+/).filter(Boolean);if(w.length<=2)return w.join(' ');const ult=w[w.length-1];return w[0]+' '+(ult.length<=3&&w.length>2?w[w.length-2]+' '+ult:ult);};
 const sobren=p=>{const w=String(p.n).split(/\s+/);return w.length>1&&w[w.length-1].length<=3?w.slice(-2).join(' '):w[w.length-1];};
 const pc0=v=>v==null?'—':v<0.005?'<1%':(v*100).toFixed(0)+'%';
 const p1=v=>v.toFixed(1).replace('.',',');
@@ -2497,13 +2498,13 @@ function anaDados(p){
     return {k,key:m[0],l:m[1],v,r,a,melhor,d:v!=null&&r!=null?v-r:null,need:wN[m[0]]||0,sty:wS[m[0]]||0,raw:rvp&&rvp[k]!=null?rvp[k]:null,rraw:rr_&&rr_[k]!=null?rr_[k]:null};
   });
   const tg=x=>[x.need>0.3?'deficiência do time':'',x.sty>=0.4&&x.need<=0.3?'estilo do time':'',x.a!=null&&x.a<=45?'lacuna do elenco':''].filter(Boolean);
-  const detM=x=>`percentil ${pcl(x.v)} contra ${pcl(x.r)} ${refP?'de '+esc(sobren(refP)):'do elenco'}${x.raw!=null?` · ${fmtN(x.raw,x.key)}${PCT.has(x.key)?'':' por 90'}${x.rraw!=null?' contra '+fmtN(x.rraw,x.key):''}`:''}`;
+  const detM=x=>`percentil ${pcl(x.v)} contra ${pcl(x.r)} ${refP?'de '+esc(nomeG(refP)):'do elenco'}${x.raw!=null?` · ${fmtN(x.raw,x.key)}${PCT.has(x.key)?'':' por 90'}${x.rraw!=null?' contra '+fmtN(x.rraw,x.key):''}`:''}`;
   // ---- o que agrega / deficiências ----
   const pos=[],neg=[],P=(w,h,d)=>pos.push({w,h,d}),N=(w,h,d)=>neg.push({w,h,d});
   rows.forEach(x=>{
     if(x.d==null)return;const t=tg(x),tt=t.length?' · '+t.join(', '):'';
-    if(x.d>=10)P(x.d+(x.need>0.3?30:0)+(x.sty>=0.4?10:0)+(x.a!=null&&x.a<=45?15:0)+(x.v>=70?8:0),`${x.l}: acima do ${refP?esc(sobren(refP)):'elenco'}`,detM(x)+tt);
-    else if(x.d<=-10)N(-x.d+(x.need>0.3?25:0)+(x.sty>=0.4?8:0)+(x.v<=35?8:0),`${x.l}: abaixo do ${refP?esc(sobren(refP)):'elenco'}`,detM(x)+tt);
+    if(x.d>=10)P(x.d+(x.need>0.3?30:0)+(x.sty>=0.4?10:0)+(x.a!=null&&x.a<=45?15:0)+(x.v>=70?8:0),`${x.l}: acima do ${refP?esc(nomeG(refP)):'elenco'}`,detM(x)+tt);
+    else if(x.d<=-10)N(-x.d+(x.need>0.3?25:0)+(x.sty>=0.4?8:0)+(x.v<=35?8:0),`${x.l}: abaixo do ${refP?esc(nomeG(refP)):'elenco'}`,detM(x)+tt);
     else if(x.v<=30)N((30-x.v)+(x.need>0.3?25:0)+(x.sty>=0.4?6:0),`Ponto fraco: ${x.l}`,detM(x)+tt);
   });
   const mtr=[pos,neg].map(a=>{const m=a.sort((x,y)=>y.w-x.w).slice(0,6);a.length=0;return m;});
@@ -2628,7 +2629,7 @@ function anaScat(D,p){
   const pool=base.filter(q=>AN.lg.has(String(q.l))).slice(0,1800);
   const lgBox=AN.nuvem&&lgs.length?`<details class="an-lg"${AN.lgOpen?' open':''}><summary>Ligas na nuvem (${lgs.filter(k=>AN.lg.has(k)).length} de ${lgs.length})</summary><div class="chrow wrap">${[['todas','Todas'],['nenhuma','Nenhuma'],['dele','Só a dele'],['clube','Só a do clube']].map(([v,l])=>`<button type="button" class="chip q" data-lgq="${v}">${l}</button>`).join('')}</div><div class="chrow wrap">${lgs.map(k=>anaChip('lg',k,esc(lgNome(k))+' <small>'+cnt[k]+'</small>',AN.lg.has(k))).join('')}</div></details>`:'';
   const grid=ticks(x0d,x1d).map(v=>`<line x1="${sx(v)}" y1="${mt}" x2="${sx(v)}" y2="${mt+ph}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${sx(v)}" y="${mt+ph+16}" text-anchor="middle" font-size="12" fill="var(--mu)">${v}</text>`).join('')+ticks(y0d,y1d).map(v=>`<line x1="${ml}" y1="${sy(v)}" x2="${ml+pw}" y2="${sy(v)}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${ml-7}" y="${sy(v)+4}" text-anchor="end" font-size="12" fill="var(--mu)">${v}</text>`).join('');
-  const tipo=q=>`${sobren(q)} (${q.c}${q.l?' · '+lgNome(q.l):''}) · ${lx} ${pcl(q.pc[X])} · ${ly} ${pcl(q.pc[Y])} · ${q.a.toFixed(0)} anos${q.v?' · '+fmtV(q.v):''}`;
+  const tipo=q=>`${nomeG(q)} (${q.c}${q.l?' · '+lgNome(q.l):''}) · ${lx} ${pcl(q.pc[X])} · ${ly} ${pcl(q.pc[Y])} · ${q.a.toFixed(0)} anos${q.v?' · '+fmtV(q.v):''}`;
   const clk=q=>ehDoClube(q)?'':` data-aid="${q.i}"`;
   const cl=pool.filter(inD).map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="3.2" fill="${C_G}" fill-opacity=".4" data-tip="${esc(tipo(q))}"${clk(q)}/>`).join('');
   const el=D.L.filter(q=>q.pc[X]!=null&&q.pc[Y]!=null&&inD(q));
@@ -2647,7 +2648,7 @@ function anaScat(D,p){
   const lim=nm==='mais'?22:8;let nTop=0,labs='';
   cand.forEach(c=>{
     if(c.w===3&&nTop>=lim)return;
-    const q=c.q,x0=sx(q.pc[X]),y0=sy(q.pc[Y]),t=cut(sobren(q),c.b?20:15),fs=c.b?14:12,wd=t.length*fs*0.62+10;
+    const q=c.q,x0=sx(q.pc[X]),y0=sy(q.pc[Y]),t=cut(nomeG(q),c.b?24:18),fs=c.b?14:12,wd=t.length*fs*0.62+10;
     for(const dir of [1,-1]){
       const bx=dir>0?x0+(c.b?13:9):x0-(c.b?13:9)-wd,by=y0-fs/2-1,bb=[bx,by,bx+wd,by+fs+2];
       if(bb[0]<ml-2||bb[2]>W-4||bb[1]<mt-2||bb[3]>mt+ph)continue;
@@ -2697,7 +2698,7 @@ function anaRender(){
   const dRa=p.ra!=null&&D.refRa!=null?p.ra-D.refRa:null;
   const par=[`<b>${esc(p.n)}</b> é <b>${esc(arqs.k.toLowerCase())}</b>${esc(art2)} (${esc(pdn(p).toLowerCase())}, ${p.a.toFixed(0)} anos${p.c==='Sem clube'?', livre no mercado':', '+esc(p.c)}). `+
     (nM.length?`Contra ${refP?'<b>'+esc(refP.n)+'</b>':'o elenco do '+esc(clube)+' na função'}, ele fica acima em <b>${mel}</b> de ${nM.length} métricas (10 pontos de percentil ou mais) e abaixo em <b>${pio}</b>${dRa!=null?`; na nota ajustada pela liga, ${Math.abs(dRa)<0.05?'é praticamente igual':'está '+fmt2(Math.abs(dRa))+(dRa>0?' acima':' abaixo')}`:''}.`:'Faltam métricas comparáveis.')];
-  if(ef)par.push(`Colocado ${ef.old?'no lugar de <b>'+esc(sobren(ef.old))+'</b>':'na vaga de '+esc(ef.s.r)} (${esc(ef.s.r)}), o time vai de <b>${E.ptsA.toFixed(0)}</b> para cerca de <b>${(E.ptsA+ef.dp).toFixed(0)}</b> pontos contando o risco de adaptação (${sgn1(ef.dp)}; sem o risco, ${sgn1(ef.dr)}). Os pontos têm faixa de incerteza grande: ${sgn1(ef.lo)} a ${sgn1(ef.hi)}.`);
+  if(ef)par.push(`Colocado ${ef.old?'no lugar de <b>'+esc(nomeG(ef.old))+'</b>':'na vaga de '+esc(ef.s.r)} (${esc(ef.s.r)}), o time vai de <b>${E.ptsA.toFixed(0)}</b> para cerca de <b>${(E.ptsA+ef.dp).toFixed(0)}</b> pontos contando o risco de adaptação (${sgn1(ef.dp)}; sem o risco, ${sgn1(ef.dr)}). Os pontos têm faixa de incerteza grande: ${sgn1(ef.lo)} a ${sgn1(ef.hi)}.`);
   else if(!ent)par.push(`Hoje está <b>${esc(statusEsc(p))}</b> no seu time.`);
   // ---- tiles ----
   const tl=(l,v,s,c)=>`<div class="an-t"><span class="lbl">${l}</span><strong class="${c||''}">${v}</strong><small>${s||''}</small></div>`;
@@ -2708,14 +2709,14 @@ function anaRender(){
     ent&&o.proj!=null?tl(`Projeção no ${esc(clube)}`,fmt2(o.proj),'já com a correção de otimismo'):'',
     ent&&o.ch!=null?tl('Chance de dar certo',pc0(o.ch),'virar titular e render acima da média',o.ch>=0.55?'up':o.ch<0.3?'down':''):'',
     ent&&o.pl?tl('Aceitaria vir?',o.pl.logit<PL_MIN?'Dificilmente':o.pl.nota>=60?'Provável':'Possível',`nota de plausibilidade ${o.pl.nota.toFixed(0)}`,o.pl.logit<PL_MIN?'down':o.pl.nota>=60?'up':''):'',
-    ef?tl('Efeito em pontos',sgn1(ef.dp),`no lugar de ${ef.old?esc(sobren(ef.old)):'vaga vazia'}`,ef.dp>=0.4?'up':ef.dp<=-0.4?'down':''):'',
+    ef?tl('Efeito em pontos',sgn1(ef.dp),`no lugar de ${ef.old?esc(nomeG(ef.old)):'vaga vazia'}`,ef.dp>=0.4?'up':ef.dp<=-0.4?'down':''):'',
     tl('Valor de mercado',fmtV(p.v),ent?(p.c==='Sem clube'?'livre no mercado':(p.k?'contrato até '+p.k:'contrato —')):(p.k?'contrato até '+p.k:'contrato —'))
   ].filter(Boolean).join('');
   // ---- bullets ----
   const li=(x,c)=>`<li class="${c}"><b>${x.h}</b><span>${x.d}</span></li>`;
   const bl=(a,c,v)=>a.length?`<ul class="an-ul">${a.map(x=>li(x,c)).join('')}</ul>`:`<p class="empty">${v}</p>`;
   // ---- comparador ----
-  const refChips=[anaChip('ref','grp','Elenco da função (média)',AN.ref==='grp'),D.tit.length?anaChip('ref','tit','Só os titulares da função',AN.ref==='tit'):'',...D.L.filter(q=>q.m>=450).map(q=>anaChip('ref',q.i,esc(sobren(q)),AN.ref===q.i))].join('');
+  const refChips=[anaChip('ref','grp','Elenco da função (média)',AN.ref==='grp'),D.tit.length?anaChip('ref','tit','Só os titulares da função',AN.ref==='tit'):'',...D.L.filter(q=>q.m>=450).map(q=>anaChip('ref',q.i,esc(nomeG(q)),AN.ref===q.i))].join('');
   const ordem={vant:(a,b)=>(b.d??-99)-(a.d??-99),desv:(a,b)=>(a.d??99)-(b.d??99),time:(a,b)=>(b.need*2+b.sty)-(a.need*2+a.sty)||(b.d??0)-(a.d??0),pad:(a,b)=>a.k-b.k}[AN.ord];
   const lista=rows.slice().sort(ordem),vis=AN.todas?lista:lista.slice(0,10);
   const bar=x=>{const c=x.d==null?'':x.d>=10?'':x.d<=-10?' dn':' md';
@@ -2751,7 +2752,7 @@ function anaRender(){
   const rvMsg=RV?'':'<p class="sub">Carregando os valores por 90 minutos…</p>';
   // ---- ação ----
   const alvo=ef?ef.s:null,podeIr=ent&&alvo;
-  const acao=podeIr?`<button type="button" class="go" data-ago="1">Contratar no lugar de ${ef.old?esc(sobren(ef.old)):'vaga vazia'}</button>`:'';
+  const acao=podeIr?`<button type="button" class="go" data-ago="1">Contratar no lugar de ${ef.old?esc(nomeG(ef.old)):'vaga vazia'}</button>`:'';
   box.innerHTML=`<header class="dh"><div class="who">${av(p,64)}<div><span class="lbl">Análise × elenco do ${esc(clube)}</span><h2 id="an-t">${esc(p.n)}</h2><span class="sub">${crest(p.c,14)} ${esc(p.c)}${p.c==='Sem clube'?'':' · '+esc(lgNome(p.l))} · ${esc(pdn(p))} · ${p.a.toFixed(0)} anos</span></div></div><button type="button" class="x" id="an-x" aria-label="Fechar análise">✕</button></header>
   <div class="an-wrap">
    <section class="an-ver ${cls}"><div class="an-vh"><span class="lbl">Resultado</span><h3>${esc(ver)}</h3></div><p>${par.join('</p><p>')}</p>${acao?`<div class="dact">${acao}<span class="sub">Fecha a análise e põe o jogador no 11.</span></div>`:''}</section>
@@ -2868,7 +2869,7 @@ function alvosDesenha(out,i,n){
       <div class="alv-b"><button type="button" class="chip" data-alan="${p.i}" data-alsl="${it.s.k}">Analisar</button><button type="button" class="chip on" data-alpk="${p.i}|${it.s.k}">Contratar</button></div></li>`;};
   const top=out.flatMap(it=>it.L.map(r=>({it,r}))).filter(z=>z.r.dp!=null&&z.r.dp>=0.3).sort((a,b)=>b.r.dp-a.r.dp);
   const seen=new Set(),dest=[];for(const z of top){if(seen.has(z.r.x.p.i)||dest.some(d=>d.it.s.k===z.it.s.k))continue;seen.add(z.r.x.p.i);dest.push(z);if(dest.length>=5)break;}
-  const sec=out.map(it=>`<section class="an-sec"><h3>${esc(it.s.r)} <small class="sub">${it.cur?'hoje: '+esc(sobren(it.cur))+' ('+fmt2(rr(it.cur))+')':'vaga vazia'} · pode gastar até ${fmtV(it.restante)}</small></h3>${it.L.length?`<ul class="alv-ul">${it.L.map(r=>lin(it,r)).join('')}</ul>`:'<p class="empty">Ninguém passa nos filtros para esta vaga. Afrouxe o perfil financeiro, o mercado ou a idade.</p>'}</section>`).join('');
+  const sec=out.map(it=>`<section class="an-sec"><h3>${esc(it.s.r)} <small class="sub">${it.cur?'hoje: '+esc(nomeG(it.cur))+' ('+fmt2(rr(it.cur))+')':'vaga vazia'} · pode gastar até ${fmtV(it.restante)}</small></h3>${it.L.length?`<ul class="alv-ul">${it.L.map(r=>lin(it,r)).join('')}</ul>`:'<p class="empty">Ninguém passa nos filtros para esta vaga. Afrouxe o perfil financeiro, o mercado ou a idade.</p>'}</section>`).join('');
   res.innerHTML=(dest.length?`<section class="an-sec pos"><h3>Maiores ganhos em pontos</h3><p class="sub" style="margin:0 0 6px">Entre todas as vagas, quem mais acrescenta pontos à temporada (uma contratação por vez, já com risco de adaptação). A faixa de incerteza é grande.</p><ul class="alv-ul">${dest.map(z=>lin(z.it,z.r)).join('')}</ul></section>`:'')+sec+(i<n?`<p class="empty">Calculando as demais vagas… ${i} de ${n}</p>`:'')+'<p class="sub an-nt">Estimativas para estudar e brincar: o modelo erra bastante em jogador individual. Preço = valor de mercado (o custo real de aquisição aparece na análise do jogador).</p>';
 }
 
