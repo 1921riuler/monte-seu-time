@@ -213,6 +213,19 @@ details.an-sec[open]>summary{margin-bottom:10px}
 .an-leg .lgc{width:10px;height:10px;border-radius:50%}.an-leg .lgc.dsh{background:none;border:2px dashed;width:14px;height:0;border-radius:0;vertical-align:middle}
 .an-tip{position:fixed;z-index:99;background:var(--ink);color:var(--pn);font-size:12px;padding:5px 8px;border-radius:7px;pointer-events:none;max-width:260px}
 .an-lg{margin:2px 0 8px;font-size:13px}.an-lg summary{cursor:pointer;color:var(--mu);min-height:28px}.chrow.wrap{flex-wrap:wrap;overflow:visible}.chip.q{opacity:.85}.an-lg .chip small{opacity:.6}
+.an-rad{max-width:640px;margin:0 auto}.an-big{min-height:360px}.an-svg circle[data-aid]{cursor:pointer}.an-svg circle[data-tip]:hover{stroke:var(--ink);stroke-width:2}
+.zm{display:inline-flex;gap:4px;margin-left:auto}.zm .chip{min-width:34px}.zm .chip:disabled{opacity:.4}.an-big{touch-action:pan-y}.an-big.drag{cursor:grabbing}
+.alvb{font-weight:700;border-color:var(--g)!important}
+.alv-tools{display:flex;justify-content:flex-end;padding:8px 14px 0}
+.al-in{font-size:13px;color:var(--mu);display:inline-flex;gap:4px;align-items:center}.al-in input{width:64px;padding:4px 6px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);font:inherit}
+.chrow .sp{flex:0 0 14px}
+.alv-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.alv-li{display:grid;grid-template-columns:minmax(220px,1.6fr) 2fr auto;gap:10px;align-items:center;border:1px solid var(--ln);border-radius:12px;padding:8px 10px;background:var(--pn)}
+.alv-p{display:flex;gap:10px;align-items:center;min-width:0}.alv-p>div{display:grid;min-width:0}.alv-p b{font-size:15px}
+.alv-n{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center}.alv-n small{display:block;font-size:10px;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}.alv-n b{font-size:15px}.alv-n em{font-style:normal;font-size:11px}
+.alv-b{display:flex;gap:6px}
+@media(max-width:820px){.alv-li{grid-template-columns:1fr}.alv-b{justify-content:flex-end}}
+@media print{body.imp-alv>*:not(#alv){display:none!important}body.imp-alv #alv{position:static!important;display:block!important;background:#fff}body.imp-alv #alv .scrim,body.imp-alv .alv-tools,body.imp-alv .alv-b,body.imp-alv .x,body.imp-alv #alv .fl{display:none!important}body.imp-alv #alv .sheet{position:static!important;max-height:none!important;overflow:visible!important;width:auto!important;box-shadow:none!important}body.imp-alv .alv-li{break-inside:avoid}body.imp-alv .an-sec{break-inside:avoid-page}}
 .an-sec.pos{border-top:4px solid var(--up)}.an-sec.neg{border-top:4px solid var(--dn)}
 .an-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .an-ul li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;padding-left:12px;border-left:3px solid var(--ln)}
@@ -265,7 +278,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 <main class="field">
   <div class="stage">
     <section aria-label="Escalação">
-      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
+      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
       <div id="swbar" class="swbar" hidden><span></span><button type="button" id="sw-x">Cancelar</button></div>
       <div id="pitch" class="pitch"></div>
       <div class="benchh">Banco de reservas</div>
@@ -289,6 +302,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
   </ul></details>
 </footer>
 <div id="drawer" class="drawer" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div id="dr"></div></div></div>
+<div id="alv" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alv-t"><div class="alv-tools"><button type="button" id="alv-print" class="chip">Imprimir / salvar PDF</button></div><div id="alv-body"></div></div></div>
 <div id="ana" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="an-t"><div id="an-body"></div></div></div>
 <div id="toast" class="toast" role="status"></div>
 <div id="load" class="load">Carregando 16 mil jogadores…</div>
@@ -2111,10 +2125,11 @@ function appInit(){
   fetch('fotos/idx.json').then(r=>r.json()).then(x=>{SPR=x;appRender();}).catch(()=>{});
   try{const u=window.claude&&window.claude.use;if(u)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});}catch(e){}
   $('#b-undo').onclick=desfaz;
+  $('#b-alv').onclick=alvosAbre;$('#alv .scrim').onclick=alvosFecha;$('#alv-print').onclick=()=>{document.body.classList.add('imp-alv');const f=()=>{document.body.classList.remove('imp-alv');removeEventListener('afterprint',f);};addEventListener('afterprint',f);print();};
   $('#b-reset').onclick=()=>{guarda();const F=MNT.F;mntInit(MNT.clube,MNT.form,true);MNT.F=F;mntSalvar();appRender();toast('Elenco original de volta.');};
   $('#b-img').onclick=()=>imagem();
   $('#drawer .scrim').onclick=fecha;$('#ana .scrim').onclick=anaFecha;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(UI.dr)fecha();else saiSw();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
   $('#b-sw').onclick=()=>{if(UI.sw)saiSw();else entraSw(null);};
   $('#sw-x').onclick=saiSw;
   appRender();
@@ -2387,7 +2402,7 @@ async function imagem(){
 // ===== Análise completa: jogador × elenco do clube (usa todo o modelo e os JSONs do Scout) =====
 // Abre por cima da gaveta de troca. Compara o jogador com o elenco do clube escolhido na mesma função:
 // o que agrega, o que falta, riscos, métrica a métrica, efeito em pontos e contexto de mercado.
-const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null,rad:'time',sx:null,sy:null,nuvem:true,lg:null,lgOpen:false};
+const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null,rad:'time',sx:null,sy:null,nuvem:true,lg:null,lgOpen:false,nomes:'auto',dom:null,cur:null,moved:false};
 let RVP=null;
 const famA=p=>fam(p)||({G:'GK',D:'CB',M:'CM',F:'ST'}[p.p]);
 const anaRV=()=>{if(RV||RVP)return RVP;RVP=fetch('scout_rv.json?v=1').then(r=>r.json()).then(x=>{RV=x;if(AN.i!=null)anaRender();}).catch(()=>{RVP=null;});return RVP;};
@@ -2401,7 +2416,7 @@ const medN=(L,f)=>{let s=0,w=0;L.forEach(q=>{const v=f(q);if(v!=null){s+=v*q.m;w
 const nomes=L=>L.map(q=>q.n).join(', ');
 const statusEsc=q=>{const s=MNT.SL.find(x=>MNT.xi[x.k]&&MNT.xi[x.k].p.i===q.i);return s?'no 11 ('+s.r+')':MNT.bn.some(b=>b&&b.p.i===q.i)?'no banco':'fora do 11 e do banco';};
 
-function anaAbre(i,slot){AN.lg=null;AN.lgOpen=false;
+function anaAbre(i,slot){AN.dom=null;AN.lg=null;AN.lgOpen=false;
   const p=mntIdx().get(+i);if(!p)return;
   AN.i=p.i;AN.slot=slot||null;AN.ord='vant';AN.todas=false;
   const {L}=anaElenco(p),b=slot&&MNT.base[slot];
@@ -2574,8 +2589,11 @@ function anaScat(D,p){
   if(!ok(AN.sx))AN.sx=ord[0].k;if(!ok(AN.sy)||AN.sy===AN.sx)AN.sy=(ord.find(x=>x.k!==AN.sx)||ord[1]).k;
   const X=AN.sx,Y=AN.sy,lx=D.ms[X][1],ly=D.ms[Y][1];
   const opt=v=>R.map(x=>`<option value="${x.k}"${x.k===v?' selected':''}>${esc(x.l)}</option>`).join('');
-  const W=520,H=380,ml=44,mr=14,mt=12,mb=44,pw=W-ml-mr,ph=H-mt-mb;
-  const sx=v=>ml+pw*v/100,sy=v=>mt+ph*(1-v/100);
+  const W=940,H=560,ml=50,mr=18,mt=14,mb=50,pw=W-ml-mr,ph=H-mt-mb;
+  const dm=AN.dom||[0,100,0,100],[x0d,x1d,y0d,y1d]=dm,zoomed=!!AN.dom;
+  const sx=v=>ml+pw*(v-x0d)/(x1d-x0d),sy=v=>mt+ph*(1-(v-y0d)/(y1d-y0d));
+  const inD=q=>q.pc[X]>=x0d-3&&q.pc[X]<=x1d+3&&q.pc[Y]>=y0d-3&&q.pc[Y]<=y1d+3;
+  const ticks=(a,b)=>{const sp=b-a,st=[25,10,5,2,1,0.5].find(t=>sp/t<=8)||0.5,o=[];for(let v=Math.ceil(a/st)*st;v<=b+1e-9;v+=st)o.push(+v.toFixed(2));return o;};
   const ids=new Set(D.L.map(q=>q.i));
   const base=AN.nuvem?[...mntIdx().values()].filter(q=>q.p===p.p&&q.i!==p.i&&!ids.has(q.i)&&q.m>=900&&famA(q)===D.f&&q.pc[X]!=null&&q.pc[Y]!=null).sort((a,b)=>b.m-a.m):[];
   const cnt={};base.forEach(q=>{const k=String(q.l);cnt[k]=(cnt[k]||0)+1;});
@@ -2584,17 +2602,61 @@ function anaScat(D,p){
   const lgs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
   const pool=base.filter(q=>AN.lg.has(String(q.l))).slice(0,1800);
   const lgBox=AN.nuvem&&lgs.length?`<details class="an-lg"${AN.lgOpen?' open':''}><summary>Ligas na nuvem (${lgs.filter(k=>AN.lg.has(k)).length} de ${lgs.length})</summary><div class="chrow wrap">${[['todas','Todas'],['nenhuma','Nenhuma'],['dele','Só a dele'],['clube','Só a do clube']].map(([v,l])=>`<button type="button" class="chip q" data-lgq="${v}">${l}</button>`).join('')}</div><div class="chrow wrap">${lgs.map(k=>anaChip('lg',k,esc(lgNome(k))+' <small>'+cnt[k]+'</small>',AN.lg.has(k))).join('')}</div></details>`:'';
-  const grid=[0,25,50,75,100].map(v=>`<line x1="${sx(v)}" y1="${mt}" x2="${sx(v)}" y2="${mt+ph}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><line x1="${ml}" y1="${sy(v)}" x2="${ml+pw}" y2="${sy(v)}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${sx(v)}" y="${mt+ph+15}" text-anchor="middle" font-size="10" fill="var(--mu)">${v}</text><text x="${ml-6}" y="${sy(v)+3}" text-anchor="end" font-size="10" fill="var(--mu)">${v}</text>`).join('');
-  const cl=pool.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="2.6" fill="${C_G}" fill-opacity=".38" data-tip="${esc(sobren(q))} (${esc(q.c)}) · ${esc(lx)} ${pcl(q.pc[X])} · ${esc(ly)} ${pcl(q.pc[Y])}"/>`).join('');
-  const el=D.L.filter(q=>q.pc[X]!=null&&q.pc[Y]!=null);
-  const ce=el.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="5.5" fill="${C_R}" stroke="var(--pn)" stroke-width="2" data-tip="${esc(sobren(q))} (elenco) · ${esc(lx)} ${pcl(q.pc[X])} · ${esc(ly)} ${pcl(q.pc[Y])}"/>`+(q.m>=450?`<text x="${(sx(q.pc[X])+8).toFixed(1)}" y="${(sy(q.pc[Y])+3).toFixed(1)}" font-size="10.5" fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3">${esc(cut(sobren(q),14))}</text>`:'')).join('');
-  const me=p.pc[X]!=null&&p.pc[Y]!=null?`<circle cx="${sx(p.pc[X]).toFixed(1)}" cy="${sy(p.pc[Y]).toFixed(1)}" r="8" fill="${C_P}" stroke="var(--pn)" stroke-width="2.5" data-tip="${esc(p.n)} · ${esc(lx)} ${pcl(p.pc[X])} · ${esc(ly)} ${pcl(p.pc[Y])}"/><text x="${(sx(p.pc[X])+11).toFixed(1)}" y="${(sy(p.pc[Y])-9).toFixed(1)}" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3.5">${esc(cut(sobren(p),18))}</text>`:'';
-  return `<div class="an-sel"><label>Eixo X <select data-sx="1">${opt(X)}</select></label><label>Eixo Y <select data-sy="1">${opt(Y)}</select></label>${anaChip('nuvem','1','Mostrar jogadores de outras ligas',AN.nuvem)}</div>${lgBox}
-   <svg class="an-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersão: ${esc(lx)} contra ${esc(ly)}">${grid}${cl}${ce}${me}
-   <text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mu)">${esc(lx)} (percentil)</text>
-   <text transform="translate(12 ${mt+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--mu)">${esc(ly)} (percentil)</text></svg>
-   <div class="an-leg"><span><i class="lgc" style="background:${C_P}"></i>${esc(p.n)}</span><span><i class="lgc" style="background:${C_R}"></i>elenco do ${esc(MNT.clube)}</span>${pool.length?`<span><i class="lgc" style="background:${C_G};opacity:.5"></i>${pool.length.toLocaleString('pt-BR')} da mesma função (900+ min)</span>`:''}<span>quem está no canto superior direito é bom nas duas</span></div>`;
+  const grid=ticks(x0d,x1d).map(v=>`<line x1="${sx(v)}" y1="${mt}" x2="${sx(v)}" y2="${mt+ph}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${sx(v)}" y="${mt+ph+16}" text-anchor="middle" font-size="12" fill="var(--mu)">${v}</text>`).join('')+ticks(y0d,y1d).map(v=>`<line x1="${ml}" y1="${sy(v)}" x2="${ml+pw}" y2="${sy(v)}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${ml-7}" y="${sy(v)+4}" text-anchor="end" font-size="12" fill="var(--mu)">${v}</text>`).join('');
+  const tipo=q=>`${sobren(q)} (${q.c}${q.l?' · '+lgNome(q.l):''}) · ${lx} ${pcl(q.pc[X])} · ${ly} ${pcl(q.pc[Y])} · ${q.a.toFixed(0)} anos${q.v?' · '+fmtV(q.v):''}`;
+  const clk=q=>ehDoClube(q)?'':` data-aid="${q.i}"`;
+  const cl=pool.filter(inD).map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="3.2" fill="${C_G}" fill-opacity=".4" data-tip="${esc(tipo(q))}"${clk(q)}/>`).join('');
+  const el=D.L.filter(q=>q.pc[X]!=null&&q.pc[Y]!=null&&inD(q));
+  const ce=el.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="6.5" fill="${C_R}" stroke="var(--pn)" stroke-width="2" data-tip="${esc(tipo(q))} · elenco"/>`).join('');
+  const meOk=p.pc[X]!=null&&p.pc[Y]!=null&&inD(p);
+  const me=meOk?`<circle cx="${sx(p.pc[X]).toFixed(1)}" cy="${sy(p.pc[Y]).toFixed(1)}" r="9" fill="${C_P}" stroke="var(--pn)" stroke-width="3" data-tip="${esc(tipo(p))}"/>`:'';
+  // ---- nomes sem poluir: ordem de prioridade, só entra se não bater em outro nome ou ponto importante ----
+  const nm=AN.nomes;const cand=[];
+  if(meOk)cand.push({q:p,w:1,b:true});
+  if(nm!=='nenhum'){
+    el.filter(q=>q.m>=450).forEach(q=>cand.push({q,w:2}));
+    const nTop=nm==='mais'?22:8;
+    pool.filter(q=>q.m>=1500&&inD(q)).sort((a,b)=>(b.pc[X]+b.pc[Y])-(a.pc[X]+a.pc[Y])).slice(0,nTop*3).forEach(q=>cand.push({q,w:3}));
+  }
+  const usados=[],fixos=[...el.map(q=>[sx(q.pc[X]),sy(q.pc[Y]),8]),...(meOk?[[sx(p.pc[X]),sy(p.pc[Y]),11]]:[])];
+  const lim=nm==='mais'?22:8;let nTop=0,labs='';
+  cand.forEach(c=>{
+    if(c.w===3&&nTop>=lim)return;
+    const q=c.q,x0=sx(q.pc[X]),y0=sy(q.pc[Y]),t=cut(sobren(q),c.b?20:15),fs=c.b?14:12,wd=t.length*fs*0.62+10;
+    for(const dir of [1,-1]){
+      const bx=dir>0?x0+(c.b?13:9):x0-(c.b?13:9)-wd,by=y0-fs/2-1,bb=[bx,by,bx+wd,by+fs+2];
+      if(bb[0]<ml-2||bb[2]>W-4||bb[1]<mt-2||bb[3]>mt+ph)continue;
+      if(usados.some(u=>bb[0]<u[2]&&bb[2]>u[0]&&bb[1]<u[3]&&bb[3]>u[1]))continue;
+      if(fixos.some(f=>!(f[0]===x0&&f[1]===y0)&&f[0]>bb[0]-f[2]&&f[0]<bb[2]+f[2]&&f[1]>bb[1]-f[2]&&f[1]<bb[3]+f[2]))continue;
+      usados.push(bb);if(c.w===3)nTop++;
+      labs+=`<text x="${dir>0?bx:bx+wd-4}" y="${(y0+fs*0.35).toFixed(1)}" text-anchor="${dir>0?'start':'end'}" font-size="${fs}" ${c.b?'font-weight="700"':''} fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3.5" pointer-events="none">${esc(t)}</text>`;
+      break;
+    }
+  });
+  const nmChips=[['auto','Alguns nomes'],['mais','Mais nomes'],['nenhum','Sem nomes']].map(([v,l])=>anaChip('nomes',v,l,nm===v)).join('');
+  return `<div class="an-sel"><label>Eixo X <select data-sx="1">${opt(X)}</select></label><label>Eixo Y <select data-sy="1">${opt(Y)}</select></label><button type="button" class="chip q" data-troca="1" title="Trocar os eixos">⇄ Trocar eixos</button><span class="zm"><button type="button" class="chip q" data-zm="in" aria-label="Aproximar">+</button><button type="button" class="chip q" data-zm="out" aria-label="Afastar">−</button><button type="button" class="chip q" data-zm="reset"${zoomed?'':' disabled'}>Ver tudo</button></span>${anaChip('nuvem','1','Jogadores de outras ligas',AN.nuvem)}</div>
+   <div class="an-sel">${nmChips}</div>${lgBox}
+   <svg class="an-svg an-big" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersão: ${esc(lx)} contra ${esc(ly)}"><defs><clipPath id="an-clip"><rect x="${ml}" y="${mt}" width="${pw}" height="${ph}"/></clipPath></defs>${grid}
+   <g clip-path="url(#an-clip)"><rect x="${Math.max(ml,sx(50))}" y="${mt}" width="${Math.max(0,ml+pw-Math.max(ml,sx(50)))}" height="${Math.max(0,Math.min(mt+ph,sy(50))-mt)}" fill="${C_P}" fill-opacity=".05"/>${cl}${ce}${me}</g>${labs}
+   <text x="${ml+pw/2}" y="${H-8}" text-anchor="middle" font-size="14" fill="var(--mu)">${esc(lx)} (percentil entre os da posição)</text>
+   <text transform="translate(14 ${mt+ph/2}) rotate(-90)" text-anchor="middle" font-size="14" fill="var(--mu)">${esc(ly)} (percentil)</text></svg>
+   <div class="an-leg"><span><i class="lgc" style="background:${C_P}"></i>${esc(p.n)}</span><span><i class="lgc" style="background:${C_R}"></i>elenco do ${esc(MNT.clube)}</span>${pool.length?`<span><i class="lgc" style="background:${C_G};opacity:.5"></i>${pool.length.toLocaleString('pt-BR')} da mesma função (900+ min)</span>`:''}<span>role o mouse para aproximar, arraste para mover · canto superior direito (sombreado): bom nas duas · <b>clique num ponto cinza para analisar aquele jogador</b></span></div>`;
 }
+
+// ---- zoom e arrastar na dispersão (só redesenha o gráfico) ----
+let zRaf=0;
+function anaScatRe(){if(zRaf)return;zRaf=requestAnimationFrame(()=>{zRaf=0;const c=AN.cur,b=$('#an-scat');if(c&&b)b.innerHTML=anaScat(c.D,c.p);});}
+function anaZoom(m,fx=.5,fy=.5,k=1.5){
+  let d=AN.dom||[0,100,0,100];
+  if(m==='reset'){AN.dom=null;anaScatRe();return;}
+  const f=m==='in'?1/k:k,[a,b,c,e]=d,px=a+(b-a)*fx,py=c+(e-c)*(1-fy);
+  let w=Math.min(100,(b-a)*f),h=Math.min(100,(e-c)*f);
+  if(w<4||h<4){w=Math.max(w,4);h=Math.max(h,4);}
+  let n0=px-w*fx,m0=py-h*(1-fy);n0=Math.max(0,Math.min(100-w,n0));m0=Math.max(0,Math.min(100-h,m0));
+  AN.dom=(w>=99.9&&h>=99.9)?null:[n0,n0+w,m0,m0+h];anaScatRe();
+}
+const scatGeo=ev=>{const sv=ev.target.closest&&ev.target.closest('svg.an-big');if(!sv)return null;const r=sv.getBoundingClientRect(),W=940,H=560,ml=50,mr=18,mt=14,mb=50,pw=W-ml-mr,ph=H-mt-mb,k=W/r.width;
+  const ux=((ev.clientX-r.left)*k-ml)/pw,uy=((ev.clientY-r.top)*(H/r.height)-mt)/ph;return {ux,uy,k,pw,ph,sv};};
 const anaChip=(a,v,l,on)=>`<button type="button" class="chip${on?' on':''}" data-${a}="${esc(v)}">${l}</button>`;
 function anaRender(){
   const p=AN.i!=null&&mntIdx().get(AN.i);if(!p||!MNT)return;
@@ -2676,29 +2738,42 @@ function anaRender(){
     <div class="fl"><span class="lbl">Ordenar</span><div class="chrow">${[['vant','Maior vantagem'],['desv','Maior desvantagem'],['time','O que o time precisa'],['pad','Ordem padrão']].map(([v,l])=>anaChip('ord',v,l,AN.ord===v)).join('')}</div></div>
     <div class="an-leg"><span><i class="lg1"></i>barra = percentil dele entre ${POS[p.p]==='GOL'?'goleiros':POS[p.p]==='DEF'?'defensores':POS[p.p]==='MEI'?'meio-campistas':'atacantes'} das ${NL} ligas</span><span><u class="lg2"></u>${esc(D.refNome)}</span>${!refP?'<span><s class="lg3"></s>melhor do elenco</span>':''}<span>números: dele × referência, diferença; abaixo, valor real por 90 min</span></div>
     <div class="an-rows">${vis.map(bar).join('')}</div>${lista.length>vis.length?`<button type="button" class="more" data-todas="1">Mostrar as ${lista.length} métricas</button>`:''}${rvMsg}</section>
-   <section class="an-sec"><h3>Radar e dispersão</h3>
+   <section class="an-sec"><h3>Radar</h3>
     <div class="fl"><span class="lbl">Eixos do radar</span><div class="chrow">${[['time','O que o time precisa'],['fort','Pontos fortes dele'],['dif','Maiores diferenças']].map(([v,l])=>anaChip('rad',v,l,AN.rad===v)).join('')}</div></div>
-    <div class="an-gr"><div>${anaRadar(D,p)}</div><div>${anaScat(D,p)}</div></div></section>
+    <div class="an-rad">${anaRadar(D,p)}</div></section>
+   <section class="an-sec"><h3>Dispersão: onde ele fica contra o elenco e o mercado</h3><div id="an-scat">${anaScat(D,p)}</div></section>
    <section class="an-sec"><h3>O elenco do ${esc(clube)} na função (${esc(FAMN[f]||'')})</h3>${D.L.length?`<div class="twrap"><table class="an-tb"><thead><tr><th>Jogador</th><th>Perfil</th><th>Idade</th><th>Min</th><th>Nota aj.</th><th>Índice</th><th title="Nota ajustada dele menos a do jogador da linha">Dele −</th><th title="Métricas em que ele está 8+ pontos acima / abaixo">Acima / abaixo</th><th title="Semelhança de estilo de jogo">Estilo</th><th></th></tr></thead><tbody>${tab}</tbody></table></div><p class="sub">“Dele −” mostra a nota ajustada dele menos a de cada jogador. “Estilo” é a semelhança de jogo: perto de 100% é o mesmo tipo de jogador.</p>`:'<p class="empty">Nenhum jogador do elenco nessa posição.</p>'}</section>
    <section class="an-sec"><h3>Efeito no time</h3>${efHtml}</section>
    <details class="an-sec"><summary>Mercado, contrato e contexto do clube</summary>${mer}</details>
    ${det?`<details class="an-sec an-det"><summary>Forma, disponibilidade, bola parada e adaptação</summary>${det}</details>`:''}
    <p class="sub an-nt">Notas e percentis: Sofascore, ajustados pela força da liga. É uma estimativa para estudar e brincar, não uma previsão: o efeito em pontos de um único jogador tem faixa de incerteza grande, e vantagens de poucos pontos de percentil são ruído.</p>
   </div>`;
+  AN.cur={D,p};
   box.onclick=ev=>{
-    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],[data-lg],[data-lgq],#an-x');if(!t)return;
+    if(AN.moved){AN.moved=false;return;}
+    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],[data-lg],[data-lgq],[data-nomes],[data-troca],[data-zm],[data-aid],#an-x');if(!t)return;
     if(t.id==='an-x'){anaFecha();return;}
     if(t.dataset.ref!=null){const v=t.dataset.ref;AN.ref=(v==='grp'||v==='tit')?v:+v;}
     else if(t.dataset.ord!=null)AN.ord=t.dataset.ord;
     else if(t.dataset.rad!=null)AN.rad=t.dataset.rad;
     else if(t.dataset.nuvem!=null)AN.nuvem=!AN.nuvem;
+    else if(t.dataset.nomes!=null)AN.nomes=t.dataset.nomes;
+    else if(t.dataset.troca!=null){const a=AN.sx;AN.sx=AN.sy;AN.sy=a;AN.dom=null;}
+    else if(t.dataset.zm!=null){anaZoom(t.dataset.zm);return;}
+    else if(t.dataset.aid!=null){AN.ref='grp';anaAbre(+t.dataset.aid);return;}
     else if(t.dataset.lg!=null){AN.lgOpen=true;const k=t.dataset.lg;AN.lg.has(k)?AN.lg.delete(k):AN.lg.add(k);}
     else if(t.dataset.lgq!=null){AN.lgOpen=true;const q=t.dataset.lgq,ks=[...document.querySelectorAll('[data-lg]')].map(x=>x.dataset.lg);AN.lg=new Set(q==='todas'?ks:q==='nenhuma'?[]:q==='dele'?[String(p.l)]:[String((D.L[0]||p).l)]);}
     else if(t.dataset.todas!=null)AN.todas=true;
     else if(t.dataset.ago!=null){anaContrata(p,ef);return;}
     anaRender();
   };
-  box.onchange=ev=>{const t=ev.target;if(t.dataset.sx!=null)AN.sx=+t.value;else if(t.dataset.sy!=null)AN.sy=+t.value;else return;anaRender();};
+  box.onwheel=ev=>{const g=scatGeo(ev);if(!g)return;ev.preventDefault();anaZoom(ev.deltaY<0?'in':'out',Math.min(1,Math.max(0,g.ux)),Math.min(1,Math.max(0,1-g.uy)),1.25);};
+  box.onmousedown=ev=>{const g=scatGeo(ev);if(!g||ev.button!==0)return;const d0=AN.dom;if(!d0)return;const sx0=ev.clientX,sy0=ev.clientY;AN.moved=false;
+    const mv=e=>{const dx=e.clientX-sx0,dy=e.clientY-sy0;if(Math.abs(dx)+Math.abs(dy)>4)AN.moved=true;if(!AN.moved)return;
+      const w=d0[1]-d0[0],h=d0[3]-d0[2],r=g.sv.getBoundingClientRect(),fx=dx*g.k/g.pw*w,fy=dy*(560/r.height)/g.ph*h;
+      let a=d0[0]-fx,c=d0[2]+fy;a=Math.max(0,Math.min(100-w,a));c=Math.max(0,Math.min(100-h,c));AN.dom=[a,a+w,c,c+h];anaScatRe();};
+    const up=()=>{removeEventListener('mousemove',mv);removeEventListener('mouseup',up);};addEventListener('mousemove',mv);addEventListener('mouseup',up);};
+  box.onchange=ev=>{const t=ev.target;if(t.dataset.sx!=null){AN.sx=+t.value;AN.dom=null;}else if(t.dataset.sy!=null){AN.sy=+t.value;AN.dom=null;}else return;anaRender();};
   const tip=$('#an-tip')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'an-tip',className:'an-tip',hidden:true}));
   box.onmousemove=ev=>{const c=ev.target.closest&&ev.target.closest('[data-tip]');if(!c){tip.hidden=true;return;}tip.textContent=c.getAttribute('data-tip');tip.hidden=false;tip.style.left=Math.min(ev.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(ev.clientY+14)+'px';};
   box.onmouseleave=()=>{tip.hidden=true;};
@@ -2711,7 +2786,68 @@ function anaContrata(p,ef){
   const dep=UI.E&&UI.E.pts;toast(`${p.n} ${ehDoClube(p)?'escalado':'contratado'}${antes!=null&&dep!=null?`: pontos ${antes.toFixed(0)} → ${dep.toFixed(0)}`:''}.`);
 }
 
-Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
+// ===== Mapa de alvos: por vaga do 11, os jogadores que cabem no perfil financeiro, na liga e no estilo do clube =====
+const AL={on:false,fin:'orc',teto:'8',pre:'Perto do Brasil',idmax:31,plaus:true,ord:'cb',n:5,tok:0,res:null,key:''};
+function alvosAbre(){AL.on=true;$('#alv').hidden=false;document.body.classList.add('lock');alvosRender();}
+function alvosFecha(){AL.on=false;AL.tok++;$('#alv').hidden=true;if(!UI.dr&&AN.i==null)document.body.classList.remove('lock');}
+const alvosF=()=>{const pre=MPRE()[AL.pre];return Object.assign(MF0(),{plaus:AL.plaus,orc:AL.fin==='orc',vmax:AL.fin==='teto'?AL.teto:'',pa:pre?pre.slice():null,idmax:AL.idmax,min:900,ord:AL.ord});};
+function alvosRender(){
+  const box=$('#alv-body');if(!box||!MNT)return;
+  const E=UI.E||estado(),rest0=E.orc-E.liq,pre=MPRE();
+  const ch=(a,v,l,on)=>`<button type="button" class="chip${on?' on':''}" data-al${a}="${esc(v)}">${l}</button>`;
+  const cab=`<header class="dh"><div class="who"><div><span class="lbl">Scout · ${esc(MNT.clube)}</span><h2 id="alv-t">Mapa de alvos</h2><span class="sub">Para cada vaga do 11: quem cabe no bolso, aceitaria vir, se adapta à liga e ao estilo do clube. Cada vaga é calculada sozinha, como se fosse a única contratação.</span></div></div><button type="button" class="x" id="alv-x" aria-label="Fechar">✕</button></header>
+  <div class="an-wrap">
+   <section class="an-sec"><h3>Perfil da busca</h3>
+    <div class="fl"><span class="lbl">Perfil financeiro (orçamento livre hoje: ${fmtV(rest0)})</span><div class="chrow wrap">${ch('fin','orc','Cabe no orçamento livre',AL.fin==='orc')}${ch('fin','teto','Teto por jogador',AL.fin==='teto')}${ch('fin','livre','Sem limite',AL.fin==='livre')}${AL.fin==='teto'?`<label class="al-in">até € <input type="number" min="0" step="0.5" value="${esc(AL.teto)}" data-alteto="1"> mi</label>`:''}</div></div>
+    <div class="fl"><span class="lbl">Mercado (liga onde o jogador atua)</span><div class="chrow wrap">${Object.keys(pre).map(k=>ch('pre',k,esc(k),AL.pre===k)).join('')}</div></div>
+    <div class="fl"><span class="lbl">Idade máxima · ordenar · por vaga</span><div class="chrow wrap">${[25,28,31,34].map(v=>ch('id',v,'até '+v,AL.idmax===v)).join('')}<span class="sp"></span>${[['cb','Custo-benefício'],['proj','Maior nota projetada'],['chance','Maior chance'],['encaixe','Encaixe no clube'],['estilo','Estilo parecido']].map(([v,l])=>ch('ord',v,l,AL.ord===v)).join('')}<span class="sp"></span>${[3,5,8].map(v=>ch('n',v,v+' por vaga',AL.n===v)).join('')}${ch('plaus','1','Só quem aceitaria vir',AL.plaus)}</div></div>
+   </section>
+   <div id="alv-res"><p class="empty">Calculando as melhores opções…</p></div></div>`;
+  const y=$('#alv .sheet').scrollTop;box.innerHTML=cab;$('#alv .sheet').scrollTop=y;
+  box.onclick=ev=>{const t=ev.target.closest('[data-alfin],[data-alpre],[data-alid],[data-alord],[data-aln],[data-alplaus],[data-alan],[data-alpk],#alv-x');if(!t)return;
+    if(t.id==='alv-x'){alvosFecha();return;}
+    const d=t.dataset;
+    if(d.alan){anaAbre(+d.alan,d.alsl||null);return;}
+    if(d.alpk){const [i,k]=d.alpk.split('|'),p=mntIdx().get(+i),s=MNT.SL.find(x=>x.k===k);if(!p||!s)return;guarda();MNT.xi[k]={p,b:MNT.base[k]||null};MNT.vend.delete(p.i);mntDedup();mntSalvar();appRender();toast(p.n+' contratado.');alvosRender();return;}
+    if(d.alfin)AL.fin=d.alfin;else if(d.alpre!=null)AL.pre=d.alpre;else if(d.alid)AL.idmax=+d.alid;else if(d.alord)AL.ord=d.alord;else if(d.aln)AL.n=+d.aln;else if(d.alplaus)AL.plaus=!AL.plaus;
+    alvosRender();};
+  box.onchange=ev=>{if(ev.target.dataset.alteto!=null){AL.teto=ev.target.value;alvosRender();}};
+  alvosCalc();
+}
+function alvosCalc(){
+  const tok=++AL.tok,E=UI.E||estado(),B=bPts(),J_=jogosT(),K0=E.K,rest0=E.orc-E.liq,SLs=MNT.SL.slice(),out=[];let i=0;
+  const res=$('#alv-res');
+  const ordem=s=>({GK:0,CB:1,FB:2,DM:3,CM:4,AM:5,W:6,ST:7}[s.f]??9);
+  SLs.sort((a,b)=>ordem(a)-ordem(b));
+  const step=()=>{
+    if(tok!==AL.tok||!MNT||!AL.on)return;
+    if(i>=SLs.length){return;}
+    const s=SLs[i++],sv=MNT.F;MNT.F=alvosF();let item;
+    try{
+      const old=MNT.xi[s.k],cur=old&&old.p,b=MNT.base[s.k]||null,restante=rest0+(cur&&!ehDoClube(cur)?(cur.v||0):0);
+      const L=mntCands(s.f,b,restante).slice(0,AL.n).map(x=>{MNT.xi[s.k]={p:x.p,b};let dp=null;try{dp=J_*B.mid*(mntCalc().dSa-K0.dSa);}catch(e){}MNT.xi[s.k]=old;return {x,dp};});
+      item={s,cur,restante,L};
+    }finally{MNT.F=sv;}
+    out.push(item);alvosDesenha(out,i,SLs.length);
+    setTimeout(step,0);
+  };
+  setTimeout(step,20);
+}
+function alvosDesenha(out,i,n){
+  const res=$('#alv-res');if(!res)return;
+  const lin=(it,{x,dp})=>{const p=x.p,o=x.o,tg=[];
+    if(o.pl&&o.pl.logit>=PL_MIN)tg.push(['g','aceitaria']);if(p.c==='Sem clube')tg.push(['g','livre']);else if(p.k&&p.k<=2026)tg.push(['g','fim de contrato']);
+    if(o.adp!=null&&o.adp<45)tg.push(['b','adaptação difícil']);if(p.m<1200)tg.push(['b','amostra curta']);
+    return `<li class="alv-li"><div class="alv-p">${av(p,40)}<div><b>${esc(p.n)}</b><span class="sub">${crest(p.c,13)} ${esc(p.c)} · ${p.c==='Sem clube'?'livre':esc(lgNome(p.l))} · ${p.a.toFixed(0)} anos · ${fmtV(p.v)}</span><span class="sub">${esc(arq(p).k)}${tg.length?' · '+tg.map(([k,s])=>`<span class="tg ${k}">${esc(s)}</span>`).join(' '):''}</span></div></div>
+      <div class="alv-n"><span><small>nota no clube</small><b>${fmt2(x.proj)}</b>${x.ganho!=null?` <em class="${x.ganho>=0?'up':'down'}">${fmtD(x.ganho)}</em>`:''}</span><span><small>chance</small><b>${o.ch==null?'—':(o.ch*100).toFixed(0)+'%'}</b></span><span><small>adaptação</small><b>${o.adp==null?'—':o.adp.toFixed(0)}</b></span><span><small>estilo</small><b>${o.cs==null?'—':o.cs.toFixed(0)+'%'}</b></span><span><small>pontos</small><b class="${dp>=0.4?'up':dp<=-0.4?'down':''}">${dp==null?'—':sgn1(dp)}</b></span></div>
+      <div class="alv-b"><button type="button" class="chip" data-alan="${p.i}" data-alsl="${it.s.k}">Analisar</button><button type="button" class="chip on" data-alpk="${p.i}|${it.s.k}">Contratar</button></div></li>`;};
+  const top=out.flatMap(it=>it.L.map(r=>({it,r}))).filter(z=>z.r.dp!=null&&z.r.dp>=0.3).sort((a,b)=>b.r.dp-a.r.dp);
+  const seen=new Set(),dest=[];for(const z of top){if(seen.has(z.r.x.p.i)||dest.some(d=>d.it.s.k===z.it.s.k))continue;seen.add(z.r.x.p.i);dest.push(z);if(dest.length>=5)break;}
+  const sec=out.map(it=>`<section class="an-sec"><h3>${esc(it.s.r)} <small class="sub">${it.cur?'hoje: '+esc(sobren(it.cur))+' ('+fmt2(rr(it.cur))+')':'vaga vazia'} · pode gastar até ${fmtV(it.restante)}</small></h3>${it.L.length?`<ul class="alv-ul">${it.L.map(r=>lin(it,r)).join('')}</ul>`:'<p class="empty">Ninguém passa nos filtros para esta vaga. Afrouxe o perfil financeiro, o mercado ou a idade.</p>'}</section>`).join('');
+  res.innerHTML=(dest.length?`<section class="an-sec pos"><h3>Maiores ganhos em pontos</h3><p class="sub" style="margin:0 0 6px">Entre todas as vagas, quem mais acrescenta pontos à temporada (uma contratação por vez, já com risco de adaptação). A faixa de incerteza é grande.</p><ul class="alv-ul">${dest.map(z=>lin(z.it,z.r)).join('')}</ul></section>`:'')+sec+(i<n?`<p class="empty">Calculando as demais vagas… ${i} de ${n}</p>`:'')+'<p class="sub an-nt">Estimativas para estudar e brincar: o modelo erra bastante em jogador individual. Preço = valor de mercado (o custo real de aquisição aparece na análise do jogador).</p>';
+}
+
+Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
   // o que só enfeita ou aparece ao abrir uma ficha chega depois: a página já está usável
   const refrescar=()=>{appRender();};
   Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json?v=2').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});
