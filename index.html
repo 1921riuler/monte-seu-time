@@ -207,6 +207,11 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-heigh
 .an-sec>h3,.an-sec>summary{margin:0 0 8px;font:700 24px/1.1 "Barlow Condensed",sans-serif}
 .an-sec>summary{cursor:pointer;margin:0;min-height:32px}
 details.an-sec[open]>summary{margin-bottom:10px}
+.an-gr{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;align-items:start}@media(max-width:900px){.an-gr{grid-template-columns:1fr}}
+.an-svg{width:100%;height:auto;display:block;font-family:inherit}.an-svg circle[data-tip]{cursor:pointer}
+.an-sel{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}.an-sel label{font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}.an-sel select{max-width:170px;padding:5px 6px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);font:inherit;font-size:13px}
+.an-leg .lgc{width:10px;height:10px;border-radius:50%}.an-leg .lgc.dsh{background:none;border:2px dashed;width:14px;height:0;border-radius:0;vertical-align:middle}
+.an-tip{position:fixed;z-index:99;background:var(--ink);color:var(--pn);font-size:12px;padding:5px 8px;border-radius:7px;pointer-events:none;max-width:260px}
 .an-sec.pos{border-top:4px solid var(--up)}.an-sec.neg{border-top:4px solid var(--dn)}
 .an-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .an-ul li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;padding-left:12px;border-left:3px solid var(--ln)}
@@ -2381,7 +2386,7 @@ async function imagem(){
 // ===== Análise completa: jogador × elenco do clube (usa todo o modelo e os JSONs do Scout) =====
 // Abre por cima da gaveta de troca. Compara o jogador com o elenco do clube escolhido na mesma função:
 // o que agrega, o que falta, riscos, métrica a métrica, efeito em pontos e contexto de mercado.
-const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null};
+const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null,rad:'time',sx:null,sy:null,nuvem:true};
 let RVP=null;
 const famA=p=>fam(p)||({G:'GK',D:'CB',M:'CM',F:'ST'}[p.p]);
 const anaRV=()=>{if(RV||RVP)return RVP;RVP=fetch('scout_rv.json?v=1').then(r=>r.json()).then(x=>{RV=x;if(AN.i!=null)anaRender();}).catch(()=>{RVP=null;});return RVP;};
@@ -2403,7 +2408,7 @@ function anaAbre(i,slot){
   $('#ana').hidden=false;document.body.classList.add('lock');anaRV();anaRender();
   const s=$('#ana .sheet');if(s)s.scrollTop=0;
 }
-function anaFecha(){AN.i=null;$('#ana').hidden=true;if(!UI.dr)document.body.classList.remove('lock');}
+function anaFecha(){const t=$('#an-tip');if(t)t.hidden=true;AN.i=null;$('#ana').hidden=true;if(!UI.dr)document.body.classList.remove('lock');}
 // elenco do clube na mesma função do jogador (sem ele); se não houver ninguém, usa a posição ampla
 function anaElenco(p){
   const f=famA(p);let L=MNT.el.filter(q=>q.i!==p.i&&q.p===p.p&&famA(q)===f),amplo=false;
@@ -2538,6 +2543,51 @@ function anaDados(p){
   pos.sort((a,b)=>b.w-a.w);neg.sort((a,b)=>b.w-a.w);
   return {p,E,ent,f,L,base,tit,amplo,ms,T,rows,R,refP,refNome,refRa,refIx,avg,o,ef,restante,pos:pos.slice(0,9),neg:neg.slice(0,9),falta,sims,mlab,rvp,wN,wS};
 }
+
+// ---- gráficos: radar e dispersão (percentis por métrica, mesma base do comparador) ----
+const C_P='light-dark(#2563eb,#60a5fa)',C_R='light-dark(#b45309,#fbbf24)',C_G='light-dark(#8a99a0,#6b7f87)';
+const cut=(t,n)=>t.length>n?t.slice(0,n-1)+'…':t;
+function anaRadar(D,p){
+  const R=D.rows.filter(x=>x.v!=null&&x.r!=null);
+  const key={time:x=>x.need*2+x.sty+x.v/1000,fort:x=>x.v,dif:x=>Math.abs(x.d)}[AN.rad]||(x=>x.v);
+  const ex=R.slice().sort((a,b)=>key(b)-key(a)).slice(0,8).sort((a,b)=>a.k-b.k),n=ex.length;
+  if(n<3)return '<p class="empty">Faltam métricas para montar o radar.</p>';
+  const W=620,H=400,cx=310,cy=200,r0=125;
+  const pt=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n,r=r0*v/100;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  const poly=f=>ex.map((x,i)=>pt(i,f(x)).map(z=>z.toFixed(1)).join(',')).join(' ');
+  const rings=[25,50,75,100].map(v=>`<polygon points="${ex.map((x,i)=>pt(i,v).map(z=>z.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="var(--ln)" stroke-width="1"/>`).join('');
+  const sp=ex.map((x,i)=>{const [a,b]=pt(i,100);return `<line x1="${cx}" y1="${cy}" x2="${a.toFixed(1)}" y2="${b.toFixed(1)}" stroke="var(--ln)"/>`;}).join('');
+  const lab=ex.map((x,i)=>{const [a,b]=pt(i,118),c=Math.cos(-Math.PI/2+2*Math.PI*i/n),an=c>0.25?'start':c<-0.25?'end':'middle';
+    return `<text x="${a.toFixed(1)}" y="${(b+4).toFixed(1)}" text-anchor="${an}" font-size="12" fill="var(--ink)">${esc(cut(x.l,20))}</text>`;}).join('');
+  const dots=ex.map((x,i)=>{const [a,b]=pt(i,x.v);return `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="4.5" fill="${C_P}" stroke="var(--pn)" stroke-width="2" data-tip="${esc(x.l)}: ${esc(p.n)} ${pcl(x.v)} × ${esc(D.refNome)} ${pcl(x.r)}"/>`;}).join('');
+  const scale=[50,100].map(v=>{const [a,b]=pt(0,v);return `<text x="${(a+4).toFixed(1)}" y="${b.toFixed(1)}" font-size="10" fill="var(--mu)">${v}</text>`;}).join('');
+  return `<svg class="an-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar de percentis: ${esc(p.n)} contra ${esc(D.refNome)}">${rings}${sp}${scale}
+    <polygon points="${poly(x=>x.r)}" fill="${C_R}" fill-opacity=".10" stroke="${C_R}" stroke-width="2" stroke-dasharray="5 4"/>
+    <polygon points="${poly(x=>x.v)}" fill="${C_P}" fill-opacity=".22" stroke="${C_P}" stroke-width="2"/>${dots}${lab}</svg>
+    <div class="an-leg"><span><i class="lgc" style="background:${C_P}"></i>${esc(p.n)}</span><span><i class="lgc dsh" style="border-color:${C_R}"></i>${esc(D.refNome)}</span><span>escala: percentil entre os da posição (0 no centro, 100 na borda)</span></div>`;
+}
+function anaScat(D,p){
+  const R=D.rows.filter(x=>x.v!=null);if(R.length<2)return '<p class="empty">Faltam métricas para a dispersão.</p>';
+  const ord=R.slice().sort((a,b)=>(b.need*2+b.sty)-(a.need*2+a.sty)||b.v-a.v);
+  const ok=k=>R.some(x=>x.k===k);
+  if(!ok(AN.sx))AN.sx=ord[0].k;if(!ok(AN.sy)||AN.sy===AN.sx)AN.sy=(ord.find(x=>x.k!==AN.sx)||ord[1]).k;
+  const X=AN.sx,Y=AN.sy,lx=D.ms[X][1],ly=D.ms[Y][1];
+  const opt=v=>R.map(x=>`<option value="${x.k}"${x.k===v?' selected':''}>${esc(x.l)}</option>`).join('');
+  const W=520,H=380,ml=44,mr=14,mt=12,mb=44,pw=W-ml-mr,ph=H-mt-mb;
+  const sx=v=>ml+pw*v/100,sy=v=>mt+ph*(1-v/100);
+  const ids=new Set(D.L.map(q=>q.i));
+  const pool=AN.nuvem?[...mntIdx().values()].filter(q=>q.p===p.p&&q.i!==p.i&&!ids.has(q.i)&&q.m>=900&&famA(q)===D.f&&q.pc[X]!=null&&q.pc[Y]!=null).sort((a,b)=>b.m-a.m).slice(0,1800):[];
+  const grid=[0,25,50,75,100].map(v=>`<line x1="${sx(v)}" y1="${mt}" x2="${sx(v)}" y2="${mt+ph}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><line x1="${ml}" y1="${sy(v)}" x2="${ml+pw}" y2="${sy(v)}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${sx(v)}" y="${mt+ph+15}" text-anchor="middle" font-size="10" fill="var(--mu)">${v}</text><text x="${ml-6}" y="${sy(v)+3}" text-anchor="end" font-size="10" fill="var(--mu)">${v}</text>`).join('');
+  const cl=pool.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="2.6" fill="${C_G}" fill-opacity=".38" data-tip="${esc(sobren(q))} (${esc(q.c)}) · ${esc(lx)} ${pcl(q.pc[X])} · ${esc(ly)} ${pcl(q.pc[Y])}"/>`).join('');
+  const el=D.L.filter(q=>q.pc[X]!=null&&q.pc[Y]!=null);
+  const ce=el.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="5.5" fill="${C_R}" stroke="var(--pn)" stroke-width="2" data-tip="${esc(sobren(q))} (elenco) · ${esc(lx)} ${pcl(q.pc[X])} · ${esc(ly)} ${pcl(q.pc[Y])}"/>`+(q.m>=450?`<text x="${(sx(q.pc[X])+8).toFixed(1)}" y="${(sy(q.pc[Y])+3).toFixed(1)}" font-size="10.5" fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3">${esc(cut(sobren(q),14))}</text>`:'')).join('');
+  const me=p.pc[X]!=null&&p.pc[Y]!=null?`<circle cx="${sx(p.pc[X]).toFixed(1)}" cy="${sy(p.pc[Y]).toFixed(1)}" r="8" fill="${C_P}" stroke="var(--pn)" stroke-width="2.5" data-tip="${esc(p.n)} · ${esc(lx)} ${pcl(p.pc[X])} · ${esc(ly)} ${pcl(p.pc[Y])}"/><text x="${(sx(p.pc[X])+11).toFixed(1)}" y="${(sy(p.pc[Y])-9).toFixed(1)}" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3.5">${esc(cut(sobren(p),18))}</text>`:'';
+  return `<div class="an-sel"><label>Eixo X <select data-sx="1">${opt(X)}</select></label><label>Eixo Y <select data-sy="1">${opt(Y)}</select></label>${anaChip('nuvem','1','Mostrar jogadores de outras ligas',AN.nuvem)}</div>
+   <svg class="an-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersão: ${esc(lx)} contra ${esc(ly)}">${grid}${cl}${ce}${me}
+   <text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mu)">${esc(lx)} (percentil)</text>
+   <text transform="translate(12 ${mt+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--mu)">${esc(ly)} (percentil)</text></svg>
+   <div class="an-leg"><span><i class="lgc" style="background:${C_P}"></i>${esc(p.n)}</span><span><i class="lgc" style="background:${C_R}"></i>elenco do ${esc(MNT.clube)}</span>${pool.length?`<span><i class="lgc" style="background:${C_G};opacity:.5"></i>${pool.length.toLocaleString('pt-BR')} da mesma função (900+ min)</span>`:''}<span>quem está no canto superior direito é bom nas duas</span></div>`;
+}
 const anaChip=(a,v,l,on)=>`<button type="button" class="chip${on?' on':''}" data-${a}="${esc(v)}">${l}</button>`;
 function anaRender(){
   const p=AN.i!=null&&mntIdx().get(AN.i);if(!p||!MNT)return;
@@ -2619,6 +2669,9 @@ function anaRender(){
     <div class="fl"><span class="lbl">Ordenar</span><div class="chrow">${[['vant','Maior vantagem'],['desv','Maior desvantagem'],['time','O que o time precisa'],['pad','Ordem padrão']].map(([v,l])=>anaChip('ord',v,l,AN.ord===v)).join('')}</div></div>
     <div class="an-leg"><span><i class="lg1"></i>barra = percentil dele entre ${POS[p.p]==='GOL'?'goleiros':POS[p.p]==='DEF'?'defensores':POS[p.p]==='MEI'?'meio-campistas':'atacantes'} das ${NL} ligas</span><span><u class="lg2"></u>${esc(D.refNome)}</span>${!refP?'<span><s class="lg3"></s>melhor do elenco</span>':''}<span>números: dele × referência, diferença; abaixo, valor real por 90 min</span></div>
     <div class="an-rows">${vis.map(bar).join('')}</div>${lista.length>vis.length?`<button type="button" class="more" data-todas="1">Mostrar as ${lista.length} métricas</button>`:''}${rvMsg}</section>
+   <section class="an-sec"><h3>Radar e dispersão</h3>
+    <div class="fl"><span class="lbl">Eixos do radar</span><div class="chrow">${[['time','O que o time precisa'],['fort','Pontos fortes dele'],['dif','Maiores diferenças']].map(([v,l])=>anaChip('rad',v,l,AN.rad===v)).join('')}</div></div>
+    <div class="an-gr"><div>${anaRadar(D,p)}</div><div>${anaScat(D,p)}</div></div></section>
    <section class="an-sec"><h3>O elenco do ${esc(clube)} na função (${esc(FAMN[f]||'')})</h3>${D.L.length?`<div class="twrap"><table class="an-tb"><thead><tr><th>Jogador</th><th>Perfil</th><th>Idade</th><th>Min</th><th>Nota aj.</th><th>Índice</th><th title="Nota ajustada dele menos a do jogador da linha">Dele −</th><th title="Métricas em que ele está 8+ pontos acima / abaixo">Acima / abaixo</th><th title="Semelhança de estilo de jogo">Estilo</th><th></th></tr></thead><tbody>${tab}</tbody></table></div><p class="sub">“Dele −” mostra a nota ajustada dele menos a de cada jogador. “Estilo” é a semelhança de jogo: perto de 100% é o mesmo tipo de jogador.</p>`:'<p class="empty">Nenhum jogador do elenco nessa posição.</p>'}</section>
    <section class="an-sec"><h3>Efeito no time</h3>${efHtml}</section>
    <details class="an-sec"><summary>Mercado, contrato e contexto do clube</summary>${mer}</details>
@@ -2626,14 +2679,20 @@ function anaRender(){
    <p class="sub an-nt">Notas e percentis: Sofascore, ajustados pela força da liga. É uma estimativa para estudar e brincar, não uma previsão: o efeito em pontos de um único jogador tem faixa de incerteza grande, e vantagens de poucos pontos de percentil são ruído.</p>
   </div>`;
   box.onclick=ev=>{
-    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],#an-x');if(!t)return;
+    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],#an-x');if(!t)return;
     if(t.id==='an-x'){anaFecha();return;}
     if(t.dataset.ref!=null){const v=t.dataset.ref;AN.ref=(v==='grp'||v==='tit')?v:+v;}
     else if(t.dataset.ord!=null)AN.ord=t.dataset.ord;
+    else if(t.dataset.rad!=null)AN.rad=t.dataset.rad;
+    else if(t.dataset.nuvem!=null)AN.nuvem=!AN.nuvem;
     else if(t.dataset.todas!=null)AN.todas=true;
     else if(t.dataset.ago!=null){anaContrata(p,ef);return;}
     anaRender();
   };
+  box.onchange=ev=>{const t=ev.target;if(t.dataset.sx!=null)AN.sx=+t.value;else if(t.dataset.sy!=null)AN.sy=+t.value;else return;anaRender();};
+  const tip=$('#an-tip')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'an-tip',className:'an-tip',hidden:true}));
+  box.onmousemove=ev=>{const c=ev.target.closest&&ev.target.closest('[data-tip]');if(!c){tip.hidden=true;return;}tip.textContent=c.getAttribute('data-tip');tip.hidden=false;tip.style.left=Math.min(ev.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(ev.clientY+14)+'px';};
+  box.onmouseleave=()=>{tip.hidden=true;};
   if(sh)sh.scrollTop=y;
 }
 function anaContrata(p,ef){
