@@ -212,6 +212,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 .an-sel{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}.an-sel label{font-size:12px;color:var(--mu);display:flex;gap:6px;align-items:center}.an-sel select{max-width:170px;padding:5px 6px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);font:inherit;font-size:13px}
 .an-leg .lgc{width:10px;height:10px;border-radius:50%}.an-leg .lgc.dsh{background:none;border:2px dashed;width:14px;height:0;border-radius:0;vertical-align:middle}
 .an-tip{position:fixed;z-index:99;background:var(--ink);color:var(--pn);font-size:12px;padding:5px 8px;border-radius:7px;pointer-events:none;max-width:260px}
+.an-lg{margin:2px 0 8px;font-size:13px}.an-lg summary{cursor:pointer;color:var(--mu);min-height:28px}.chrow.wrap{flex-wrap:wrap;overflow:visible}.chip.q{opacity:.85}.an-lg .chip small{opacity:.6}
 .an-sec.pos{border-top:4px solid var(--up)}.an-sec.neg{border-top:4px solid var(--dn)}
 .an-ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .an-ul li{display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.35;padding-left:12px;border-left:3px solid var(--ln)}
@@ -2386,7 +2387,7 @@ async function imagem(){
 // ===== Análise completa: jogador × elenco do clube (usa todo o modelo e os JSONs do Scout) =====
 // Abre por cima da gaveta de troca. Compara o jogador com o elenco do clube escolhido na mesma função:
 // o que agrega, o que falta, riscos, métrica a métrica, efeito em pontos e contexto de mercado.
-const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null,rad:'time',sx:null,sy:null,nuvem:true};
+const AN={i:null,ref:'grp',ord:'vant',todas:false,slot:null,rad:'time',sx:null,sy:null,nuvem:true,lg:null,lgOpen:false};
 let RVP=null;
 const famA=p=>fam(p)||({G:'GK',D:'CB',M:'CM',F:'ST'}[p.p]);
 const anaRV=()=>{if(RV||RVP)return RVP;RVP=fetch('scout_rv.json?v=1').then(r=>r.json()).then(x=>{RV=x;if(AN.i!=null)anaRender();}).catch(()=>{RVP=null;});return RVP;};
@@ -2400,7 +2401,7 @@ const medN=(L,f)=>{let s=0,w=0;L.forEach(q=>{const v=f(q);if(v!=null){s+=v*q.m;w
 const nomes=L=>L.map(q=>q.n).join(', ');
 const statusEsc=q=>{const s=MNT.SL.find(x=>MNT.xi[x.k]&&MNT.xi[x.k].p.i===q.i);return s?'no 11 ('+s.r+')':MNT.bn.some(b=>b&&b.p.i===q.i)?'no banco':'fora do 11 e do banco';};
 
-function anaAbre(i,slot){
+function anaAbre(i,slot){AN.lg=null;AN.lgOpen=false;
   const p=mntIdx().get(+i);if(!p)return;
   AN.i=p.i;AN.slot=slot||null;AN.ord='vant';AN.todas=false;
   const {L}=anaElenco(p),b=slot&&MNT.base[slot];
@@ -2576,13 +2577,19 @@ function anaScat(D,p){
   const W=520,H=380,ml=44,mr=14,mt=12,mb=44,pw=W-ml-mr,ph=H-mt-mb;
   const sx=v=>ml+pw*v/100,sy=v=>mt+ph*(1-v/100);
   const ids=new Set(D.L.map(q=>q.i));
-  const pool=AN.nuvem?[...mntIdx().values()].filter(q=>q.p===p.p&&q.i!==p.i&&!ids.has(q.i)&&q.m>=900&&famA(q)===D.f&&q.pc[X]!=null&&q.pc[Y]!=null).sort((a,b)=>b.m-a.m).slice(0,1800):[];
+  const base=AN.nuvem?[...mntIdx().values()].filter(q=>q.p===p.p&&q.i!==p.i&&!ids.has(q.i)&&q.m>=900&&famA(q)===D.f&&q.pc[X]!=null&&q.pc[Y]!=null).sort((a,b)=>b.m-a.m):[];
+  const cnt={};base.forEach(q=>{const k=String(q.l);cnt[k]=(cnt[k]||0)+1;});
+  const lgDele=String(p.l),lgClube=String((D.L[0]||p).l);
+  if(!AN.lg)AN.lg=new Set([lgDele,lgClube]);
+  const lgs=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
+  const pool=base.filter(q=>AN.lg.has(String(q.l))).slice(0,1800);
+  const lgBox=AN.nuvem&&lgs.length?`<details class="an-lg"${AN.lgOpen?' open':''}><summary>Ligas na nuvem (${lgs.filter(k=>AN.lg.has(k)).length} de ${lgs.length})</summary><div class="chrow wrap">${[['todas','Todas'],['nenhuma','Nenhuma'],['dele','Só a dele'],['clube','Só a do clube']].map(([v,l])=>`<button type="button" class="chip q" data-lgq="${v}">${l}</button>`).join('')}</div><div class="chrow wrap">${lgs.map(k=>anaChip('lg',k,esc(lgNome(k))+' <small>'+cnt[k]+'</small>',AN.lg.has(k))).join('')}</div></details>`:'';
   const grid=[0,25,50,75,100].map(v=>`<line x1="${sx(v)}" y1="${mt}" x2="${sx(v)}" y2="${mt+ph}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><line x1="${ml}" y1="${sy(v)}" x2="${ml+pw}" y2="${sy(v)}" stroke="var(--ln)" ${v===50?'stroke-dasharray="4 4"':''}/><text x="${sx(v)}" y="${mt+ph+15}" text-anchor="middle" font-size="10" fill="var(--mu)">${v}</text><text x="${ml-6}" y="${sy(v)+3}" text-anchor="end" font-size="10" fill="var(--mu)">${v}</text>`).join('');
   const cl=pool.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="2.6" fill="${C_G}" fill-opacity=".38" data-tip="${esc(sobren(q))} (${esc(q.c)}) · ${esc(lx)} ${pcl(q.pc[X])} · ${esc(ly)} ${pcl(q.pc[Y])}"/>`).join('');
   const el=D.L.filter(q=>q.pc[X]!=null&&q.pc[Y]!=null);
   const ce=el.map(q=>`<circle cx="${sx(q.pc[X]).toFixed(1)}" cy="${sy(q.pc[Y]).toFixed(1)}" r="5.5" fill="${C_R}" stroke="var(--pn)" stroke-width="2" data-tip="${esc(sobren(q))} (elenco) · ${esc(lx)} ${pcl(q.pc[X])} · ${esc(ly)} ${pcl(q.pc[Y])}"/>`+(q.m>=450?`<text x="${(sx(q.pc[X])+8).toFixed(1)}" y="${(sy(q.pc[Y])+3).toFixed(1)}" font-size="10.5" fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3">${esc(cut(sobren(q),14))}</text>`:'')).join('');
   const me=p.pc[X]!=null&&p.pc[Y]!=null?`<circle cx="${sx(p.pc[X]).toFixed(1)}" cy="${sy(p.pc[Y]).toFixed(1)}" r="8" fill="${C_P}" stroke="var(--pn)" stroke-width="2.5" data-tip="${esc(p.n)} · ${esc(lx)} ${pcl(p.pc[X])} · ${esc(ly)} ${pcl(p.pc[Y])}"/><text x="${(sx(p.pc[X])+11).toFixed(1)}" y="${(sy(p.pc[Y])-9).toFixed(1)}" font-size="12" font-weight="700" fill="var(--ink)" paint-order="stroke" stroke="var(--pn)" stroke-width="3.5">${esc(cut(sobren(p),18))}</text>`:'';
-  return `<div class="an-sel"><label>Eixo X <select data-sx="1">${opt(X)}</select></label><label>Eixo Y <select data-sy="1">${opt(Y)}</select></label>${anaChip('nuvem','1','Mostrar jogadores de outras ligas',AN.nuvem)}</div>
+  return `<div class="an-sel"><label>Eixo X <select data-sx="1">${opt(X)}</select></label><label>Eixo Y <select data-sy="1">${opt(Y)}</select></label>${anaChip('nuvem','1','Mostrar jogadores de outras ligas',AN.nuvem)}</div>${lgBox}
    <svg class="an-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Dispersão: ${esc(lx)} contra ${esc(ly)}">${grid}${cl}${ce}${me}
    <text x="${ml+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="var(--mu)">${esc(lx)} (percentil)</text>
    <text transform="translate(12 ${mt+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" fill="var(--mu)">${esc(ly)} (percentil)</text></svg>
@@ -2679,12 +2686,14 @@ function anaRender(){
    <p class="sub an-nt">Notas e percentis: Sofascore, ajustados pela força da liga. É uma estimativa para estudar e brincar, não uma previsão: o efeito em pontos de um único jogador tem faixa de incerteza grande, e vantagens de poucos pontos de percentil são ruído.</p>
   </div>`;
   box.onclick=ev=>{
-    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],#an-x');if(!t)return;
+    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],[data-lg],[data-lgq],#an-x');if(!t)return;
     if(t.id==='an-x'){anaFecha();return;}
     if(t.dataset.ref!=null){const v=t.dataset.ref;AN.ref=(v==='grp'||v==='tit')?v:+v;}
     else if(t.dataset.ord!=null)AN.ord=t.dataset.ord;
     else if(t.dataset.rad!=null)AN.rad=t.dataset.rad;
     else if(t.dataset.nuvem!=null)AN.nuvem=!AN.nuvem;
+    else if(t.dataset.lg!=null){AN.lgOpen=true;const k=t.dataset.lg;AN.lg.has(k)?AN.lg.delete(k):AN.lg.add(k);}
+    else if(t.dataset.lgq!=null){AN.lgOpen=true;const q=t.dataset.lgq,ks=[...document.querySelectorAll('[data-lg]')].map(x=>x.dataset.lg);AN.lg=new Set(q==='todas'?ks:q==='nenhuma'?[]:q==='dele'?[String(p.l)]:[String((D.L[0]||p).l)]);}
     else if(t.dataset.todas!=null)AN.todas=true;
     else if(t.dataset.ago!=null){anaContrata(p,ef);return;}
     anaRender();
