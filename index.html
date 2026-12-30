@@ -216,6 +216,10 @@ details.an-sec[open]>summary{margin-bottom:10px}
 .an-rad{max-width:640px;margin:0 auto}.an-big{min-height:360px}.an-svg circle[data-aid]{cursor:pointer}.an-svg circle[data-tip]:hover{stroke:var(--ink);stroke-width:2}
 .zm{display:inline-flex;gap:4px;margin-left:auto}.zm .chip{min-width:34px}.zm .chip:disabled{opacity:.4}.an-big{touch-action:pan-y}.an-big.drag{cursor:grabbing}
 .alvb{font-weight:700;border-color:var(--g)!important}
+.ap-bx{display:grid;gap:10px}.ap-ln{display:grid;grid-template-columns:150px 1fr 52px;gap:4px 10px;align-items:center}.ap-ln small{grid-column:1/-1;color:var(--mu);font-size:12px}.ap-ln b{text-align:right;font-size:16px}
+.ap-tb td,.ap-tb th{vertical-align:top}.ap-cbx{display:grid;gap:6px}.ap-cb{display:grid;grid-template-columns:70px 1fr 44px minmax(120px,190px);gap:8px;align-items:center;font-size:13px}.ap-cb small{color:var(--mu);font-size:11px}
+.ap-cc{position:relative;height:16px;background:var(--pn);border-radius:6px;overflow:hidden}.ap-cc i{position:absolute;left:0;top:0;height:100%;border-radius:6px}.ap-cc .pv{background:#2fbd7a55}.ap-cc .ob{background:#2fbd7a;height:8px;top:4px}
+@media(max-width:640px){.ap-ln{grid-template-columns:1fr 52px}.ap-ln .mt{grid-column:1/-1}.ap-cb{grid-template-columns:62px 1fr 40px}.ap-cb small{grid-column:1/-1}}
 .alv-tools{display:flex;justify-content:flex-end;padding:8px 14px 0}
 .al-in{font-size:13px;color:var(--mu);display:inline-flex;gap:4px;align-items:center}.al-in input{width:64px;padding:4px 6px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);color:var(--ink);font:inherit}
 .chrow .sp{flex:0 0 14px}
@@ -281,7 +285,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 <main class="field">
   <div class="stage">
     <section aria-label="Escalação">
-      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
+      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
       <div id="swbar" class="swbar" hidden><span></span><button type="button" id="sw-x">Cancelar</button></div>
       <div id="pitch" class="pitch"></div>
       <div class="benchh">Banco de reservas</div>
@@ -305,6 +309,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
   </ul></details>
 </footer>
 <div id="drawer" class="drawer" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div id="dr"></div></div></div>
+<div id="apo" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="apo-t"><div id="apo-body"></div></div></div>
 <div id="alv" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alv-t"><div class="alv-tools"><button type="button" id="alv-print" class="chip">Imprimir / salvar PDF</button></div><div id="alv-body"></div></div></div>
 <div id="ana" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="an-t"><div id="an-body"></div></div></div>
 <div id="toast" class="toast" role="status"></div>
@@ -2146,11 +2151,11 @@ function appInit(){
   fetch('fotos/idx.json').then(r=>r.json()).then(x=>{SPR=x;appRender();}).catch(()=>{});
   try{const u=window.claude&&window.claude.use;if(u)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});}catch(e){}
   $('#b-undo').onclick=desfaz;
-  $('#b-alv').onclick=alvosAbre;$('#alv .scrim').onclick=alvosFecha;$('#alv-print').onclick=()=>{document.body.classList.add('imp-alv');const f=()=>{document.body.classList.remove('imp-alv');removeEventListener('afterprint',f);};addEventListener('afterprint',f);print();};
+  $('#b-alv').onclick=alvosAbre;$('#b-apo').onclick=apLabAbre;$('#apo .scrim').onclick=apLabFecha;$('#alv .scrim').onclick=alvosFecha;$('#alv-print').onclick=()=>{document.body.classList.add('imp-alv');const f=()=>{document.body.classList.remove('imp-alv');removeEventListener('afterprint',f);};addEventListener('afterprint',f);print();};
   $('#b-reset').onclick=()=>{guarda();const F=MNT.F;mntInit(MNT.clube,MNT.form,true);MNT.F=F;mntSalvar();appRender();toast('Elenco original de volta.');};
   $('#b-img').onclick=()=>imagem();
   $('#drawer .scrim').onclick=fecha;$('#ana .scrim').onclick=anaFecha;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(AP.on)apLabFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
   $('#b-sw').onclick=()=>{if(UI.sw)saiSw();else entraSw(null);};
   $('#sw-x').onclick=saiSw;
   appRender();
@@ -2769,6 +2774,7 @@ function anaRender(){
     <div class="an-rad">${anaRadar(D,p)}</div></section>
    <section class="an-sec"><h3>Dispersão: onde ele fica contra o elenco e o mercado</h3><div id="an-scat">${anaScat(D,p)}</div></section>
    <section class="an-sec"><h3>O elenco do ${esc(clube)} na função (${esc(FAMN[f]||'')})</h3>${D.L.length?`<div class="twrap"><table class="an-tb"><thead><tr><th>Jogador</th><th>Perfil</th><th>Idade</th><th>Min</th><th>Nota aj.</th><th>Índice</th><th title="Nota ajustada dele menos a do jogador da linha">Dele −</th><th title="Métricas em que ele está 8+ pontos acima / abaixo">Acima / abaixo</th><th title="Semelhança de estilo de jogo">Estilo</th><th></th></tr></thead><tbody>${tab}</tbody></table></div><p class="sub">“Dele −” mostra a nota ajustada dele menos a de cada jogador. “Estilo” é a semelhança de jogo: perto de 100% é o mesmo tipo de jogador.</p>`:'<p class="empty">Nenhum jogador do elenco nessa posição.</p>'}</section>
+   ${ent?apBloco(p,MNT.liga,clube):''}
    <section class="an-sec"><h3>Efeito no time</h3>${efHtml}</section>
    <details class="an-sec"><summary>Mercado, contrato e contexto do clube</summary>${mer}</details>
    ${det?`<details class="an-sec an-det"><summary>Forma, disponibilidade, bola parada e adaptação</summary>${det}</details>`:''}
@@ -2777,7 +2783,8 @@ function anaRender(){
   AN.cur={D,p};
   box.onclick=ev=>{
     if(AN.moved){AN.moved=false;return;}
-    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],[data-lg],[data-lgq],[data-nomes],[data-troca],[data-zm],[data-aid],#an-x');if(!t)return;
+    const t=ev.target.closest('[data-ref],[data-ord],[data-todas],[data-ago],[data-rad],[data-nuvem],[data-lg],[data-lgq],[data-nomes],[data-troca],[data-zm],[data-aid],[data-aplab],#an-x');if(!t)return;
+    if(t.dataset.aplab!=null){ev.preventDefault();apLabAbre();return;}
     if(t.id==='an-x'){anaFecha();return;}
     if(t.dataset.ref!=null){const v=t.dataset.ref;AN.ref=(v==='grp'||v==='tit')?v:+v;}
     else if(t.dataset.ord!=null)AN.ord=t.dataset.ord;
@@ -2864,6 +2871,7 @@ function alvosDesenha(out,i,n){
   const lin=(it,{x,dp})=>{const p=x.p,o=x.o,tg=[];
     if(o.pl&&o.pl.logit>=PL_MIN)tg.push(['g','aceitaria']);if(p.c==='Sem clube')tg.push(['g','livre']);else if(p.k&&p.k<=2026)tg.push(['g','fim de contrato']);
     if(o.adp!=null&&o.adp<45)tg.push(['b','adaptação difícil']);if(p.m<1200)tg.push(['b','amostra curta']);
+    try{const ap=apProb(p,MNT.liga,MNT.clube);if(ap){const sem=p.m<900&&ap.F.tia<0.35;tg.push([ap.certo>=0.3?'g':'',(sem?'aposta · ':'')+'dar certo '+Math.round(ap.certo*100)+'%']);}}catch(e){}
     return `<li class="alv-li"><div class="alv-p">${av(p,40)}<div><b>${esc(p.n)}</b><span class="sub">${crest(p.c,13)} ${esc(p.c)} · ${p.c==='Sem clube'?'livre':esc(lgNome(p.l))} · ${p.a.toFixed(0)} anos · ${fmtV(p.v)}</span><span class="sub">${esc(arq(p).k)}${tg.length?' · '+tg.map(([k,s])=>`<span class="tg ${k}">${esc(s)}</span>`).join(' '):''}</span></div></div>
       <div class="alv-n"><span><small>nota no clube</small><b>${fmt2(x.proj)}</b>${x.ganho!=null?` <em class="${x.ganho>=0?'up':'down'}">${fmtD(x.ganho)}</em>`:''}</span><span><small>chance</small><b>${o.ch==null?'—':(o.ch*100).toFixed(0)+'%'}</b></span><span><small>adaptação</small><b>${o.adp==null?'—':o.adp.toFixed(0)}</b></span><span><small>estilo</small><b>${o.cs==null?'—':o.cs.toFixed(0)+'%'}</b></span><span><small>pontos</small><b class="${dp>=0.4?'up':dp<=-0.4?'down':''}">${dp==null?'—':sgn1(dp)}</b></span></div>
       <div class="alv-b"><button type="button" class="chip" data-alan="${p.i}" data-alsl="${it.s.k}">Analisar</button><button type="button" class="chip on" data-alpk="${p.i}|${it.s.k}">Contratar</button></div></li>`;};
@@ -2873,7 +2881,128 @@ function alvosDesenha(out,i,n){
   res.innerHTML=(dest.length?`<section class="an-sec pos"><h3>Maiores ganhos em pontos</h3><p class="sub" style="margin:0 0 6px">Entre todas as vagas, quem mais acrescenta pontos à temporada (uma contratação por vez, já com risco de adaptação). A faixa de incerteza é grande.</p><ul class="alv-ul">${dest.map(z=>lin(z.it,z.r)).join('')}</ul></section>`:'')+sec+(i<n?`<p class="empty">Calculando as demais vagas… ${i} de ${n}</p>`:'')+'<p class="sub an-nt">Estimativas para estudar e brincar: o modelo erra bastante em jogador individual. Preço = valor de mercado (o custo real de aquisição aparece na análise do jogador).</p>';
 }
 
-Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
+// ===== Apostas: o que os anos anteriores dizem + Laboratório (backteste "fim de 2025 olhando para 2026") =====
+let APO=null,APJ=null;
+const AP={on:false,f:'todos'};
+(function(){
+  fetch('scout_apostas.json').then(r=>r.json()).then(x=>{APO=x;if(AN&&AN.i!=null&&typeof anaRender==='function')try{anaRender();}catch(e){}if(AP.on)apLabRender();}).catch(()=>{});
+  fetch('scout_ap_jog.json').then(r=>r.json()).then(x=>{APJ=x;if(AN&&AN.i!=null&&typeof anaRender==='function')try{anaRender();}catch(e){}}).catch(()=>{});
+})();
+const AP_MU={D:6.775,F:6.785,G:6.893,M:6.809};
+const apPct=v=>v==null?'—':Math.round(v*100)+'%';
+const apClip=(v,a,b)=>Math.max(a,Math.min(b,v));
+const apBeta=l=>(typeof CAL!=='undefined'&&CAL&&CAL.ligas&&CAL.ligas[l])?CAL.ligas[l].beta_final:0;
+// vetor de preditores, igual ao do backteste (bt_modelo.preparar)
+function apFeat(p,liga,clube){
+  const mu=AP_MU[p.p]||6.8,ra=rr(p),J_=(APJ&&APJ[p.i])||[null,0,null],fb=forcaClube(liga,clube);
+  const el=(MNT&&MNT.el)||[],gr=el.filter(q=>q.p===p.p&&q.i!==p.i&&q.m>=900);
+  const reg=l=>(META.ligas[l]||{}).reg,idade=(p.a-25)/5;
+  const tia=p.ti!=null?p.ti/100:apClip(p.m/2500,0,1);
+  const v={ra_c:ra-mu,log_m:Math.log(Math.max(p.m,30)/1500),ti_a:apClip(tia,0,1),idade,idade2:idade*idade,
+    tend:J_[0]!=null?apClip(ra-J_[0],-1,1):0,log_mant:Math.log1p(J_[1]||0)/8,ti_ant:J_[2]||0,
+    forca_dest:apClip(fb-6.8,-1,1),ganho:apClip(ra-fb,-1,1),n_conc:Math.min(8,gr.length)/4,rank_conc:Math.min(8,gr.filter(q=>rr(q)>=ra).length)/4,
+    dbeta:apClip(apBeta(liga)-apBeta(p.l),-1,1),mesma_liga:p.l===liga?1:0,origem_bra:p.l==='bra'?1:0,
+    origem_sa:(reg(p.l)==='America do Sul'&&p.l!=='bra')?1:0,origem_eur:reg(p.l)==='Europa'?1:0,destino_bra:liga==='bra'?1:0,
+    pos_G:p.p==='G'?1:0,pos_D:p.p==='D'?1:0,pos_F:p.p==='F'?1:0,sem_nota:p.ra==null?1:0};
+  return {v,best:J_[0],mant:J_[1],tia,ra,mu,fb,nconc:gr.length};
+}
+function apProb(p,liga,clube){
+  if(!APO||!APJ)return null;
+  const M=APO.modelo,F=apFeat(p,liga,clube),z=M.feats.map((f,i)=>(F.v[f]-M.media[i])/M.desvio[i]);
+  const pr={};['chance','tit','certo'].forEach(a=>{const m=M[a];let s=m.intercepto;z.forEach((x,i)=>s+=m.coef[i]*x);pr[a]=1/(1+Math.exp(-s));});
+  pr.F=F;return pr;
+}
+const apBanda=(a,pv)=>{const t=(APO.metricas[a].calibracao_lopo||[]);return t.find(b=>pv>=b.de&&pv<b.ate)||t[t.length-1]||null;};
+// qual o perfil de aposta deste jogador (mesmas regras dos segmentos do backteste)
+function apPerfil(p,F){
+  const sem=p.m<900&&F.tia<0.35,k=[];
+  if(F.tia>=0.7)k.push('titular');else if(F.tia>=0.35)k.push('rodou');
+  if(sem){k.push('sem');
+    if(F.best!=null&&F.best>=F.mu+0.1)k.push('sem_bom');if(F.best==null)k.push('sem_nunca');
+    if(p.a<=22)k.push('sem_jovem');else if(p.a>=29)k.push('sem_vet');else k.push('sem_meio');
+    if(F.ra>=F.mu+0.1)k.push('sem_nota');}
+  return k;
+}
+function apBloco(p,liga,clube){
+  if(!APO)return '<section class="an-sec"><h3>Aposta: o que os anos anteriores dizem</h3><p class="sub">Carregando o backteste…</p></section>';
+  if(!APJ)return '';
+  const pr=apProb(p,liga,clube);if(!pr)return '';
+  const rows=[['chance','Chance de jogar',APO.alvos.chance],['tit','Chance de ser titular',APO.alvos.tit],['certo','Chance de dar certo',APO.alvos.certo]];
+  const lin=rows.map(([a,t,d])=>{const b=apBanda(a,pr[a]);
+    return `<div class="ap-ln"><span title="${esc(d)}">${t}</span>${meter(pr[a],1,a==='certo'?'':'')}<b>${apPct(pr[a])}</b>
+    <small>${b?`na faixa ${apPct(b.de)}–${apPct(Math.min(1,b.ate))} do modelo, <b>${apPct(b.obs)}</b> acertaram (${apPct(b.lo)} a ${apPct(b.hi)}; ${b.n.toLocaleString('pt-BR')} casos, 2021 a 2026)`:''}</small></div>`;}).join('');
+  const per=apPerfil(p,pr.F),segs=per.map(k=>(APO.segmentos||[]).find(s=>s.k===k)).filter(Boolean);
+  const sg=segs.map(s=>`<li><b>${esc(s.nome)}</b><span>${apPct(s.certo[0])} deram certo em ${s.n.toLocaleString('pt-BR')} casos${s.certo_2026&&s.certo_2026[1]?` · em 2026: ${apPct(s.certo_2026[0])} de ${s.certo_2026[1]}`:''}</span></li>`).join('');
+  const m=APO.metricas.certo,aposta=per.includes('sem');
+  const hist=pr.F.best!=null?`melhor ano antes: nota ajustada ${fmt2(pr.F.best)}`:'sem ano anterior com 900+ min';
+  return `<section class="an-sec"><h3>Aposta: o que os anos anteriores dizem</h3>
+   <p class="sub" style="margin:0 0 8px">${aposta?'<b>Perfil de aposta</b>: passou o último ano com pouca chance ('+p.m+' min'+(p.ti!=null?', '+p.ti+'% do mais usado no clube atual':'')+'), então a nota dele vale menos. ':'Jogou '+p.m+' min'+(p.ti!=null?' ('+p.ti+'% do mais usado no clube atual)':'')+'. '}Dados dele hoje: ${hist}${pr.F.mant?`; ${pr.F.mant} min nos dois anos antes`:''}. Concorrentes na posição com 900+ min no ${esc(clube)}: ${pr.F.nconc}.</p>
+   <div class="ap-bx">${lin}</div>
+   ${sg?`<ul class="an-ul plain" style="margin-top:8px">${sg}</ul>`:''}
+   <p class="sub an-nt">Como ler: o modelo foi testado "no fim de 2025" com ${APO.n_passagens.toLocaleString('pt-BR')} transferências reais. Ele acerta a ordem, mas não o destino de cada um: quem ele põe no quinto de cima dá certo ${apPct(m.quintil_alto[0])} das vezes e quem põe no de baixo, ${apPct(m.quintil_baixo[0])}. Em 2026 as taxas ficaram uns 5 pontos abaixo da média histórica. <a href="#" data-aplab="1">Ver o backteste completo</a>.</p></section>`;
+}
+// ---------------- Laboratório ----------------
+function apLabAbre(){AP.on=true;$('#apo').hidden=false;document.body.classList.add('lock');apLabRender();}
+function apLabFecha(){AP.on=false;$('#apo').hidden=true;if(!UI.dr&&AN.i==null&&!AL.on)document.body.classList.remove('lock');}
+const apRes=c=>c.ok?'<b class="up">Deu certo</b>':c.ch===0?'<b class="down">Quase não jogou</b>':c.tt===0?'<b class="down">Jogou, sem ser titular</b>':'<b class="down">Titular, abaixo do elenco</b>';
+const apLg=l=>typeof lgNome==='function'?lgNome(l):l;
+function apCasos(L,vazio){
+  if(!L||!L.length)return `<p class="empty">${vazio||'Sem casos.'}</p>`;
+  return `<div class="twrap"><table class="an-tb ap-tb"><thead><tr><th>Jogador</th><th>De → para</th><th>Antes</th><th>Previsão</th><th>Depois (2026)</th></tr></thead><tbody>${L.map(c=>`<tr><td><b>${esc(nomeG({n:c.n}))}</b><div class="sub">${esc(POS[c.pos]||c.pos)} · ${c.ida} anos</div></td>
+   <td>${esc(c.ca)} <span class="sub">(${esc(apLg(c.la))})</span><br>→ ${esc(c.cc)} <span class="sub">(${esc(apLg(c.lc))})</span></td>
+   <td class="num">${c.ma} min${c.ta!=null?`<div class="sub">${Math.round(c.ta*100)}% do mais usado</div>`:''}</td>
+   <td class="num">${apPct(c.pk)}<div class="sub">jogar ${apPct(c.pch)}</div></td>
+   <td>${apRes(c)}<div class="sub">${c.mc} min${c.tc!=null?' · '+Math.round(c.tc*100)+'% do mais usado':''}${c.rc!=null&&c.fb!=null?' · nota '+fmt2(c.rc)+' × elenco '+fmt2(c.fb):''}</div></td></tr>`).join('')}</tbody></table></div>`;
+}
+function apLabRender(){
+  const box=$('#apo-body');if(!box)return;
+  if(!APO){box.innerHTML='<div class="an-wrap"><p class="empty">Carregando o backteste…</p></div>';return;}
+  const A=APO,M=A.metricas,pc=apPct,N=v=>v.toLocaleString('pt-BR');
+  const mini=(a,t)=>{const m=M[a];return `<div class="an-cc"><span class="lbl">${t}</span><strong>${pc(m.taxa_teste)}</strong><small>taxa média em 2026 · modelo: ${pc(m.quintil_baixo[0])} no quinto de baixo, ${pc(m.quintil_alto[0])} no de cima</small></div>`;};
+  const barra=(tb,ch)=>tb.map(b=>`<div class="ap-cb"><span>${pc(b.de)}–${pc(Math.min(1,b.ate))}</span><div class="ap-cc"><i class="pv" style="width:${b.prev*100}%"></i><i class="ob" style="width:${b.obs*100}%"></i></div><b>${pc(b.obs)}</b><small>previsto ${pc(b.prev)} · ${N(b.n)} casos</small></div>`).join('');
+  const segs=A.segmentos.map(s=>`<tr><td>${esc(s.nome)}</td><td class="num">${N(s.n)}</td><td class="num">${pc(s.chance[0])}</td><td class="num">${pc(s.tit[0])}</td><td class="num"><b>${pc(s.certo[0])}</b><div class="sub">${pc(s.certo_ic[0])} a ${pc(s.certo_ic[1])}</div></td><td class="num">${s.certo_2026[1]?pc(s.certo_2026[0])+'<div class="sub">'+s.certo_2026[1]+' casos</div>':'—'}</td></tr>`).join('');
+  const ano=A.por_ano.map(a=>`<tr><td>Fim de ${a.ano_dec}</td><td class="num">${N(a.n)}</td><td class="num">${pc(a.chance)}</td><td class="num">${pc(a.tit)}</td><td class="num">${pc(a.certo)}</td><td class="num">${N(a.n_apostas)}</td><td class="num">${pc(a.chance_apostas)}</td><td class="num"><b>${pc(a.certo_apostas)}</b></td></tr>`).join('');
+  const tbl=(o)=>Object.entries(o).map(([k,v])=>`<tr><td>${esc(k)}</td><td class="num">${N(v.n)}</td><td class="num">${pc(v.chance)}</td><td class="num">${pc(v.tit)}</td><td class="num"><b>${pc(v.certo)}</b></td></tr>`).join('');
+  const th='<thead><tr><th></th><th>Casos</th><th>Jogou</th><th>Titular</th><th>Deu certo</th></tr></thead>';
+  const sa=A.serieA_2026.filter(c=>AP.f==='todos'||(AP.f==='apostas'&&c.sem)||(AP.f==='certo'&&c.ok)||(AP.f==='erro'&&!c.ok));
+  const fch=(v,l)=>`<button type="button" class="chip${AP.f===v?' on':''}" data-apf="${v}">${l}</button>`;
+  const pesos=A.pesos_certo.map(([,l,c])=>`<li><b>${esc(l)}</b><span class="${c>0?'up':'down'}">${c>0?'aumenta':'diminui'} a chance de dar certo (peso ${(c>0?'+':'−')+Math.abs(c).toFixed(2).replace('.',',')})</span></li>`).join('');
+  const jan=A.por_janela||{},tx=A.por_taxa||{};
+  box.innerHTML=`<header class="dh"><div class="who"><div><span class="lbl">Backteste · apostas de contratação</span><h2 id="apo-t">Laboratório de apostas</h2><span class="sub">E se a página tivesse sido feita no fim de 2025? Cada transferência é avaliada só com o que se sabia antes e comparada com o que aconteceu depois.</span></div></div><button type="button" class="x" id="apo-x" aria-label="Fechar">×</button></header>
+  <div class="an-wrap">
+   <section class="an-ver"><div class="an-vh"><span class="lbl">Resumo honesto</span><h3>O modelo ordena bem, mas não adivinha</h3></div>
+    <p>Testamos ${N(A.n_passagens)} transferências de 2021 a 2026. O modelo, treinado só com o que existia até 2025 e aplicado às chegadas de 2026, separa bem os extremos: entre quem ele põe no quinto de cima, <b>${pc(M.certo.quintil_alto[0])}</b> deram certo; entre quem põe no quinto de baixo, <b>${pc(M.certo.quintil_baixo[0])}</b>. A taxa média foi ${pc(M.certo.taxa_teste)}. O poder de acerto individual é moderado (AUC ${M.certo.auc_teste_fim2025.toFixed(2).replace('.',',')}; 0,50 seria sorte e 1,00 acerto perfeito). Serve para priorizar a lista, não para garantir um jogador.</p>
+    <p class="sub">“Dar certo” = virar titular (50%+ dos minutos do mais usado do clube) com nota ajustada igual ou acima da média do elenco. “Jogar” = 25%+ dos minutos do mais usado. Chegadas no meio do ano em ligas de calendário anual têm o tempo corrigido.</p></section>
+   <div class="an-k">${mini('chance','Jogar')}${mini('tit','Ser titular')}${mini('certo','Dar certo')}</div>
+   <section class="an-sec"><h3>As apostas por tipo</h3><p class="sub" style="margin:0 0 8px">“Ano sem chance” = menos de 900 min e menos de 35% dos minutos do mais usado do clube de origem. Os intervalos mostram a margem de erro: com poucos casos, a taxa balança.</p>
+    <div class="twrap"><table class="an-tb ap-tb"><thead><tr><th>Perfil</th><th>Casos</th><th>Jogou</th><th>Titular</th><th>Deu certo (IC 95%)</th><th>Só 2026</th></tr></thead><tbody>${segs}</tbody></table></div></section>
+   <section class="an-sec"><h3>Ano a ano: se tivéssemos feito a página no fim de cada ano</h3>
+    <div class="twrap"><table class="an-tb ap-tb"><thead><tr><th>Decisão</th><th>Transf.</th><th>Jogou</th><th>Titular</th><th>Certo</th><th>Apostas</th><th>Apostas que jogaram</th><th>Apostas que deram certo</th></tr></thead><tbody>${ano}</tbody></table></div>
+    <p class="sub an-nt">O último ano (fim de 2025) tem a temporada de 2026 ainda incompleta na Europa, o que puxa as taxas para baixo.</p></section>
+   <section class="an-sec"><h3>O modelo é honesto? Previsto × realizado</h3><p class="sub" style="margin:0 0 8px">Chance de dar certo prevista pelo modelo (barra clara) contra a taxa que de fato ocorreu (barra escura), cada transferência prevista sem usar o próprio ano dela.</p>
+    <div class="ap-cbx">${barra(M.certo.calibracao_lopo)}</div>
+    ${(()=>{const t=(M.certo.calibracao_teste_fim2025||[]).filter(b=>b.de>=0.5);const n=t.reduce((s,b)=>s+b.n,0);if(!n)return '';const pv=t.reduce((s,b)=>s+b.prev*b.n,0)/n,ob=t.reduce((s,b)=>s+b.obs*b.n,0)/n;return `<p class="sub an-nt">Nas faixas altas (acima de 50%) o modelo foi otimista no teste do fim de 2025: previu ${pc(pv)} e deu ${pc(ob)} (${N(n)} casos). Por isso a página mostra, ao lado de cada previsão, a taxa histórica da faixa.</p>`;})()}</section>
+   <div class="an-2"><section class="an-sec"><h3>O que mais pesa</h3><ul class="an-ul plain">${pesos}</ul></section>
+   <section class="an-sec"><h3>Por idade, posição e minutos</h3><div class="twrap"><table class="an-tb ap-tb">${th}<tbody>${tbl(A.por_idade)}${tbl(A.por_pos)}${tbl(A.por_titularidade)}</tbody></table></div></section></div>
+   <section class="an-sec"><h3>Janela e taxa paga (chegadas de 2026)</h3><div class="twrap"><table class="an-tb ap-tb">${th}<tbody>${tbl(jan)}${tbl(tx)}</tbody></table></div>
+    <p class="sub an-nt">Quem chega de janeiro a abril tem o fim de 2025 como dado recente; quem chega em julho já tem dados defasados. Clubes que pagam taxa alta (acima de € 20 mi) quase sempre dão chance ao contratado; pagar pouco não compra espaço.</p></section>
+   <section class="an-sec"><h3>Apostas que deram certo (2026)</h3><p class="sub" style="margin:0 0 6px">Perfil de aposta (ano anterior sem chance) com a maior previsão do modelo.</p>${apCasos(A.casos.apostas_certas)}</section>
+   <section class="an-sec"><h3>Apostas que deram certo contra a previsão</h3>${apCasos(A.casos.apostas_surpresa)}</section>
+   <section class="an-sec"><h3>Apostas que o modelo gostava e não deram certo</h3>${apCasos(A.casos.apostas_erradas)}</section>
+   <section class="an-sec"><h3>Apostas em que se esperava que jogasse e ficou no banco</h3>${apCasos(A.casos.apostas_sem_chance)}</section>
+   <section class="an-sec"><h3>Todas as contratações da Série A em 2026 (${N(A.serieA_2026.length)})</h3><p class="sub" style="margin:0 0 6px">Elencos completos: quem não entrou em campo aparece. Ordenado pela previsão do modelo no fim de 2025.</p>
+    <div class="fl"><div class="chrow wrap">${fch('todos','Todas')}${fch('apostas','Só apostas (ano sem chance)')}${fch('certo','Deram certo')}${fch('erro','Não deram certo')}</div></div>${apCasos(sa.slice(0,120))}${sa.length>120?`<p class="sub">Mostrando as 120 primeiras de ${N(sa.length)}.</p>`:''}</section>
+   <section class="an-sec"><h3>Limites do teste</h3><ul class="an-ul plain">
+    <li><b>Quem nunca entrou em campo</b><span>Fora da Série A, quem não jogou nenhum minuto no destino não existe nos dados: as taxas de “jogar” dessas ligas são otimistas.</span></li>
+    <li><b>Lesões e motivos</b><span>Não sabemos por que alguém jogou pouco (lesão, castigo, empréstimo). Isso pesa em apostas.</span></li>
+    <li><b>Contexto do clube</b><span>Técnico novo, elenco refeito e pressão não entram. A força do destino é a do fim do ano anterior.</span></li>
+    <li><b>Definição de “certo”</b><span>Usa nota do Sofascore, que premia quem joga mais; goleiros têm mais chance de ser titulares por haver só um por time.</span></li></ul></section>
+   <p class="sub an-nt">Fonte: Sofascore (estatísticas e transferências). Estimativa para estudar e priorizar, não garantia de resultado.</p>
+  </div>`;
+  box.onclick=ev=>{const t=ev.target.closest('[data-apf],#apo-x');if(!t)return;if(t.id==='apo-x'){apLabFecha();return;}AP.f=t.dataset.apf;apLabRender();};
+}
+
+Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL,apLabAbre,apLabFecha,AP,apProb,apFeat,APO:()=>APO,APJ:()=>APJ};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
   // o que só enfeita ou aparece ao abrir uma ficha chega depois: a página já está usável
   const refrescar=()=>{appRender();};
   Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json?v=2').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});
