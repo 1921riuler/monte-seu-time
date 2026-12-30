@@ -1,0 +1,175 @@
+{
+ "gerado": "2026-12-30",
+ "arg": {
+  "formato": "arg2027",
+  "nome": "Liga Profesional 2027",
+  "jogos": 30,
+  "rodadas_torneio": 15,
+  "playoff": 16,
+  "fora": [
+   "Aldosivi",
+   "Estudiantes de Río Cuarto"
+  ],
+  "promovidos": [
+   "Godoy Cruz",
+   "Deportivo Madryn"
+  ],
+  "vagas": {
+   "lib": 3,
+   "sul": 9
+  },
+  "descensos": {
+   "tabela": 1,
+   "promedio": 1
+  },
+  "hist": {
+   "Boca Juniors": [
+    125,
+    64
+   ],
+   "River Plate": [
+    108,
+    64
+   ],
+   "Rosario Central": [
+    128,
+    64
+   ],
+   "Argentinos Juniors": [
+    117,
+    64
+   ],
+   "Vélez Sarsfield": [
+    96,
+    64
+   ],
+   "CA Lanús": [
+    100,
+    64
+   ],
+   "Racing Club": [
+    89,
+    64
+   ],
+   "CA Independiente": [
+    94,
+    64
+   ],
+   "Huracán": [
+    91,
+    64
+   ],
+   "Estudiantes de La Plata": [
+    89,
+    64
+   ],
+   "Independiente Rivadavia": [
+    100,
+    64
+   ],
+   "Barracas Central": [
+    96,
+    64
+   ],
+   "CA Talleres": [
+    73,
+    64
+   ],
+   "Defensa y Justicia": [
+    85,
+    64
+   ],
+   "Gimnasia y Esgrima": [
+    95,
+    64
+   ],
+   "Instituto De Córdoba": [
+    89,
+    64
+   ],
+   "Club Atlético Unión de Santa Fe": [
+    81,
+    64
+   ],
+   "San Lorenzo": [
+    92,
+    64
+   ],
+   "Club Atlético Belgrano": [
+    86,
+    64
+   ],
+   "Gimnasia y Esgrima Mendoza": [
+    41,
+    32
+   ],
+   "Club Atlético Platense": [
+    71,
+    64
+   ],
+   "Tigre": [
+    88,
+    64
+   ],
+   "Deportivo Riestra": [
+    75,
+    64
+   ],
+   "Newell's Old Boys": [
+    71,
+    64
+   ],
+   "Atlético Tucumán": [
+    66,
+    64
+   ],
+   "Central Córdoba": [
+    69,
+    64
+   ],
+   "Sarmiento": [
+    75,
+    64
+   ],
+   "Banfield": [
+    68,
+    64
+   ],
+   "Aldosivi": [
+    52,
+    64
+   ],
+   "Estudiantes de Río Cuarto": [
+    14,
+    32
+   ]
+  },
+  "rotulos": [
+   "Campeão da Liga (1º da tabela anual)",
+   "Libertadores (top 3 da tabela anual)",
+   "Libertadores ou Sul-Americana (top 9)",
+   "Descenso (tabela anual ou promedios)"
+  ],
+  "extras": [
+   [
+    "Campeão do Apertura",
+    "ap"
+   ],
+   [
+    "Campeão do Clausura",
+    "cl"
+   ],
+   [
+    "Playoffs do Apertura (16 melhores)",
+    "pa"
+   ]
+  ],
+  "nota": "Regulamento de 2027 aprovado pela AFA em 29/10/2026: Apertura e Clausura de 15 fechas cada, com playoff dos 16 melhores; tabela anual soma só as fases regulares; dois descensos (tabela anual e promedios). Chaveamento depois das oitavas, força nos mata-matas e vagas extras por título (Copa Argentina) são hipóteses do modelo.",
+  "fontes": [
+   "https://eleconomista.com.ar/deportes/la-afa-vuelve-cambiar-formato-liga-profesional-como-jugara-partir-2027-n99315",
+   "https://buenosairesherald.com/sports/football/afa-approves-new-30-team-round-robin-format-for-argentine-league",
+   "https://www.airedesantafe.com.ar/deportes/liga-profesional-2027-como-sera-el-nuevo-formato-del-torneo-n680989",
+   "https://en.wikipedia.org/wiki/2026_AFA_Liga_Profesional_de_F%C3%BAtbol"
+  ]
+ }
+}

@@ -644,6 +644,17 @@ function simCustom(clube,dS,dSa){
   const B=bPts(),rnd=mulberry32(20271111),N=2000,J_=jogosT(),nProm=(MNT&&MNT.liga&&MNT.liga!=='bra')?0:20-R.length,ZP=R.length+nProm-3;
   const randn=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
   const tri=()=>{const u=rnd(),c=(B.mid-B.lo)/(B.hi-B.lo);return u<c?B.lo+Math.sqrt(u*(B.hi-B.lo)*(B.mid-B.lo)):B.hi-Math.sqrt((1-u)*(B.hi-B.lo)*(B.hi-B.mid));};
+  const lgC=(MNT&&MNT.liga)||'bra',RGc=regraDe(lgC);
+  if(RGc){
+    const nP=RGc.promovidos.length,nT=R.length,tot=nT+nP,NC=2000,accR={b:regAcc(),r:regAcc(),a:regAcc()};
+    const H=R.map(r=>(RGc.hist[r.c]||[0,0])[0]).concat(Array(nP).fill(0)),G=R.map(r=>(RGc.hist[r.c]||[0,0])[1]).concat(Array(nP).fill(0));
+    for(let s=0;s<NC;s++){
+      const be=tri(),pb=R.map(r=>J_*r.ppgBase+randn()*PTS.sd_ppg*J_);for(let k=0;k<nP;k++)pb.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
+      const dr=drawsArg(rnd,randn,tot);
+      for(const [k,d] of [['b',0],['r',J_*be*dS],['a',J_*be*dSa]]){const P=pb.slice();P[i]+=d;regSoma(accR[k],simArgSeason(P,P.map(v=>v/J_),dr,RGc,H,G),i,P[i],RGc);}
+    }
+    return {b:regMed(accR.b,NC),r:regMed(accR.r,NC),a:regMed(accR.a,NC)};
+  }
   const z=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0});const acc={b:z(),r:z(),a:z()};
   const add=(o,pts,pos)=>{o.pts+=pts;o.pos+=pos;if(pos===1)o.t1++;if(pos<=4)o.g4++;if(pos<=6)o.g6++;if(pos>=ZP)o.z4++;};
   for(let s=0;s<N;s++){
@@ -1636,7 +1647,7 @@ const slotsClube=el=>{const o={};for(const f in FAMN){o[f]=el.filter(p=>fam(p)==
 const minElenco=el=>el.reduce((s,p)=>s+p.m,0)||1;
 const forcaElenco=el=>el.reduce((s,p)=>s+rr(p)*p.m,0)/minElenco(el);
 const bPts=()=>({lo:PTS.b_dentro_pre_2a,mid:PTS.b_dentro_pos_1a,hi:PTS.b_pre});
-const jogosT=()=>(typeof MNT!=='undefined'&&MNT&&MNT.liga&&MNT.liga!=='bra'&&LCFG[MNT.liga]&&LCFG[MNT.liga].jogos)||PTS.jogos||38;
+const jogosT=()=>(typeof MNT!=='undefined'&&MNT&&MNT.liga&&LREG[MNT.liga]&&LREG[MNT.liga].jogos)||(typeof MNT!=='undefined'&&MNT&&MNT.liga&&MNT.liga!=='bra'&&LCFG[MNT.liga]&&LCFG[MNT.liga].jogos)||PTS.jogos||38;
 // reforços do pacote: cada indicado ocupa o lugar do titular mais fraco ainda não substituído da função, se for melhor
 function pacote(clube,el,n){
   const A=((refoGlobal(filtros()).aceitos[clube])||[]).slice().sort((a,b)=>b.v-a.v);
@@ -1665,18 +1676,62 @@ function emRisco(el){
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 // simulação da temporada 2027: pontos ~ Normal(modelo entre clubes, desvio fora da amostra); reforços somam 38 x b x dS, com b sorteado entre os três cenários
 let SIMC={key:'',res:null};
+// ===== regulamentos por liga (scout_regras.json; ver gerar_regras.py). Hoje: Argentina 2027 =====
+let LREG={};
+const regraDe=lg=>LREG[lg]||null;
+// sorteios de uma temporada: ruído da divisão entre Apertura e Clausura, desempate e 30 jogos de playoff (15 por torneio)
+function drawsArg(rnd,randn,n){const e=new Float64Array(n),tb=new Float64Array(n),u=new Float64Array(30);for(let i=0;i<n;i++){e[i]=randn();tb[i]=rnd();}for(let k=0;k<30;k++)u[k]=rnd();return {e,tb,u};}
+// uma temporada da Liga Profesional 2027: Apertura (15 fechas) e Clausura (15), playoff dos 16 melhores de cada tabela (jogo único; oitavas e quartas com mando do melhor colocado,
+// semifinal e final neutras), tabela anual = soma das fases regulares, dois descensos (último da anual e pior promedio entre os demais)
+function simArgSeason(P,S,dr,R,H,G){
+  const n=P.length,SDE=3.5,JJ=R.jogos,NA=R.playoff||16,A=new Float64Array(n),C=new Float64Array(n);
+  for(let i=0;i<n;i++){A[i]=P[i]/2+SDE*dr.e[i];C[i]=P[i]-A[i];}
+  const ordem=v=>{const ix=[];for(let i=0;i<n;i++)ix.push(i);ix.sort((a,b)=>(v[b]-v[a])||(dr.tb[b]-dr.tb[a]));return ix;};
+  const venc=(a,b,casa,u)=>(1/(1+Math.exp(-(0.6*(S[a]-S[b])+(casa?0.3:0))))>u)?a:b;
+  const SEM=[[0,15],[7,8],[4,11],[3,12],[2,13],[5,10],[6,9],[1,14]];
+  const playoff=(rk,o,rp)=>{
+    for(let s=0;s<rk.length;s++)rp[rk[s]]=s;
+    const par=(x,y,casa,u)=>rp[x]<rp[y]?venc(x,y,casa,u):venc(y,x,casa,u);
+    const w1=SEM.map(([x,y],k)=>par(rk[x],rk[y],true,dr.u[o+k]));
+    const w2=[0,1,2,3].map(k=>par(w1[2*k],w1[2*k+1],true,dr.u[o+8+k]));
+    const f=[par(w2[0],w2[1],false,dr.u[o+12]),par(w2[2],w2[3],false,dr.u[o+13])];
+    return par(f[0],f[1],false,dr.u[o+14]);
+  };
+  const rA=ordem(A),rC=ordem(C),rY=ordem(P),rpA=new Int16Array(n).fill(99),rpC=new Int16Array(n).fill(99);
+  const ca=playoff(rA.slice(0,NA),0,rpA),cc=playoff(rC.slice(0,NA),15,rpC);
+  const pos=new Int16Array(n);for(let k=0;k<n;k++)pos[rY[k]]=k+1;
+  const r1=rY[n-1];let r2=-1,m=1e9;
+  for(let i=0;i<n;i++){if(i===r1)continue;const av=(H[i]+P[i])/(G[i]+JJ)+dr.tb[i]*1e-6;if(av<m){m=av;r2=i;}}
+  const ia=new Uint8Array(n);for(let s=0;s<NA;s++)ia[rA[s]]=1;
+  return {pos,ca,cc,ia,r1,r2};
+}
+const regAcc=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0,ap:0,cl:0,pa:0});
+function regSoma(a,o,i,pts,RG){const p=o.pos[i];a.pts+=pts;a.pos+=p;if(p===1)a.t1++;if(p<=RG.vagas.lib)a.g4++;if(p<=RG.vagas.sul)a.g6++;if(i===o.r1||i===o.r2)a.z4++;if(i===o.ca)a.ap++;if(i===o.cc)a.cl++;if(o.ia[i])a.pa++;}
+const regMed=(a,N)=>({pts:a.pts/N,pos:a.pos/N,t1:a.t1/N,g4:a.g4/N,g6:a.g6/N,z4:a.z4/N,ap:a.ap/N,cl:a.cl/N,pa:a.pa/N});
 function simGlobal(){
   if(!PTS.b_pre)return null;
   const lg=(typeof MNT!=='undefined'&&MNT&&MNT.liga)||'bra',F0=filtros(),n=REF.npac,key=JSON.stringify([lg,n,REF.w,REF.cal,REF.taxa,REF.resp,REF.bra,REF.seg,REF.plaus,REF.maxc,REF.orc,F0.idmin,F0.idmax,F0.min,F0.rg&&[...F0.rg],F0.pa&&[...F0.pa]]);
   if(SIMC.key===key)return SIMC.res;
-  const clubes=lg==='bra'?Object.keys(CTX).filter(c=>CTX[c].div==='A'&&!CTX[c].liga):((LCFG[lg]&&LCFG[lg].clubes)||[]);
+  const clubes=lg==='bra'?Object.keys(CTX).filter(c=>CTX[c].div==='A'&&!CTX[c].liga):((LCFG[lg]&&LCFG[lg].clubes)||[]).filter(c=>!((regraDe(lg)||{}).fora||[]).includes(c));
   const T=clubes.map(c=>{const el=J.filter(p=>p.l===lg&&p.c===c).sort((a,b)=>b.m-a.m);const pc=lg==='bra'?pacote(c,el,n):[];
     return {c,el,S:forcaElenco(el),pc,dS:pc.reduce((s,r)=>s+r.dS,0),risco:emRisco(el)};});
-  const nProm=lg==='bra'?20-T.length:0,delta=(PTS.ppg_promovido-PTS.media_ppg)/PTS.b_pre,Sm=(T.reduce((s,t)=>s+t.S,0)+nProm*delta)/T.length;
+  const nProm=lg==='bra'?20-T.length:(regraDe(lg)?regraDe(lg).promovidos.length:0),delta=(PTS.ppg_promovido-PTS.media_ppg)/PTS.b_pre,Sm=(T.reduce((s,t)=>s+t.S,0)+nProm*delta)/T.length;
   T.forEach(t=>{t.ppg=PTS.media_ppg+PTS.b_pre*(t.S-Sm);});
   const ZP=T.length+nProm-3,B=bPts(),rnd=mulberry32(20270101),N=3000,J_=jogosT();
   const randn=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
   const tri=()=>{const u=rnd(),c=(B.mid-B.lo)/(B.hi-B.lo);return u<c?B.lo+Math.sqrt(u*(B.hi-B.lo)*(B.mid-B.lo)):B.hi-Math.sqrt((1-u)*(B.hi-B.lo)*(B.hi-B.mid));};
+  const RGx=regraDe(lg);
+  if(RGx){   // regulamento próprio: reforços só no Brasil, então original = montado = com adaptação
+    const nT=T.length,tot=nT+nProm,NN=1500,acc=T.map(()=>regAcc());
+    const H=T.map(t=>(RGx.hist[t.c]||[0,0])[0]).concat(Array(nProm).fill(0)),G=T.map(t=>(RGx.hist[t.c]||[0,0])[1]).concat(Array(nProm).fill(0));
+    for(let s=0;s<NN;s++){
+      const pb=T.map(t=>J_*t.ppg+randn()*PTS.sd_ppg*J_);for(let k=0;k<nProm;k++)pb.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
+      const o=simArgSeason(pb,pb.map(v=>v/J_),drawsArg(rnd,randn,tot),RGx,H,G);
+      for(let i=0;i<nT;i++)regSoma(acc[i],o,i,pb[i],RGx);
+    }
+    const res=T.map((t,i)=>{const q=regMed(acc[i],NN);return {c:t.c,S:t.S,ppgBase:t.ppg,dS:t.dS,pc:t.pc,risco:t.risco,b:q,r:q,a:q};});
+    SIMC={key,res};return res;
+  }
   const zero=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0});
   const acc=T.map(()=>({b:zero(),r:zero(),a:zero()}));
   const soma=(o,pts,pos)=>{o.pts+=pts;o.pos+=pos;if(pos===1)o.t1++;if(pos<=4)o.g4++;if(pos<=6)o.g6++;if(pos>=ZP)o.z4++;};
@@ -2131,14 +2186,16 @@ const padrao=c=>{if(!mntSalvo()[c]){MNT.F.plaus=true;MNT.F.ord='rec';}};
 UI.modo='bra';UI.lg='arg';
 function sulCarrega(){
   if(UI.sulP)return UI.sulP;
-  UI.sulP=fetch('scout_sul.json?v=1').then(r=>r.json()).then(S=>{
+  UI.sulP=Promise.all([fetch('scout_sul.json?v=1').then(r=>r.json()),fetch('scout_regras.json?v=1').then(r=>r.json()).catch(()=>({}))]).then(([S,RG])=>{
+    LREG={};for(const k in RG)if(RG[k]&&RG[k].formato)LREG[k]=RG[k];
     statusClube(Object.keys(CTX)[0]);   // fixa a escala de status só com o Brasil, antes de misturar os clubes novos
     LCFG=S.ligas;for(const n in S.times){TM[n]=S.times[n];TMLIGA[n]=S.ctx[n].liga;}for(const n in S.ctx)CTX[n]=S.ctx[n];UI.sul=S;
   }).catch(e=>{UI.sulP=null;throw e;});
   return UI.sulP;
 }
+const LBX=()=>MNT&&regraDe(MNT.liga)?regraDe(MNT.liga).extras:[];
 const clubesL=l=>(LCFG[l]&&LCFG[l].clubes)||[];
-const LB=()=>MNT&&MNT.liga!=='bra'?['Título','Top 4','Top 6','Zona baixa (4 últimos)']:['Título','G4','G6','Rebaixamento'];
+const LB=()=>MNT&&regraDe(MNT.liga)?regraDe(MNT.liga).rotulos:MNT&&MNT.liga!=='bra'?['Título','Top 4','Top 6','Zona baixa (4 últimos)']:['Título','G4','G6','Rebaixamento'];
 function setModo(m,lg){
   if(m==='lib'){$('#modo').classList.add('wait');sulCarrega().then(()=>{UI.modo='lib';UI.lg=lg||UI.lg;AL.pre='América do Sul';const c=clubesL(UI.lg)[0];abrirClube(c);}).catch(()=>toast('Não foi possível carregar as ligas sul-americanas.')).finally(()=>$('#modo').classList.remove('wait'));}
   else{UI.modo='bra';AL.pre='Perto do Brasil';const cs=clubesA();abrirClube(cs.find(c=>/cruzeiro/i.test(c))||cs[0]);}
@@ -2245,7 +2302,7 @@ function placar(E){
    <div class="big"><span class="lbl">Pontos esperados ${UI.modo==='lib'&&LCFG[UI.lg]?'na '+esc(LCFG[UI.lg].nome)+' ('+esc(LCFG[UI.lg].pais)+')':'no Brasileirão'} 2027</span><div class="row"><strong>${E.pts.toFixed(0)}</strong><span class="dl ${d>0.4?'up':d<-0.4?'down':''}">${Math.abs(d)<0.5?'igual ao original':(d>0?'+':'−')+Math.abs(d).toFixed(0)+' pts'}</span></div>
    <span class="sub">Elenco original: ${E.pts0.toFixed(0)}${E.hi-E.lo>=1?` · faixa provável ${E.lo.toFixed(0)} a ${E.hi.toFixed(0)}`:''}${K.ents.length?` · contando o risco de adaptação: ${E.ptsA.toFixed(0)}`:''}</span></div>
    ${sim?`<div class="pos"><span class="lbl">Posição média</span><strong>${p1(sim.r.pos)}º</strong><span class="sub">original ${p1(sim.b.pos)}º</span></div>
-   <div class="chs">${lin(LB()[0],sim.r.t1,sim.b.t1)}${lin(LB()[1],sim.r.g4,sim.b.g4)}${lin(LB()[2],sim.r.g6,sim.b.g6)}${lin(LB()[3],sim.r.z4,sim.b.z4,true)}</div>`:''}
+   <div class="chs">${lin(LB()[0],sim.r.t1,sim.b.t1)}${lin(LB()[1],sim.r.g4,sim.b.g4)}${lin(LB()[2],sim.r.g6,sim.b.g6)}${lin(LB()[3],sim.r.z4,sim.b.z4,true)}${LBX().map(([l,k])=>lin(l,sim.r[k],sim.b[k])).join('')}</div>${MNT&&regraDe(MNT.liga)?`<p class="sub" style="margin:8px 0 0;font-size:11px;opacity:.75">${esc(regraDe(MNT.liga).nota)}</p>`:''}`:''}
    <div class="kp"><div><span class="lbl">Nota do time</span><strong>${fmt2(K.Sn)}</strong><small class="${K.dS>0.0005?'up':K.dS<-0.0005?'down':''}">${fmtD(K.dS)}</small></div>
     <div><span class="lbl">Encaixe no estilo</span><strong>${K.fit==null?'—':K.fit.toFixed(0)}</strong><small>original ${K.fit0==null?'—':K.fit0.toFixed(0)}</small></div>
     <div><span class="lbl">Chance dos reforços</span><strong>${pc0(E.chM)}</strong><small>${K.ents.length} contratado${K.ents.length===1?'':'s'}</small></div></div>
@@ -2740,7 +2797,7 @@ function anaRender(){
   const s0=E.sim,s1=ef&&ef.sim;
   const efHtml=ef?`<p class="sub" style="margin:0 0 8px">Simulação da temporada 2027 (2.000 rodadas) com ele no lugar de ${ef.old?esc(ef.old.n):'vaga vazia'} (${esc(ef.s.r)}), contando o risco de adaptação. O resto do elenco fica como está agora.</p>
     <div class="an-cmp"><div class="an-cc"><span class="lbl">Hoje</span><strong>${E.ptsA.toFixed(0)}</strong><small>pontos${s0?' · '+p1(s0.a.pos)+'º':''}</small></div><div class="an-cc ar">→</div><div class="an-cc"><span class="lbl">Com ele</span><strong>${(E.ptsA+ef.dp).toFixed(0)}</strong><small>pontos${s1?' · '+p1(s1.a.pos)+'º':''}</small></div></div>
-    ${s0&&s1?`<div class="chs">${[[LB()[0],'t1'],[LB()[1],'g4'],[LB()[2],'g6'],[LB()[3],'z4']].map(([l,k])=>{const a=s0.a[k],b=s1.a[k],dd=b-a,inv=k==='z4';return `<div class="ln"><span>${l}</span>${meter(b,1,inv?'neg':'')}<b>${pc0(b)}</b><small class="${Math.abs(dd)<0.005?'':(dd>0)!==inv?'up':'down'}">${Math.abs(dd)<0.005?'=':(dd>0?'+':'−')+Math.abs(dd*100).toFixed(0)+' p.p.'}</small></div>`;}).join('')}</div>`:''}`
+    ${s0&&s1?`<div class="chs">${[[LB()[0],'t1'],[LB()[1],'g4'],[LB()[2],'g6'],[LB()[3],'z4']].concat(LBX().map(([l,k])=>[l,k])).map(([l,k])=>{const a=s0.a[k],b=s1.a[k],dd=b-a,inv=k==='z4';return `<div class="ln"><span>${l}</span>${meter(b,1,inv?'neg':'')}<b>${pc0(b)}</b><small class="${Math.abs(dd)<0.005?'':(dd>0)!==inv?'up':'down'}">${Math.abs(dd)<0.005?'=':(dd>0?'+':'−')+Math.abs(dd*100).toFixed(0)+' p.p.'}</small></div>`;}).join('')}</div>`:''}`
     :`<p class="empty">${ent?'Sem vaga no 11 para simular: já está escalado ou a função não existe na formação atual.':'Ele já está no seu time ou no banco: o efeito dele está no placar principal.'}</p>`;
   // ---- mercado e contrato ----
   const tx=ent?taxaEst(p):null,hist=p.hist&&p.hist.length?p.hist.map(h=>`${esc(h[0])} (${esc((META.ligas[h[1]]||{pais:h[1]}).pais)}) ${h[2]} min`).join(' · '):'';
