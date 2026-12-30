@@ -33,7 +33,8 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-heigh
 #t-clube{display:flex;align-items:center;gap:12px;font:700 40px/1 "Barlow Condensed",sans-serif;background:#ffffff1c;border-radius:16px;padding:8px 18px 8px 10px}
 #t-clube small{display:block;font:500 14px Inter,sans-serif;color:#ffffffb8;margin-top:3px}
 #t-clube .sig{background:#ffffff33}
-.clubes{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 0 12px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.clubes{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 4px 14px;max-width:1240px;margin:0 auto;scrollbar-width:thin;scrollbar-color:#ffffff66 #ffffff14;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.clubes:hover{scrollbar-color:#ffffffaa #ffffff1f}
 .clb{flex:none;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;width:76px;padding:8px 2px;border:0;border-radius:12px;background:#ffffff14;color:#fff}
 .clb span{font-size:12px;line-height:1.15;text-align:center;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .clb:hover{background:#ffffff2a}
@@ -277,7 +278,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 </head>
 <body>
 <header class="top">
-  <div class="hd"><div><h1>Monte seu time 2027</h1><p>Escolha o clube, troque quem quiser por jogadores do elenco ou do mercado e veja na hora quantos pontos o time faria no Brasileirão.</p></div><div id="t-clube"></div></div>
+  <div class="hd"><div><h1>Monte seu time 2027</h1><p>Escolha o clube, troque quem quiser por jogadores do elenco ou do mercado e veja na hora quantos pontos o time faria <span id="t-liga">no Brasileirão</span>.</p></div><div id="t-clube"></div></div>
   <div id="modo" class="pills modo" aria-label="Competição"></div>
   <div id="lgs" class="pills lgs" aria-label="País" hidden></div>
   <div id="clubes" class="clubes" aria-label="Clubes"></div>
@@ -2216,7 +2217,9 @@ function appRender(){
     $('#lgs').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{if(b.dataset.l!==UI.lg){UI.lg=b.dataset.l;abrirClube(clubesL(UI.lg)[0]);}});}
   $('#clubes').innerHTML=cs.map(c=>`<button type="button" class="clb${c===MNT.clube?' on':''}" data-c="${esc(c)}" aria-pressed="${c===MNT.clube}" title="${esc(c)}">${crest(c,40)}<span>${esc(c)}</span>${lib&&CTX[c]&&CTX[c].tier>=3?'<i class="lib" title="Entre os 4 maiores elencos do país: candidato à Libertadores (estimativa)">LIB</i>':''}</button>`).join('');
   $('#clubes').querySelectorAll('.clb').forEach(b=>b.onclick=()=>{if(b.dataset.c!==MNT.clube)abrirClube(b.dataset.c);});
-  const on=$('#clubes .on');if(on&&!UI.rolou){UI.rolou=1;on.scrollIntoView({block:'nearest',inline:'center'});}
+  const on=$('#clubes .on'),bxc=$('#clubes'),kr=(MNT.clube||'')+'|'+UI.modo+'|'+UI.lg;if(on&&UI.rolouK!==kr){UI.rolouK=kr;bxc.style.scrollBehavior='auto';bxc.scrollLeft=on.offsetLeft-(bxc.clientWidth-on.offsetWidth)/2;bxc.style.scrollBehavior='';}
+  if(!bxc._w){bxc._w=1;bxc.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){bxc.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false});}
+  const tl=$('#t-liga');if(tl)tl.textContent=lib&&LCFG[UI.lg]?'na '+LCFG[UI.lg].nome+' ('+LCFG[UI.lg].pais+')':'no Brasileirão';
   aplicaCores(MNT.clube);
   $('#t-clube').innerHTML=`${crest(MNT.clube,64)}<span>${esc(MNT.clube)}<small>${lib?esc(LCFG[UI.lg].nome)+' · '+esc(LCFG[UI.lg].pais)+' · temporada 2027':'Série A 2027'}</small></span>`;
   $('#forms').innerHTML=Object.keys(FORM).map(f=>`<button type="button" class="pill${f===MNT.form?' on':''}" data-f="${f}" aria-pressed="${f===MNT.form}">${f}</button>`).join('');
@@ -2239,7 +2242,7 @@ function placar(E){
   const {K,me,sim,orc,liq}=E,d=me?E.pts-E.pts0:0,sobra=orc-liq,uso=orc>0?liq/orc:0;
   const lin=(l,a,b,inv)=>{const dd=a-b,c=Math.abs(dd)<0.005?'':(dd>0)!==!!inv?'up':'down';return `<div class="ln"><span>${l}</span>${meter(a,1,inv?'neg':'')}<b>${pc0(a)}</b><small class="${c}">${Math.abs(dd)<0.005?'=':(dd>0?'+':'−')+Math.abs(dd*100).toFixed(0)+' p.p.'}</small></div>`;};
   $('#placar').innerHTML=me?`
-   <div class="big"><span class="lbl">Pontos esperados no Brasileirão 2027</span><div class="row"><strong>${E.pts.toFixed(0)}</strong><span class="dl ${d>0.4?'up':d<-0.4?'down':''}">${Math.abs(d)<0.5?'igual ao original':(d>0?'+':'−')+Math.abs(d).toFixed(0)+' pts'}</span></div>
+   <div class="big"><span class="lbl">Pontos esperados ${UI.modo==='lib'&&LCFG[UI.lg]?'na '+esc(LCFG[UI.lg].nome)+' ('+esc(LCFG[UI.lg].pais)+')':'no Brasileirão'} 2027</span><div class="row"><strong>${E.pts.toFixed(0)}</strong><span class="dl ${d>0.4?'up':d<-0.4?'down':''}">${Math.abs(d)<0.5?'igual ao original':(d>0?'+':'−')+Math.abs(d).toFixed(0)+' pts'}</span></div>
    <span class="sub">Elenco original: ${E.pts0.toFixed(0)}${E.hi-E.lo>=1?` · faixa provável ${E.lo.toFixed(0)} a ${E.hi.toFixed(0)}`:''}${K.ents.length?` · contando o risco de adaptação: ${E.ptsA.toFixed(0)}`:''}</span></div>
    ${sim?`<div class="pos"><span class="lbl">Posição média</span><strong>${p1(sim.r.pos)}º</strong><span class="sub">original ${p1(sim.b.pos)}º</span></div>
    <div class="chs">${lin(LB()[0],sim.r.t1,sim.b.t1)}${lin(LB()[1],sim.r.g4,sim.b.g4)}${lin(LB()[2],sim.r.g6,sim.b.g6)}${lin(LB()[3],sim.r.z4,sim.b.z4,true)}</div>`:''}
@@ -2820,10 +2823,10 @@ function anaContrata(p,ef){
 }
 
 // ===== Mapa de alvos: por vaga do 11, os jogadores que cabem no perfil financeiro, na liga e no estilo do clube =====
-const AL={on:false,fin:'orc',teto:'8',pre:'Perto do Brasil',idmax:31,plaus:true,ord:'cb',n:5,tok:0,res:null,key:''};
+const AL={on:false,pm:false,fin:'orc',teto:'8',pre:'Perto do Brasil',idmax:31,plaus:true,ord:'cb',n:5,tok:0,res:null,key:''};
 function alvosAbre(){AL.on=true;$('#alv').hidden=false;document.body.classList.add('lock');alvosRender();}
 function alvosFecha(){AL.on=false;AL.tok++;$('#alv').hidden=true;if(!UI.dr&&AN.i==null)document.body.classList.remove('lock');}
-const alvosF=()=>{const pre=MPRE()[AL.pre];return Object.assign(MF0(),{plaus:AL.plaus,orc:AL.fin==='orc',vmax:AL.fin==='teto'?AL.teto:'',pa:pre?pre.slice():null,idmax:AL.idmax,min:900,ord:AL.ord});};
+const alvosF=()=>{const pre=MPRE()[AL.pre];return Object.assign(MF0(),{plaus:AL.plaus,orc:AL.fin==='orc',vmax:AL.fin==='teto'?AL.teto:'',pa:pre?pre.slice():null,idmax:AL.idmax,min:AL.pm?90:900,ord:AL.ord});};
 function alvosRender(){
   const box=$('#alv-body');if(!box||!MNT)return;
   const E=UI.E||estado(),rest0=E.orc-E.liq,pre=MPRE();
@@ -2833,16 +2836,17 @@ function alvosRender(){
    <section class="an-sec"><h3>Perfil da busca</h3>
     <div class="fl"><span class="lbl">Perfil financeiro (orçamento livre hoje: ${fmtV(rest0)})</span><div class="chrow wrap">${ch('fin','orc','Cabe no orçamento livre',AL.fin==='orc')}${ch('fin','teto','Teto por jogador',AL.fin==='teto')}${ch('fin','livre','Sem limite',AL.fin==='livre')}${AL.fin==='teto'?`<label class="al-in">até € <input type="number" min="0" step="0.5" value="${esc(AL.teto)}" data-alteto="1"> mi</label>`:''}</div></div>
     <div class="fl"><span class="lbl">Mercado (liga onde o jogador atua)</span><div class="chrow wrap">${Object.keys(pre).map(k=>ch('pre',k,esc(k),AL.pre===k)).join('')}</div></div>
+    <div class="fl"><span class="lbl">Minutos no último ano</span><div class="chrow wrap">${ch('pm','0','900 min ou mais',!AL.pm)}${ch('pm','1','Incluir quem jogou pouco (apostas)',AL.pm)}</div></div>
     <div class="fl"><span class="lbl">Idade máxima · ordenar · por vaga</span><div class="chrow wrap">${[25,28,31,34].map(v=>ch('id',v,'até '+v,AL.idmax===v)).join('')}<span class="sp"></span>${[['cb','Custo-benefício'],['proj','Maior nota projetada'],['chance','Maior chance'],['encaixe','Encaixe no clube'],['estilo','Estilo parecido']].map(([v,l])=>ch('ord',v,l,AL.ord===v)).join('')}<span class="sp"></span>${[3,5,8].map(v=>ch('n',v,v+' por vaga',AL.n===v)).join('')}${ch('plaus','1','Só quem aceitaria vir',AL.plaus)}</div></div>
    </section>
    <div id="alv-res"><p class="empty">Calculando as melhores opções…</p></div></div>`;
   const y=$('#alv .sheet').scrollTop;box.innerHTML=cab;$('#alv .sheet').scrollTop=y;
-  box.onclick=ev=>{const t=ev.target.closest('[data-alfin],[data-alpre],[data-alid],[data-alord],[data-aln],[data-alplaus],[data-alan],[data-alpk],#alv-x');if(!t)return;
+  box.onclick=ev=>{const t=ev.target.closest('[data-alfin],[data-alpm],[data-alpre],[data-alid],[data-alord],[data-aln],[data-alplaus],[data-alan],[data-alpk],#alv-x');if(!t)return;
     if(t.id==='alv-x'){alvosFecha();return;}
     const d=t.dataset;
     if(d.alan){anaAbre(+d.alan,d.alsl||null);return;}
     if(d.alpk){const [i,k]=d.alpk.split('|'),p=mntIdx().get(+i),s=MNT.SL.find(x=>x.k===k);if(!p||!s)return;guarda();MNT.xi[k]={p,b:MNT.base[k]||null};MNT.vend.delete(p.i);mntDedup();mntSalvar();appRender();toast(p.n+' contratado.');alvosRender();return;}
-    if(d.alfin)AL.fin=d.alfin;else if(d.alpre!=null)AL.pre=d.alpre;else if(d.alid)AL.idmax=+d.alid;else if(d.alord)AL.ord=d.alord;else if(d.aln)AL.n=+d.aln;else if(d.alplaus)AL.plaus=!AL.plaus;
+    if(d.alfin)AL.fin=d.alfin;else if(d.alpm!=null)AL.pm=d.alpm==='1';else if(d.alpre!=null)AL.pre=d.alpre;else if(d.alid)AL.idmax=+d.alid;else if(d.alord)AL.ord=d.alord;else if(d.aln)AL.n=+d.aln;else if(d.alplaus)AL.plaus=!AL.plaus;
     alvosRender();};
   box.onchange=ev=>{if(ev.target.dataset.alteto!=null){AL.teto=ev.target.value;alvosRender();}};
   alvosCalc();
