@@ -218,6 +218,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 .zm{display:inline-flex;gap:4px;margin-left:auto}.zm .chip{min-width:34px}.zm .chip:disabled{opacity:.4}.an-big{touch-action:pan-y}.an-big.drag{cursor:grabbing}
 .alvb{font-weight:700;border-color:var(--g)!important}
 .ap-bx{display:grid;gap:10px}.ap-ln{display:grid;grid-template-columns:150px 1fr 52px;gap:4px 10px;align-items:center}.ap-ln small{grid-column:1/-1;color:var(--mu);font-size:12px}.ap-ln b{text-align:right;font-size:16px}
+.cop-bl{margin-top:14px;display:grid;gap:4px}.cop-t{font-weight:700;font-size:13px;margin:8px 0 2px}.cop-tb tr.me td{background:#ffffff14}.cop-tb th{font-size:11px}.cop-bl .chip{justify-self:start;margin-top:8px}.chiprow{display:flex;gap:8px;margin:8px 0}
 .ap-tb td,.ap-tb th{vertical-align:top}.ap-cbx{display:grid;gap:6px}.ap-cb{display:grid;grid-template-columns:70px 1fr 44px minmax(120px,190px);gap:8px;align-items:center;font-size:13px}.ap-cb small{color:var(--mu);font-size:11px}
 .ap-cc{position:relative;height:16px;background:var(--pn);border-radius:6px;overflow:hidden}.ap-cc i{position:absolute;left:0;top:0;height:100%;border-radius:6px}.ap-cc .pv{background:#2fbd7a55}.ap-cc .ob{background:#2fbd7a;height:8px;top:4px}
 @media(max-width:640px){.ap-ln{grid-template-columns:1fr 52px}.ap-ln .mt{grid-column:1/-1}.ap-cb{grid-template-columns:62px 1fr 40px}.ap-cb small{grid-column:1/-1}}
@@ -286,7 +287,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 <main class="field">
   <div class="stage">
     <section aria-label="Escalação">
-      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
+      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-cop" class="alvb">Copas 2027</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
       <div id="swbar" class="swbar" hidden><span></span><button type="button" id="sw-x">Cancelar</button></div>
       <div id="pitch" class="pitch"></div>
       <div class="benchh">Banco de reservas</div>
@@ -311,6 +312,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 </footer>
 <div id="drawer" class="drawer" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div id="dr"></div></div></div>
 <div id="apo" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="apo-t"><div id="apo-body"></div></div></div>
+<div id="cop" class="drawer ana" hidden><div class="scrim" data-copx="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cop-t"><div id="cop-body"></div></div></div>
 <div id="alv" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alv-t"><div class="alv-tools"><button type="button" id="alv-print" class="chip">Imprimir / salvar PDF</button></div><div id="alv-body"></div></div></div>
 <div id="ana" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="an-t"><div id="an-body"></div></div></div>
 <div id="toast" class="toast" role="status"></div>
@@ -2213,7 +2215,7 @@ function appInit(){
   $('#b-reset').onclick=()=>{guarda();const F=MNT.F;mntInit(MNT.clube,MNT.form,true);MNT.F=F;mntSalvar();appRender();toast('Elenco original de volta.');};
   $('#b-img').onclick=()=>imagem();
   $('#drawer .scrim').onclick=fecha;$('#ana .scrim').onclick=anaFecha;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(AP.on)apLabFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(CPA.on)copFecha();else if(AP.on)apLabFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
   $('#b-sw').onclick=()=>{if(UI.sw)saiSw();else entraSw(null);};
   $('#sw-x').onclick=saiSw;
   appRender();
@@ -2303,6 +2305,7 @@ function placar(E){
    <span class="sub">Elenco original: ${E.pts0.toFixed(0)}${E.hi-E.lo>=1?` · faixa provável ${E.lo.toFixed(0)} a ${E.hi.toFixed(0)}`:''}${K.ents.length?` · contando o risco de adaptação: ${E.ptsA.toFixed(0)}`:''}</span></div>
    ${sim?`<div class="pos"><span class="lbl">Posição média</span><strong>${p1(sim.r.pos)}º</strong><span class="sub">original ${p1(sim.b.pos)}º</span></div>
    <div class="chs">${lin(LB()[0],sim.r.t1,sim.b.t1)}${lin(LB()[1],sim.r.g4,sim.b.g4)}${lin(LB()[2],sim.r.g6,sim.b.g6)}${lin(LB()[3],sim.r.z4,sim.b.z4,true)}${LBX().map(([l,k])=>lin(l,sim.r[k],sim.b[k])).join('')}</div>${MNT&&regraDe(MNT.liga)?`<p class="sub" style="margin:8px 0 0;font-size:11px;opacity:.75">${esc(regraDe(MNT.liga).nota)}</p>`:''}`:''}
+   ${copBloco(E)}
    <div class="kp"><div><span class="lbl">Nota do time</span><strong>${fmt2(K.Sn)}</strong><small class="${K.dS>0.0005?'up':K.dS<-0.0005?'down':''}">${fmtD(K.dS)}</small></div>
     <div><span class="lbl">Encaixe no estilo</span><strong>${K.fit==null?'—':K.fit.toFixed(0)}</strong><small>original ${K.fit0==null?'—':K.fit0.toFixed(0)}</small></div>
     <div><span class="lbl">Chance dos reforços</span><strong>${pc0(E.chM)}</strong><small>${K.ents.length} contratado${K.ents.length===1?'':'s'}</small></div></div>
@@ -3063,7 +3066,137 @@ function apLabRender(){
   box.onclick=ev=>{const t=ev.target.closest('[data-apf],#apo-x');if(!t)return;if(t.id==='apo-x'){apLabFecha();return;}AP.f=t.dataset.apf;apLabRender();};
 }
 
-Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL,apLabAbre,apLabFecha,AP,apProb,apFeat,APO:()=>APO,APJ:()=>APJ};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
+// ===== Copas 2027: Libertadores e Sul-Americana (dados: scout_copas.json, gerado por gerar_copas.py) =====
+const CPA={on:false,t:'lib',D:null,P:null,base:null,vc:{},pend:null,N:2000};
+function copCarrega(){
+  if(CPA.P)return CPA.P;
+  CPA.P=fetch('scout_copas.json').then(r=>r.json()).then(D=>{
+    CPA.D=D;CPA.ix={};D.clubes.forEach((c,i)=>CPA.ix[c.n]=i);CPA.F=D.clubes.map(c=>c.f);
+    CPA.mx={};D.clubes.forEach((c,i)=>{if(c.m)CPA.mx[c.m]=i;});
+    CPA.base=copSim(CPA.F,CPA.N);if(typeof appRender==='function'&&MNT)try{appRender();}catch(e){}if(CPA.on)copRender();
+  }).catch(e=>{CPA.P=null;});
+  return CPA.P;
+}
+// ---- números aleatórios por chave (o mesmo jogo, na mesma rodada, sorteia sempre igual: com e sem o reforço)
+function cHs(r,a,b,c){let h=(Math.imul(r+1,0x9E3779B1)^Math.imul(a+1,0x85EBCA6B)^Math.imul(b+7,0xC2B2AE35)^Math.imul(c+13,0x27D4EB2F))>>>0;h^=h>>>15;h=Math.imul(h,0x2C1B3C6D);h^=h>>>12;h=Math.imul(h,0x297A2D39);h^=h>>>15;return (h>>>0)/4294967296;}
+function copSim(F,N){
+  const D=CPA.D,M=D.mando,SG=D.sigma,n=D.clubes.length,ix=CPA.ix,pais=D.clubes.map(c=>c.pais);
+  const id=a=>a.map(x=>ix[x]);
+  const LD=id(D.lib.direto),L1=id(D.lib.f1),L2=id(D.lib.f2),BB=D.lib.bombos.map(id),SD=id(D.sud.direto),S1=D.sud.f1.map(p=>id(p));
+  const libC=Array.from({length:n},()=>new Float64Array(7)),sudC=Array.from({length:n},()=>new Float64Array(7));
+  let r=0;
+  const gd=(a,b,k,c)=>{const u1=Math.max(cHs(r,a,b,k*2),1e-9),u2=cHs(r,a,b,k*2+1);const z=Math.sqrt(-2*Math.log(u1))*Math.cos(6.283185307*u2);return Math.round(F[a]-F[b]+c*M+SG*z);};
+  const tie=(a,b,k)=>{const g=gd(a,b,k,1)-gd(b,a,k+1,1);return g>0?a:g<0?b:(cHs(r,a,b,k*50+3)<0.5?a:b);};   // a joga a 1ª em casa, b a 2ª
+  const fim=(a,b,k)=>{const g=gd(a,b,k,0);return g>0?a:g<0?b:(cHs(r,a,b,k*50+3)<0.5?a:b);};
+  const emb=(arr,tag)=>{const x=arr.slice();for(let i=x.length-1;i>0;i--){const j=Math.floor(cHs(r,tag,i,4444)*(i+1));const t=x[i];x[i]=x[j];x[j]=t;}return x;};
+  const pares=(arr,tag,k)=>{const x=emb(arr,tag),w=[],l=[];for(let i=0;i<x.length;i+=2){const v=tie(x[i],x[i+1],k);w.push(v);l.push(v===x[i]?x[i+1]:x[i]);}return {w,l};};
+  const grupos=(pots,tag,isento)=>{
+    let best=null;
+    for(let t=0;t<40;t++){
+      const P=pots.map((p,j)=>emb(p,tag+j*7+t*131)),G=[];let ok=true;
+      for(let g=0;g<8;g++){const m=P.map(p=>p[g]);G.push(m);const ps=m.filter(x=>!isento||!isento.has(x)).map(x=>pais[x]);if(new Set(ps).size<ps.length)ok=false;}
+      if(!best)best=G;if(ok){best=G;break;}
+    }
+    return best;
+  };
+  const tab=(G,k)=>G.map(m=>{
+    const pt=m.map(()=>0),sg=m.map(()=>0);
+    for(let i=0;i<4;i++)for(let j=0;j<4;j++){if(i===j)continue;const g=gd(m[i],m[j],k,1);sg[i]+=g;sg[j]-=g;if(g>0)pt[i]+=3;else if(g<0)pt[j]+=3;else{pt[i]++;pt[j]++;}}
+    const o=[0,1,2,3].sort((x,y)=>(pt[y]-pt[x])||(sg[y]-sg[x])||(cHs(r,m[x],m[y],k*9)-0.5));
+    return o.map(i=>m[i]);
+  });
+  for(r=0;r<N;r++){
+    // ===== Libertadores: preliminares
+    const p1=pares(L1,1,41);const p2=pares(L2.concat(p1.w),2,43);const p3=pares(p2.w,3,45);
+    const W3=p3.w,L3=p3.l;
+    for(const c of LD)libC[c][0]++;for(const c of W3)libC[c][0]++;
+    const pot4=BB[3].concat(W3),isento=new Set(W3);
+    const G=grupos([BB[0],BB[1],BB[2],pot4],100,isento),T=tab(G,10);
+    const W=T.map(t=>t[0]),R=T.map(t=>t[1]),T3=T.map(t=>t[2]);
+    for(const c of W.concat(R))libC[c][1]++;
+    for(const c of T3)sudC[c][1]++;
+    // oitavas: 1º contra 2º de outro grupo (1º decide em casa)
+    let R2=R;for(let t=0;t<30;t++){const x=emb(R,200+t);if(x.every((c,i)=>R.indexOf(c)!==i)){R2=x;break;}R2=x;}
+    let q=W.map((w,i)=>tie(R2[i],w,47)===w?w:R2[i]);
+    q=emb(q,300);for(const c of q)libC[c][2]++;
+    let s=[];for(let i=0;i<8;i+=2){const a=q[i],b=q[i+1];s.push(F[a]<F[b]?tie(a,b,49):tie(b,a,49));}
+    for(const c of s)libC[c][3]++;
+    s=emb(s,301);const fi=[];for(let i=0;i<4;i+=2){const a=s[i],b=s[i+1];fi.push(F[a]<F[b]?tie(a,b,51):tie(b,a,51));}
+    for(const c of fi)libC[c][4]++;
+    libC[fim(fi[0],fi[1],53)][5]++;
+    // ===== Sul-Americana
+    const f1=[];for(const [a,b] of S1)f1.push(tie(a,b,60));
+    const sg=SD.concat(f1,L3);for(const c of sg)sudC[c][0]++;
+    const ord=sg.slice().sort((x,y)=>F[y]-F[x]),pots=[0,1,2,3].map(j=>ord.slice(j*8,j*8+8));
+    const GS=grupos(pots,500,null),TS=tab(GS,20);
+    const SW=TS.map(t=>t[0]),SR=TS.map(t=>t[1]);
+    for(const c of SR)sudC[c][1]++;                         // (3º da Libertadores já contado acima)
+    const po=emb(SR,600),lb=emb(T3,601),pw=[];
+    for(let i=0;i<8;i++)pw.push(tie(lb[i],po[i],62)===po[i]?po[i]:lb[i]);   // 2º da Sul-Americana decide em casa
+    const o16=emb(pw,602);let qs=SW.map((w,i)=>tie(o16[i],w,64)===w?w:o16[i]);
+    for(const c of SW.concat(pw))sudC[c][2]++;
+    qs=emb(qs,603);for(const c of qs)sudC[c][3]++;
+    let ss=[];for(let i=0;i<8;i+=2){const a=qs[i],b=qs[i+1];ss.push(F[a]<F[b]?tie(a,b,66):tie(b,a,66));}
+    for(const c of ss)sudC[c][4]++;
+    ss=emb(ss,604);const sf=[];for(let i=0;i<4;i+=2){const a=ss[i],b=ss[i+1];sf.push(F[a]<F[b]?tie(a,b,68):tie(b,a,68));}
+    for(const c of sf)sudC[c][5]++;
+    sudC[fim(sf[0],sf[1],70)][6]++;
+  }
+  const norm=m=>m.map(a=>Array.from(a,v=>v/N));
+  return {lib:norm(libC),sud:norm(sudC)};
+}
+// ---- ligação com o clube aberto
+const copClube=()=>CPA.D&&MNT?CPA.mx[MNT.clube]:undefined;
+function copDelta(E){const J=(typeof jogosT==='function'&&jogosT())||38;return E&&E.pts!=null&&E.pts0!=null?1.4*(E.pts-E.pts0)/J:0;}   // 1 ponto/jogo ≈ 1,4 gol de saldo por jogo
+function copVar(c,df){
+  if(!df||Math.abs(df)<0.004)return CPA.base;
+  const k=c+'|'+df.toFixed(2);if(CPA.vc[k])return CPA.vc[k];
+  const F=CPA.F.slice();F[c]+=df;return (CPA.vc[k]=copSim(F,CPA.N));
+}
+const COP_L=['Fase de grupos','Oitavas','Quartas','Semifinal','Final','Campeão'];
+const COP_S=['Fase de grupos','Playoff de oitavas','Oitavas','Quartas','Semifinal','Final','Campeão'];
+function copLin(l,a,b){const dd=b-a,c=Math.abs(dd)<0.005?'':dd>0?'up':'down';return `<div class="ln"><span>${l}</span>${meter(b,1,'')}<b>${pc0(b)}</b><small class="${c}">${Math.abs(dd)<0.005?'=':(dd>0?'+':'−')+Math.abs(dd*100).toFixed(0)+' p.p.'}</small></div>`;}
+function copBloco(E){
+  if(!CPA.D){copCarrega();return '';}
+  const c=copClube();if(c===undefined)return '';
+  const df=copDelta(E),k=c+'|'+df.toFixed(2),pronto=!df||Math.abs(df)<0.004||CPA.vc[k];
+  const V=pronto?copVar(c,df):CPA.base,B=CPA.base;
+  if(!pronto){clearTimeout(CPA.pend);CPA.pend=setTimeout(()=>{try{copVar(c,df);const e=document.getElementById('cop-bl');if(e)e.outerHTML=copBloco(E);}catch(x){}},350);}
+  const cl=CPA.D.clubes[c],lib=V.lib[c],sud=V.sud[c],lb=B.lib[c],sb=B.sud[c];
+  const emLib=lb[0]>0.001,emSud=sb[0]>0.001||sb[1]>0.001;
+  if(!emLib&&!emSud)return '';
+  const bl=(t,L,v,b,from)=>`<div class="cop-t">${t}</div>${L.map((l,i)=>i>=from?copLin(l,b[i],v[i]):'').join('')}`;
+  return `<div id="cop-bl" class="cop-bl"><span class="lbl">Copas 2027${pronto?'':' · atualizando…'}</span>
+   ${emLib?bl('Libertadores',COP_L,lib,lb,0):''}
+   ${emSud?bl('Sul-Americana',COP_S,sud,sb,emLib?1:0):''}
+   <button type="button" class="chip" data-copab="1">Ver todas as chances nas copas</button></div>`;
+}
+// ---- gaveta com a tabela de todos os classificados
+function copAbre(){CPA.on=true;$('#cop').hidden=false;document.body.classList.add('lock');copRender();copCarrega();}
+function copFecha(){CPA.on=false;$('#cop').hidden=true;if(!UI.dr&&AN.i==null&&!AL.on&&!AP.on)document.body.classList.remove('lock');}
+function copRender(){
+  const el=$('#cop-body');if(!el)return;
+  if(!CPA.D||!CPA.base){el.innerHTML='<div class="an-h"><h2 id="cop-t">Copas 2027</h2></div><p class="empty">Calculando as copas…</p>';return;}
+  const D=CPA.D,t=CPA.t,Mx=CPA.base[t],L=t==='lib'?COP_L:COP_S,me=copClube();
+  const ids=D.clubes.map((c,i)=>i).filter(i=>t==='lib'?Mx[i][0]>0.001:(Mx[i][0]>0.001||Mx[i][1]>0.001));
+  const kk=L.length-1;ids.sort((a,b)=>Mx[b][kk]-Mx[a][kk]);
+  const cols=t==='lib'?[0,1,2,3,4,5]:[0,1,2,3,4,5,6];
+  const rows=ids.map(i=>{const c=D.clubes[i],r=Mx[i];return `<tr${i===me?' class="me"':''}><td><b>${esc(c.n)}</b><div class="sub">${esc(c.pais)}${c.est?' · força estimada':''}</div></td><td class="num">${(c.f>=0?'+':'−')+Math.abs(c.f).toFixed(2).replace('.',',')}</td>${cols.map(j=>`<td class="num">${pc0(r[j])}</td>`).join('')}</tr>`;}).join('');
+  el.innerHTML=`<div class="an-h"><h2 id="cop-t">Copas 2027 · quem tem mais chance</h2><button type="button" class="x" data-copx="1" aria-label="Fechar">×</button></div>
+   <div class="chiprow"><button type="button" class="chip${t==='lib'?' on':''}" data-copt="lib">Libertadores</button><button type="button" class="chip${t==='sud'?' on':''}" data-copt="sud">Sul-Americana</button></div>
+   <p class="sub">${t==='lib'?'47 classificados; 28 entram direto na fase de grupos e 19 passam pelos preliminares (4 vagas). Grupos de 4, 2 avançam; o 3º vai para a Sul-Americana. Oitavas a semifinal em ida e volta, final única.':'44 classificados: 12 (6 da Argentina, 6 do Brasil) direto nos grupos e 32 saem da 1ª fase nacional em ida e volta. Grupos de 4: o 1º vai às oitavas e o 2º enfrenta um 3º da Libertadores em ida e volta.'}</p>
+   <div class="twrap"><table class="an-tb cop-tb"><thead><tr><th>Clube</th><th>Força</th>${cols.map(j=>`<th>${L[j]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+   <div class="an-nt"><b>Como ler.</b> Chance de chegar em cada fase, em ${CPA.N} simulações com os sorteios feitos ao acaso (o sorteio real é em 17/03/2027). A <b>força</b> é o saldo de gols esperado por jogo contra um time médio da análise <a href="https://1921riuler.github.io/forca-de-clubes/" target="_blank" rel="noopener">Força de clubes</a>, que liga as ligas pelos jogos das próprias copas. Mando de campo e variação do resultado vêm dessa mesma análise. ${D.clubes.some(c=>c.est)?'Venezuela não está nessa régua: os clubes venezuelanos usam uma força estimada ('+String(D.est_ven).replace('.',',')+'), então os números deles são menos firmes. ':''}Quando você monta o seu time, a força dele muda na proporção dos pontos que o elenco ganha ou perde no campeonato nacional (1 ponto por jogo ≈ 1,4 gol de saldo por jogo). Limites: classificados de 22 a 26/12/2026 (as 4 vagas da Fase 3 saem dos preliminares simulados), sorteios sem os cabeças de chave oficiais, e sem considerar desgaste, viagens ou calendário.</div>`;
+}
+
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('#b-cop,[data-copab],[data-copt],[data-copx]');if(!t)return;
+  if(t.id==='b-cop'||t.dataset.copab){copAbre();return;}
+  if(t.dataset.copx){copFecha();return;}
+  if(t.dataset.copt){CPA.t=t.dataset.copt;copRender();}
+});
+
+Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL,apLabAbre,apLabFecha,AP,apProb,apFeat,APO:()=>APO,APJ:()=>APJ,CPA,copAbre,copFecha,copBloco,copSim,copCarrega};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
   // o que só enfeita ou aparece ao abrir uma ficha chega depois: a página já está usável
   const refrescar=()=>{appRender();};
   Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json?v=2').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});

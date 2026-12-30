@@ -1,0 +1,826 @@
+{
+ "gerado": "2026-12-30",
+ "mando": 0.297,
+ "sigma": 1.391,
+ "clubes": [
+  {
+   "n": "Academia Puerto Cabello",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Academia Puerto Cabello"
+  },
+  {
+   "n": "Albion",
+   "pais": "Uruguai",
+   "f": -0.75,
+   "est": false,
+   "m": "Albion FC"
+  },
+  {
+   "n": "Alianza Lima",
+   "pais": "Peru",
+   "f": -0.343,
+   "est": false,
+   "m": "Alianza Lima"
+  },
+  {
+   "n": "Always Ready",
+   "pais": "Bolívia",
+   "f": -0.348,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "América de Cali",
+   "pais": "Colômbia",
+   "f": -0.201,
+   "est": false,
+   "m": "América de Cali"
+  },
+  {
+   "n": "Argentinos Juniors",
+   "pais": "Argentina",
+   "f": 0.106,
+   "est": false,
+   "m": "Argentinos Juniors"
+  },
+  {
+   "n": "Athletico Paranaense",
+   "pais": "Brasil",
+   "f": -0.047,
+   "est": false,
+   "m": "Athletico"
+  },
+  {
+   "n": "Atlético Bucaramanga",
+   "pais": "Colômbia",
+   "f": -0.206,
+   "est": false,
+   "m": "Atlético Bucaramanga"
+  },
+  {
+   "n": "Atlético Mineiro",
+   "pais": "Brasil",
+   "f": -0.041,
+   "est": false,
+   "m": "Atlético Mineiro"
+  },
+  {
+   "n": "Atlético Nacional",
+   "pais": "Colômbia",
+   "f": -0.004,
+   "est": false,
+   "m": "Atlético Nacional"
+  },
+  {
+   "n": "Aucas",
+   "pais": "Equador",
+   "f": -0.266,
+   "est": false,
+   "m": "Aucas"
+  },
+  {
+   "n": "Aurora",
+   "pais": "Bolívia",
+   "f": -1.473,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Bahia",
+   "pais": "Brasil",
+   "f": 0.043,
+   "est": false,
+   "m": "Bahia"
+  },
+  {
+   "n": "Barcelona SC",
+   "pais": "Equador",
+   "f": -0.298,
+   "est": false,
+   "m": "Barcelona SC Guayaquil"
+  },
+  {
+   "n": "Barracas Central",
+   "pais": "Argentina",
+   "f": -0.113,
+   "est": false,
+   "m": "Barracas Central"
+  },
+  {
+   "n": "Belgrano",
+   "pais": "Argentina",
+   "f": -0.02,
+   "est": false,
+   "m": "Club Atlético Belgrano"
+  },
+  {
+   "n": "Boca Juniors",
+   "pais": "Argentina",
+   "f": 0.462,
+   "est": false,
+   "m": "Boca Juniors"
+  },
+  {
+   "n": "Bolívar",
+   "pais": "Bolívia",
+   "f": -0.445,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Carabobo",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Carabobo FC"
+  },
+  {
+   "n": "Cerro Porteño",
+   "pais": "Paraguai",
+   "f": -0.366,
+   "est": false,
+   "m": "Cerro Porteño"
+  },
+  {
+   "n": "Cienciano",
+   "pais": "Peru",
+   "f": -0.838,
+   "est": false,
+   "m": "Cienciano"
+  },
+  {
+   "n": "Colo-Colo",
+   "pais": "Chile",
+   "f": 0.073,
+   "est": false,
+   "m": "Colo-Colo"
+  },
+  {
+   "n": "Coquimbo Unido",
+   "pais": "Chile",
+   "f": -0.161,
+   "est": false,
+   "m": "Coquimbo Unido"
+  },
+  {
+   "n": "Corinthians",
+   "pais": "Brasil",
+   "f": 0.1,
+   "est": false,
+   "m": "Corinthians"
+  },
+  {
+   "n": "Coritiba",
+   "pais": "Brasil",
+   "f": -0.257,
+   "est": false,
+   "m": "Coritiba"
+  },
+  {
+   "n": "Cruzeiro",
+   "pais": "Brasil",
+   "f": 0.403,
+   "est": false,
+   "m": "Cruzeiro"
+  },
+  {
+   "n": "Cusco FC",
+   "pais": "Peru",
+   "f": -0.803,
+   "est": false,
+   "m": "Cusco FC"
+  },
+  {
+   "n": "Deportes La Serena",
+   "pais": "Chile",
+   "f": -0.555,
+   "est": false,
+   "m": "Deportes La Serena"
+  },
+  {
+   "n": "Deportes Limache",
+   "pais": "Chile",
+   "f": -0.535,
+   "est": false,
+   "m": "Deportes Limache"
+  },
+  {
+   "n": "Deportivo Cali",
+   "pais": "Colômbia",
+   "f": -0.404,
+   "est": false,
+   "m": "Deportivo Cali"
+  },
+  {
+   "n": "Deportivo Garcilaso",
+   "pais": "Peru",
+   "f": -0.684,
+   "est": false,
+   "m": "Deportivo Garcilaso"
+  },
+  {
+   "n": "Deportivo La Guaira",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Deportivo La Guaira"
+  },
+  {
+   "n": "Deportivo Maldonado",
+   "pais": "Uruguai",
+   "f": -0.403,
+   "est": false,
+   "m": "Deportivo Maldonado"
+  },
+  {
+   "n": "Deportivo Táchira",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Deportivo Táchira"
+  },
+  {
+   "n": "Estudiantes de La Plata",
+   "pais": "Argentina",
+   "f": 0.061,
+   "est": false,
+   "m": "Estudiantes de La Plata"
+  },
+  {
+   "n": "Estudiantes de Mérida",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Estudiantes de Mérida"
+  },
+  {
+   "n": "Everton",
+   "pais": "Chile",
+   "f": -0.306,
+   "est": false,
+   "m": "Everton de Viña del Mar"
+  },
+  {
+   "n": "Flamengo",
+   "pais": "Brasil",
+   "f": 0.846,
+   "est": false,
+   "m": "Flamengo"
+  },
+  {
+   "n": "Fluminense",
+   "pais": "Brasil",
+   "f": 0.217,
+   "est": false,
+   "m": "Fluminense"
+  },
+  {
+   "n": "Gimnasia La Plata",
+   "pais": "Argentina",
+   "f": 0.049,
+   "est": false,
+   "m": "Gimnasia y Esgrima"
+  },
+  {
+   "n": "Grêmio",
+   "pais": "Brasil",
+   "f": -0.154,
+   "est": false,
+   "m": "Grêmio"
+  },
+  {
+   "n": "Guabirá",
+   "pais": "Bolívia",
+   "f": -1.535,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Guaraní",
+   "pais": "Paraguai",
+   "f": -0.446,
+   "est": false,
+   "m": "Guaraní"
+  },
+  {
+   "n": "Guayaquil City",
+   "pais": "Equador",
+   "f": -0.552,
+   "est": false,
+   "m": "Guayaquil City"
+  },
+  {
+   "n": "Independiente Medellín",
+   "pais": "Colômbia",
+   "f": -0.394,
+   "est": false,
+   "m": "Independiente Medellín"
+  },
+  {
+   "n": "Independiente Rivadavia",
+   "pais": "Argentina",
+   "f": 0.031,
+   "est": false,
+   "m": "Independiente Rivadavia"
+  },
+  {
+   "n": "Independiente del Valle",
+   "pais": "Equador",
+   "f": 0.343,
+   "est": false,
+   "m": "Independiente del Valle"
+  },
+  {
+   "n": "Instituto",
+   "pais": "Argentina",
+   "f": 0.035,
+   "est": false,
+   "m": "Instituto De Córdoba"
+  },
+  {
+   "n": "Junior",
+   "pais": "Colômbia",
+   "f": -0.464,
+   "est": false,
+   "m": "Junior Barranquilla"
+  },
+  {
+   "n": "Lanús",
+   "pais": "Argentina",
+   "f": -0.023,
+   "est": false,
+   "m": "CA Lanús"
+  },
+  {
+   "n": "Libertad (PAR)",
+   "pais": "Paraguai",
+   "f": -0.466,
+   "est": false,
+   "m": "Libertad"
+  },
+  {
+   "n": "Libertad FC (EQU)",
+   "pais": "Equador",
+   "f": -0.413,
+   "est": false,
+   "m": "Libertad FC"
+  },
+  {
+   "n": "Liga de Quito",
+   "pais": "Equador",
+   "f": 0.013,
+   "est": false,
+   "m": "LDU"
+  },
+  {
+   "n": "Liverpool (URU)",
+   "pais": "Uruguai",
+   "f": -0.474,
+   "est": false,
+   "m": "Liverpool UY"
+  },
+  {
+   "n": "Macará",
+   "pais": "Equador",
+   "f": -0.107,
+   "est": false,
+   "m": "Macará"
+  },
+  {
+   "n": "Melgar",
+   "pais": "Peru",
+   "f": -0.572,
+   "est": false,
+   "m": "Melgar"
+  },
+  {
+   "n": "Metropolitanos",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Metropolitanos"
+  },
+  {
+   "n": "Montevideo City Torque",
+   "pais": "Uruguai",
+   "f": -0.296,
+   "est": false,
+   "m": "Montevideo City Torque"
+  },
+  {
+   "n": "Montevideo Wanderers",
+   "pais": "Uruguai",
+   "f": -0.797,
+   "est": false,
+   "m": "Montevideo Wanderers"
+  },
+  {
+   "n": "Nacional (PAR)",
+   "pais": "Paraguai",
+   "f": -0.269,
+   "est": false,
+   "m": "Nacional Asunción"
+  },
+  {
+   "n": "Nacional (URU)",
+   "pais": "Uruguai",
+   "f": -0.417,
+   "est": false,
+   "m": "Nacional"
+  },
+  {
+   "n": "Nacional Potosí",
+   "pais": "Bolívia",
+   "f": -1.115,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Olimpia",
+   "pais": "Paraguai",
+   "f": -0.002,
+   "est": false,
+   "m": "Olimpia"
+  },
+  {
+   "n": "Once Caldas",
+   "pais": "Colômbia",
+   "f": -0.529,
+   "est": false,
+   "m": "Once Caldas"
+  },
+  {
+   "n": "Oriente Petrolero",
+   "pais": "Bolívia",
+   "f": -1.537,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Palmeiras",
+   "pais": "Brasil",
+   "f": 0.597,
+   "est": false,
+   "m": "Palmeiras"
+  },
+  {
+   "n": "Peñarol",
+   "pais": "Uruguai",
+   "f": -0.087,
+   "est": false,
+   "m": "Club Atlético Peñarol"
+  },
+  {
+   "n": "Platense",
+   "pais": "Argentina",
+   "f": -0.241,
+   "est": false,
+   "m": "Club Atlético Platense"
+  },
+  {
+   "n": "Portuguesa",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Portuguesa FC"
+  },
+  {
+   "n": "Racing de Montevideo",
+   "pais": "Uruguai",
+   "f": -0.538,
+   "est": false,
+   "m": "Racing de Montevideo"
+  },
+  {
+   "n": "Real Potosí",
+   "pais": "Bolívia",
+   "f": -1.164,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Recoleta",
+   "pais": "Paraguai",
+   "f": -0.882,
+   "est": false,
+   "m": "Recoleta FC"
+  },
+  {
+   "n": "Red Bull Bragantino",
+   "pais": "Brasil",
+   "f": -0.019,
+   "est": false,
+   "m": "Red Bull Bragantino"
+  },
+  {
+   "n": "River Plate",
+   "pais": "Argentina",
+   "f": 0.399,
+   "est": false,
+   "m": "River Plate"
+  },
+  {
+   "n": "Rosario Central",
+   "pais": "Argentina",
+   "f": 0.392,
+   "est": false,
+   "m": "Rosario Central"
+  },
+  {
+   "n": "Santa Fe",
+   "pais": "Colômbia",
+   "f": -0.188,
+   "est": false,
+   "m": "Independiente Santa Fe"
+  },
+  {
+   "n": "Santos",
+   "pais": "Brasil",
+   "f": 0.161,
+   "est": false,
+   "m": "Santos"
+  },
+  {
+   "n": "Sport Huancayo",
+   "pais": "Peru",
+   "f": -0.827,
+   "est": false,
+   "m": "Sport Huancayo"
+  },
+  {
+   "n": "Sporting Cristal",
+   "pais": "Peru",
+   "f": -0.514,
+   "est": false,
+   "m": "Club Sporting Cristal"
+  },
+  {
+   "n": "Sportivo Ameliano",
+   "pais": "Paraguai",
+   "f": -0.962,
+   "est": false,
+   "m": "Sportivo Ameliano"
+  },
+  {
+   "n": "Sportivo Trinidense",
+   "pais": "Paraguai",
+   "f": -0.431,
+   "est": false,
+   "m": "Sportivo Trinidense"
+  },
+  {
+   "n": "São Paulo",
+   "pais": "Brasil",
+   "f": 0.005,
+   "est": false,
+   "m": "São Paulo"
+  },
+  {
+   "n": "The Strongest",
+   "pais": "Bolívia",
+   "f": -1.006,
+   "est": false,
+   "m": null
+  },
+  {
+   "n": "Universidad Católica (CHI)",
+   "pais": "Chile",
+   "f": -0.137,
+   "est": false,
+   "m": "Universidad Católica"
+  },
+  {
+   "n": "Universidad Católica (EQU)",
+   "pais": "Equador",
+   "f": -0.151,
+   "est": false,
+   "m": "Universidad Católica del Ecuador"
+  },
+  {
+   "n": "Universidad Central",
+   "pais": "Venezuela",
+   "f": -1.4,
+   "est": true,
+   "m": "Universidad Central"
+  },
+  {
+   "n": "Universidad de Chile",
+   "pais": "Chile",
+   "f": 0.169,
+   "est": false,
+   "m": "Universidad de Chile"
+  },
+  {
+   "n": "Universitario",
+   "pais": "Peru",
+   "f": -0.405,
+   "est": false,
+   "m": "Universitario de Deportes"
+  },
+  {
+   "n": "Vasco da Gama",
+   "pais": "Brasil",
+   "f": 0.096,
+   "est": false,
+   "m": "Vasco da Gama"
+  },
+  {
+   "n": "Vélez Sarsfield",
+   "pais": "Argentina",
+   "f": 0.026,
+   "est": false,
+   "m": "Vélez Sarsfield"
+  },
+  {
+   "n": "Ñublense",
+   "pais": "Chile",
+   "f": -0.655,
+   "est": false,
+   "m": "Ñublense"
+  }
+ ],
+ "lib": {
+  "direto": [
+   "Boca Juniors",
+   "River Plate",
+   "Belgrano",
+   "Platense",
+   "Rosario Central",
+   "Argentinos Juniors",
+   "Always Ready",
+   "Bolívar",
+   "Palmeiras",
+   "Flamengo",
+   "Cruzeiro",
+   "Fluminense",
+   "Bahia",
+   "Grêmio",
+   "Colo-Colo",
+   "Universidad de Chile",
+   "Junior",
+   "Santa Fe",
+   "Independiente del Valle",
+   "Macará",
+   "Olimpia",
+   "Nacional (PAR)",
+   "Alianza Lima",
+   "Universitario",
+   "Peñarol",
+   "Liverpool (URU)",
+   "Carabobo",
+   "Metropolitanos"
+  ],
+  "f1": [
+   "Real Potosí",
+   "Universidad Católica (EQU)",
+   "Recoleta",
+   "Melgar",
+   "Nacional (URU)",
+   "Deportivo La Guaira"
+  ],
+  "f2": [
+   "Independiente Rivadavia",
+   "The Strongest",
+   "Athletico Paranaense",
+   "Santos",
+   "Coquimbo Unido",
+   "Everton",
+   "Atlético Nacional",
+   "América de Cali",
+   "Aucas",
+   "Libertad (PAR)",
+   "Sport Huancayo",
+   "Montevideo City Torque",
+   "Deportivo Táchira"
+  ],
+  "bombos": [
+   [
+    "Palmeiras",
+    "Flamengo",
+    "Boca Juniors",
+    "River Plate",
+    "Peñarol",
+    "Fluminense",
+    "Independiente del Valle",
+    "Olimpia"
+   ],
+   [
+    "Grêmio",
+    "Bolívar",
+    "Cruzeiro",
+    "Colo-Colo",
+    "Universitario",
+    "Junior",
+    "Rosario Central",
+    "Alianza Lima"
+   ],
+   [
+    "Universidad de Chile",
+    "Santa Fe",
+    "Argentinos Juniors",
+    "Always Ready",
+    "Platense",
+    "Bahia",
+    "Carabobo",
+    "Liverpool (URU)"
+   ],
+   [
+    "Nacional (PAR)",
+    "Macará",
+    "Metropolitanos",
+    "Belgrano"
+   ]
+  ]
+ },
+ "sud": {
+  "direto": [
+   "Gimnasia La Plata",
+   "Vélez Sarsfield",
+   "Instituto",
+   "Lanús",
+   "Estudiantes de La Plata",
+   "Barracas Central",
+   "Red Bull Bragantino",
+   "Vasco da Gama",
+   "Atlético Mineiro",
+   "São Paulo",
+   "Corinthians",
+   "Coritiba"
+  ],
+  "f1": [
+   [
+    "Nacional Potosí",
+    "Aurora"
+   ],
+   [
+    "Guabirá",
+    "Oriente Petrolero"
+   ],
+   [
+    "Universidad Católica (CHI)",
+    "Deportes La Serena"
+   ],
+   [
+    "Ñublense",
+    "Deportes Limache"
+   ],
+   [
+    "Independiente Medellín",
+    "Once Caldas"
+   ],
+   [
+    "Deportivo Cali",
+    "Atlético Bucaramanga"
+   ],
+   [
+    "Libertad FC (EQU)",
+    "Liga de Quito"
+   ],
+   [
+    "Guayaquil City",
+    "Barcelona SC"
+   ],
+   [
+    "Guaraní",
+    "Cerro Porteño"
+   ],
+   [
+    "Sportivo Ameliano",
+    "Sportivo Trinidense"
+   ],
+   [
+    "Cienciano",
+    "Sporting Cristal"
+   ],
+   [
+    "Cusco FC",
+    "Deportivo Garcilaso"
+   ],
+   [
+    "Montevideo Wanderers",
+    "Deportivo Maldonado"
+   ],
+   [
+    "Albion",
+    "Racing de Montevideo"
+   ],
+   [
+    "Universidad Central",
+    "Portuguesa"
+   ],
+   [
+    "Estudiantes de Mérida",
+    "Academia Puerto Cabello"
+   ]
+  ]
+ },
+ "est_ven": -1.4,
+ "nota": "Classificados em 22-26/12/2026; as 4 vagas da Fase 3 da Libertadores saem dos preliminares (simulados). Chaveamentos e grupos são sorteados na simulação (o sorteio real é em 17/03/2027).",
+ "fontes": [
+  "https://balonlatino.net/clasificados-copa-libertadores-2027-equipos-por-pais/",
+  "https://balonlatino.net/clasificados-copa-sudamericana-2027-equipos-llaves/",
+  "https://canalshowsport.com.ar/como-se-jugara-la-copa-sudamericana-2027-el-nuevo-formato-y-las-claves-del-torneo/"
+ ]
+}
