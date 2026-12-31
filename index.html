@@ -193,6 +193,11 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-heigh
 .ana{z-index:60}
 .ana .sheet{width:min(940px,100%)}
 .an-wrap{display:grid;gap:14px;padding-top:14px}
+.destaque{background:var(--bg);padding:16px max(4vw,16px)}
+.dest-cx{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#ffd400;color:#1a1a00;border-radius:16px;padding:18px 22px;box-shadow:0 10px 26px #0004}
+.dest-cx>div{flex:1;min-width:240px}.dest-cx h2{font-size:clamp(28px,4vw,38px)}.dest-cx p{margin:4px 0 0;max-width:70ch;font-weight:500}
+#b-mel{min-height:48px;padding:0 24px;border:0;border-radius:24px;background:#1a1a00;color:#ffd400;font:700 22px "Barlow Condensed",sans-serif}
+@media(max-width:600px){#b-mel{width:100%}}
 .chrow.wrap{flex-wrap:wrap}
 .mel-gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
 .mel-gr .pitch{max-width:520px;margin:0 auto;color:#fff}
@@ -296,10 +301,13 @@ details.an-sec[open]>summary{margin-bottom:10px}
   <div id="lgs" class="pills lgs" aria-label="País" hidden></div>
   <div id="clubes" class="clubes" aria-label="Clubes"></div>
 </header>
+<section class="destaque" aria-labelledby="dest-t">
+  <div class="dest-cx"><div><h2 id="dest-t">Meu melhor time de 2026</h2><p>A sua opinião: escale os 11 e as menções honrosas do seu país, da América do Sul e da Europa, e gere a imagem para postar.</p></div><button type="button" id="b-mel">Montar meu time</button></div>
+</section>
 <main class="field">
   <div class="stage">
     <section aria-label="Escalação">
-      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-cop" class="alvb">Copas 2027</button><button type="button" id="b-mel" class="alvb">Meu time de 2026</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
+      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-cop" class="alvb">Copas 2027</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
       <div id="swbar" class="swbar" hidden><span></span><button type="button" id="sw-x">Cancelar</button></div>
       <div id="pitch" class="pitch"></div>
       <div class="benchh">Banco de reservas</div>
@@ -3595,7 +3603,7 @@ async function melImagem(){
     const res=t.res.map(melP).filter(Boolean);
     if(res.length){T('MENÇÕES HONROSAS',60,1056,32,AC,'700','left',FD);
       res.forEach((p,i)=>{const x=60+(i%2)*490,y=1096+Math.floor(i/2)*46;T(p.n,x,y,26,'#fff','700','left',FN,270);T(p.c,x+285,y,21,'#9fd9b6','500','left',FN,185);});}
-    T('@1921riuler',W/2,1296,24,'#d8efe1','700','center');T('Escolha de quem montou o time · dados Sofascore',W/2,1326,19,'#8fc4a4','500','center');
+    T('@1921riuler',W/2,1296,24,'#d8efe1','700','center');T('Opinião pessoal de quem montou o time',W/2,1326,19,'#8fc4a4','500','center');
     $('#ov-s').textContent='';
   }catch(e){$('#ov-s').textContent='Erro ao montar: '+e.message;}
   $('#ov-b').onclick=()=>cv.toBlob(async bl=>{if(!bl)return;const nome='meu_time_2026_'+nrmM(MEL.esc).replace(/[^\w]+/g,'_')+'.png';try{if(DL)await DL.save({filename:nome,data:bl});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nome;document.body.appendChild(a);a.click();a.remove();}$('#ov-s').textContent='Imagem salva.';}catch(e){$('#ov-s').textContent='Não salvou.';}},'image/png');
