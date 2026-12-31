@@ -1762,9 +1762,21 @@ function simTabSeason(P,S,dr,R,H,G){
   const pos=new Int16Array(n);ix.forEach((c,k)=>pos[c]=k+1);
   return {pos,ch:new Set([ix[0]]),lib:new Set(ix.slice(0,R.vagas.lib)),intl:new Set(ix.slice(0,R.vagas.sul)),rel:new Set(ix.slice(n-R.descensos.tabela)),ap:-1,cl:-1,inq:new Uint8Array(n)};
 }
-const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):R.formato==='col2027'?drawsCol(rnd,randn,n):R.formato==='tab'?drawsTab(rnd,randn,n):drawsArg(rnd,randn,n);
-const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):R.formato==='tab'?simTabSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
-const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):(R.formato==='col2027'||R.formato==='tab')?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
+// ===== Paraguai 2027: Apertura e Clausura de 22 fechas (campeão = mais pontos, sem final); tabela anual = soma; Libertadores 4 (2 campeões + melhores da anual); Sul-Americana 4 seguintes; 2 descensos por promedios (2025-2027)
+function simParSeason(P,S,dr,R,H,G){
+  const n=P.length,J=R.jogos,A=new Float64Array(n),C=new Float64Array(n);
+  for(let i=0;i<n;i++){A[i]=P[i]/2+3.2*dr.e[i];C[i]=P[i]-A[i];}
+  const rank=v=>{const ix=[];for(let i=0;i<n;i++)ix.push(i);return ix.sort((a,b)=>(v[b]-v[a])||(dr.tb[b]-dr.tb[a]));};
+  const ap=rank(A)[0],cl=rank(C)[0],ord=rank(P),pos=new Int16Array(n);ord.forEach((c,k)=>pos[c]=k+1);
+  const lib=new Set([ap,cl]);for(const c of ord){if(lib.size>=4)break;lib.add(c);}
+  const intl=new Set(lib);let k=0;for(const c of ord){if(k>=4)break;if(!intl.has(c)){intl.add(c);k++;}}
+  const prom=[];for(let i=0;i<n;i++)prom.push((H[i]+P[i])/(G[i]+J)+dr.tb[i]*1e-6);
+  const rel=new Set(prom.map((v,i)=>i).sort((x,y)=>prom[x]-prom[y]).slice(0,R.descensos.tabela));
+  return {pos,ch:new Set([ap,cl]),lib,intl,rel,ap,cl,inq:new Uint8Array(n)};
+}
+const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):(R.formato==='col2027'||R.formato==='par2027')?drawsCol(rnd,randn,n):R.formato==='tab'?drawsTab(rnd,randn,n):drawsArg(rnd,randn,n);
+const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='par2027'?simParSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):R.formato==='tab'?simTabSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
+const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):(R.formato==='col2027'||R.formato==='tab'||R.formato==='par2027')?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
 const regAcc=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0,ap:0,cl:0,pa:0});
 function regSoma(a,o,i,pts,RG){const p=o.pos[i];a.pts+=pts;a.pos+=p;if(p===1)a.t1++;if(p<=RG.vagas.lib)a.g4++;if(p<=RG.vagas.sul)a.g6++;if(i===o.r1||i===o.r2)a.z4++;if(i===o.ca)a.ap++;if(i===o.cc)a.cl++;if(o.ia[i])a.pa++;}
 const regMed=(a,N)=>({pts:a.pts/N,pos:a.pos/N,t1:a.t1/N,g4:a.g4/N,g6:a.g6/N,z4:a.z4/N,ap:a.ap/N,cl:a.cl/N,pa:a.pa/N});

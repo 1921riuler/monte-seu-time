@@ -441,5 +441,86 @@
    "https://lahora.cl/deportes/2026/12/23/primera-de-chile-2027-todo-lo-que-se-sabe-hasta-ahora/",
    "https://www.alairelibre.cl/futbol/campeonato-nacional/cupos-libertadores-sudamericana-2027-chile-1-2-3-4/"
   ]
+ },
+ "par": {
+  "formato": "par2027",
+  "nome": "Primera División do Paraguai 2027",
+  "jogos": 44,
+  "fora": [
+   "Rubio Ñu",
+   "Sportivo San Lorenzo"
+  ],
+  "promovidos": [
+   "Deportivo Santaní",
+   "General Caballero JLM"
+  ],
+  "descensos": {
+   "tabela": 2
+  },
+  "hist": {
+   "Olimpia": [
+    159,
+    88
+   ],
+   "Cerro Porteño": [
+    154,
+    88
+   ],
+   "Libertad": [
+    141,
+    88
+   ],
+   "Guaraní": [
+    148,
+    88
+   ],
+   "Nacional Asunción": [
+    140,
+    88
+   ],
+   "Sportivo Trinidense": [
+    134,
+    88
+   ],
+   "CS 2 de Mayo": [
+    104,
+    88
+   ],
+   "Recoleta FC": [
+    107,
+    88
+   ],
+   "Sportivo Ameliano": [
+    104,
+    88
+   ],
+   "Sportivo Luqueño": [
+    92,
+    88
+   ]
+  },
+  "rotulos": [
+   "Campeão em algum torneio (Apertura ou Clausura)",
+   "Libertadores (4 vagas)",
+   "Libertadores ou Sul-Americana",
+   "Descenso (promedios)"
+  ],
+  "extras": [
+   [
+    "Campeão do Apertura",
+    "ap"
+   ],
+   [
+    "Campeão do Clausura",
+    "cl"
+   ]
+  ],
+  "nota": "Apertura e Clausura de 22 fechas cada (campeão = mais pontos, sem final); a tabela anual soma os dois. Vagas de 2028 (Wikipedia): Libertadores 4 = campeões do Apertura e do Clausura + os melhores da anual; Sul-Americana = 4 primeiros da anual fora da Libertadores; quem desce não classifica. Descenso: 2 últimos nos promedios das 3 últimas temporadas (aqui 2025 a 2027; promovidos só contam 2027). Fora da conta: vaga do campeão da Copa Paraguay e o fato de Wikipedia mostrar tabelas de promedios com janelas diferentes (2024-26 e 2025-27); usei 2025-27.",
+  "fontes": [
+   "https://es.wikipedia.org/wiki/Torneo_Apertura_2027_(Paraguay)",
+   "https://es.wikipedia.org/wiki/Torneo_Clausura_2027_(Paraguay)",
+   "https://es.wikipedia.org/wiki/Torneo_Clausura_2026_(Paraguay)",
+   "https://blog.personal.com.py/torneo-apertura-2027-fechas-equipos-calendario/"
+  ]
  }
 }
