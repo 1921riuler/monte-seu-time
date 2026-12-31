@@ -522,5 +522,44 @@
    "https://es.wikipedia.org/wiki/Torneo_Clausura_2026_(Paraguay)",
    "https://blog.personal.com.py/torneo-apertura-2027-fechas-equipos-calendario/"
   ]
+ },
+ "equ": {
+  "formato": "ecu2027",
+  "nome": "LigaPro 2027",
+  "jogos": 30,
+  "fora": [
+   "Delfín",
+   "Manta FC"
+  ],
+  "promovidos": [
+   "9 de Octubre",
+   "Atlético FC"
+  ],
+  "descensos": {
+   "tabela": 2
+  },
+  "hist": {},
+  "rotulos": [
+   "Campeão (playoffs)",
+   "Libertadores (campeão, melhor da fase regular e vice)",
+   "Libertadores ou Sul-Americana",
+   "Descenso (cuadrangular)"
+  ],
+  "extras": [
+   [
+    "Melhor da fase regular",
+    "ap"
+   ],
+   [
+    "Direto às quartas (top 4)",
+    "pa"
+   ]
+  ],
+  "nota": "Formato 2027 aprovado em 29/09/2026: 30 fechas em duas etapas de 15; 1º ao 4º vão direto às quartas, 5º ao 12º jogam fase prévia; 13º ao 16º jogam o cuadrangular do descenso mantendo os pontos das 30 fechas, e os 2 últimos descem. Hipóteses do modelo: pareamentos 5x12, 6x11, 7x10, 8x9, jogo único com mando do melhor colocado e reclassificação a cada fase; Libertadores = campeão do playoff, melhor da fase regular e vice (a vaga da Copa Ecuador fica fora); Sul-Americana = 3 seguintes da tabela (a do campeão da Copa de la Liga/Intermedia fica fora). Os promovidos 9 de Octubre e Atlético FC e seus nomes não foram confirmados em fonte oficial.",
+  "fontes": [
+   "https://www.primicias.ec/deportes/ligapro-2027-nuevo-formato-equipos-cupos-internacionales-fixture-playoffs-copa-liga-139975/",
+   "https://www.metroecuador.com.ec/deportes/2026/12/14/ligapro-confirmo-la-distribucion-de-cupos-internacionales-para-2027-asi-se-repartiran-los-boletos/",
+   "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A"
+  ]
  }
 }
