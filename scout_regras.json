@@ -605,5 +605,46 @@
    "https://es.wikipedia.org/wiki/Liga1_2027_(Per%C3%BA)",
    "https://es.wikipedia.org/wiki/Liga1_2026_(Per%C3%BA)"
   ]
+ },
+ "ven": {
+  "formato": "ven2027",
+  "nome": "Liga FUTVE 2027",
+  "jogos": 26,
+  "fora": [
+   "Anzoátegui FC"
+  ],
+  "promovidos": [
+   "Campeão da Liga FUTVE 2"
+  ],
+  "descensos": {
+   "tabela": 1
+  },
+  "hist": {},
+  "rotulos": [
+   "Campeão nacional (Final Absoluta)",
+   "Libertadores (4 vagas)",
+   "Libertadores ou Sul-Americana",
+   "Descenso (último da acumulada)"
+  ],
+  "extras": [
+   [
+    "Campeão do Apertura",
+    "ap"
+   ],
+   [
+    "Campeão do Clausura",
+    "cl"
+   ],
+   [
+    "Fase final (top 8) em algum torneio",
+    "pa"
+   ]
+  ],
+  "nota": "Formato 2027 aprovado em 17/11/2026: Apertura e Clausura de 13 fechas (todos contra todos), fase final em mata-mata de ida e volta; se os campeões dos dois torneios forem diferentes, jogam a Final Absoluta, com a volta na casa do melhor da tabela acumulada (soma das fases regulares). Hipóteses do modelo: 8 classificados (1x8, 2x7, 3x6, 4x5, semifinal e final), 1 descenso (o último da acumulada, como em 2026; as fontes não dizem), o clube que sobe da Liga FUTVE 2 ainda não foi definido (entra como promovido de força média), Libertadores = campeão, vice e os 2 melhores da acumulada, Sul-Americana = 4 seguintes (a regra de 2028 é só \"mantém a atual\").",
+  "fontes": [
+   "https://ligafutve.org/clubes-aprueban-el-formato-de-competicion-de-la-temporada-2027-de-la-liga-futve/",
+   "https://www.elnacional.com/2026/11/liga-futve-anuncia-cambio-de-formato-para-la-edicion-2027/",
+   "https://en.wikipedia.org/wiki/2026_Liga_FUTVE"
+  ]
  }
 }

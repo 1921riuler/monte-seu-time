@@ -193,6 +193,18 @@ h1,h2{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-heigh
 .ana{z-index:60}
 .ana .sheet{width:min(940px,100%)}
 .an-wrap{display:grid;gap:14px;padding-top:14px}
+.chrow.wrap{flex-wrap:wrap}
+.mel-gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.mel-gr .pitch{max-width:520px;margin:0 auto;color:#fff}
+.mel-gr .slot{width:78px}
+.mel-ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mel-li{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid var(--ln);padding:8px 0 0;text-align:left}
+.mel-tx{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.mel-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mel-bar>span{flex:1;min-width:190px}
+.mel-q{width:100%;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:8px}
+.mel-n{text-align:right}.mel-n b{display:block;font:700 24px/1 "Barlow Condensed",sans-serif}.mel-n small{color:var(--mu);font-size:12px}
+@media(max-width:820px){.mel-gr{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.mel-gr .slot{width:64px}.mel-gr .slot b{font-size:13px}.mel-gr .slot small{font-size:10px}.mel-gr .slot .av{width:38px!important;height:38px!important}}
 .an-ver{background:var(--pn);border:1px solid var(--ln);border-left:6px solid var(--mu);border-radius:14px;padding:14px 16px}
 .an-ver.up{border-left-color:var(--up)}.an-ver.down{border-left-color:var(--dn)}
 .an-ver h3{margin:0;font:700 30px/1.05 "Barlow Condensed",sans-serif}
@@ -287,7 +299,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 <main class="field">
   <div class="stage">
     <section aria-label="Escalação">
-      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-cop" class="alvb">Copas 2027</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
+      <div class="bar1"><div id="forms" class="pills" aria-label="Formação"></div><div class="acts"><button type="button" id="b-sw">⇄ Trocar de lugar</button><button type="button" id="b-alv" class="alvb">Mapa de alvos</button><button type="button" id="b-apo" class="alvb">Laboratório de apostas</button><button type="button" id="b-cop" class="alvb">Copas 2027</button><button type="button" id="b-mel" class="alvb">Meu time de 2026</button><button type="button" id="b-undo">Desfazer</button><button type="button" id="b-reset">Recomeçar</button><button type="button" id="b-img">Gerar imagem</button></div></div>
       <div id="swbar" class="swbar" hidden><span></span><button type="button" id="sw-x">Cancelar</button></div>
       <div id="pitch" class="pitch"></div>
       <div class="benchh">Banco de reservas</div>
@@ -313,6 +325,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
 <div id="drawer" class="drawer" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dr-t"><div id="dr"></div></div></div>
 <div id="apo" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="apo-t"><div id="apo-body"></div></div></div>
 <div id="cop" class="drawer ana" hidden><div class="scrim" data-copx="1"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cop-t"><div id="cop-body"></div></div></div>
+<div id="mel" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mel-t"><div id="mel-body"></div></div></div>
 <div id="alv" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="alv-t"><div class="alv-tools"><button type="button" id="alv-print" class="chip">Imprimir / salvar PDF</button></div><div id="alv-body"></div></div></div>
 <div id="ana" class="drawer ana" hidden><div class="scrim"></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="an-t"><div id="an-body"></div></div></div>
 <div id="toast" class="toast" role="status"></div>
@@ -1810,9 +1823,29 @@ function simPerSeason(P,S,dr,R,H,G){
   const rel=new Set(ord.slice(n-R.descensos.tabela)),inq=new Uint8Array(n);t.forEach(c=>inq[c]=1);
   return {pos,ch:new Set([champ]),lib,intl,rel,ap,cl,inq};
 }
-const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):(R.formato==='col2027'||R.formato==='par2027'||R.formato==='per2027')?drawsCol(rnd,randn,n):R.formato==='tab'?drawsTab(rnd,randn,n):R.formato==='ecu2027'?drawsEcu(rnd,randn,n):drawsArg(rnd,randn,n);
-const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='par2027'?simParSeason(P,S,dr,R,H,G):R.formato==='per2027'?simPerSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):R.formato==='tab'?simTabSeason(P,S,dr,R,H,G):R.formato==='ecu2027'?simEcuSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
-const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):(R.formato==='col2027'||R.formato==='tab'||R.formato==='par2027'||R.formato==='ecu2027'||R.formato==='per2027')?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
+// ===== Venezuela 2027: Apertura e Clausura de 13 fechas; 8 melhores em mata-mata de ida e volta (1x8, 2x7, 3x6, 4x5; semifinal e final), melhor colocado decide em casa; se os campeões forem diferentes jogam a Final Absoluta
+//      (volta na casa do melhor da tabela acumulada = soma das fases regulares); Libertadores: campeão, vice e 2 melhores da acumulada; Sul-Americana: 4 seguintes; último da acumulada desce
+function simVenSeason(P,S,dr,R,H,G){
+  const n=P.length,A=new Float64Array(n),C=new Float64Array(n);
+  for(let i=0;i<n;i++){A[i]=P[i]/2+2.5*dr.e[i];C[i]=P[i]-A[i];}
+  const rank=v=>{const ix=[];for(let i=0;i<n;i++)ix.push(i);return ix.sort((a,b)=>(v[b]-v[a])||(dr.tb[b]-dr.tb[a]));};
+  const ord=rank(P),pos=new Int16Array(n);ord.forEach((c,k)=>pos[c]=k+1);
+  const inq=new Uint8Array(n);
+  const tour=(v,o)=>{const r=rank(v).slice(0,8),rp={};r.forEach((c,k)=>{rp[c]=k;inq[c]=1;});
+    const w=(a,b,u)=>{const x=rp[a]<rp[b]?[a,b]:[b,a],p=1/(1+Math.exp(-(0.7*(S[x[0]]-S[x[1]])+0.25)));return u<p?x[0]:x[1];};
+    const q=[w(r[0],r[7],dr.u[o]),w(r[1],r[6],dr.u[o+1]),w(r[2],r[5],dr.u[o+2]),w(r[3],r[4],dr.u[o+3])];
+    const s1=w(q[0],q[3],dr.u[o+4]),s2=w(q[1],q[2],dr.u[o+5]);return w(s1,s2,dr.u[o+6]);};
+  const ap=tour(A,0),cl=tour(C,7);let champ,vice;
+  if(ap===cl){champ=ap;vice=ord.find(c=>c!==champ);}
+  else{const x=pos[ap]<pos[cl]?[ap,cl]:[cl,ap],p=1/(1+Math.exp(-(0.7*(S[x[0]]-S[x[1]])+0.25)));champ=dr.u[14]<p?x[0]:x[1];vice=champ===ap?cl:ap;}
+  const lib=new Set([champ,vice]);for(const c of ord){if(lib.size>=4)break;lib.add(c);}
+  const intl=new Set(lib);let m=0;for(const c of ord){if(m>=4)break;if(!intl.has(c)){intl.add(c);m++;}}
+  const rel=new Set(ord.slice(n-R.descensos.tabela));
+  return {pos,ch:new Set([champ]),lib,intl,rel,ap,cl,inq};
+}
+const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):(R.formato==='col2027'||R.formato==='par2027'||R.formato==='per2027'||R.formato==='ven2027')?drawsCol(rnd,randn,n):R.formato==='tab'?drawsTab(rnd,randn,n):R.formato==='ecu2027'?drawsEcu(rnd,randn,n):drawsArg(rnd,randn,n);
+const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='par2027'?simParSeason(P,S,dr,R,H,G):R.formato==='per2027'?simPerSeason(P,S,dr,R,H,G):R.formato==='ven2027'?simVenSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):R.formato==='tab'?simTabSeason(P,S,dr,R,H,G):R.formato==='ecu2027'?simEcuSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
+const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):(R.formato==='col2027'||R.formato==='tab'||R.formato==='par2027'||R.formato==='ecu2027'||R.formato==='per2027'||R.formato==='ven2027')?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
 const regAcc=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0,ap:0,cl:0,pa:0});
 function regSoma(a,o,i,pts,RG){const p=o.pos[i];a.pts+=pts;a.pos+=p;if(p===1)a.t1++;if(p<=RG.vagas.lib)a.g4++;if(p<=RG.vagas.sul)a.g6++;if(i===o.r1||i===o.r2)a.z4++;if(i===o.ca)a.ap++;if(i===o.cc)a.cl++;if(o.ia[i])a.pa++;}
 const regMed=(a,N)=>({pts:a.pts/N,pos:a.pos/N,t1:a.t1/N,g4:a.g4/N,g6:a.g6/N,z4:a.z4/N,ap:a.ap/N,cl:a.cl/N,pa:a.pa/N});
@@ -2317,11 +2350,11 @@ function appInit(){
   fetch('fotos/idx.json').then(r=>r.json()).then(x=>{SPR=x;appRender();}).catch(()=>{});
   try{const u=window.claude&&window.claude.use;if(u)window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{});}catch(e){}
   $('#b-undo').onclick=desfaz;
-  $('#b-alv').onclick=alvosAbre;$('#b-apo').onclick=apLabAbre;$('#apo .scrim').onclick=apLabFecha;$('#alv .scrim').onclick=alvosFecha;$('#alv-print').onclick=()=>{document.body.classList.add('imp-alv');const f=()=>{document.body.classList.remove('imp-alv');removeEventListener('afterprint',f);};addEventListener('afterprint',f);print();};
+  $('#b-alv').onclick=alvosAbre;$('#b-apo').onclick=apLabAbre;$('#apo .scrim').onclick=apLabFecha;$('#alv .scrim').onclick=alvosFecha;$('#b-mel').onclick=melAbre;$('#mel .scrim').onclick=melFecha;$('#alv-print').onclick=()=>{document.body.classList.add('imp-alv');const f=()=>{document.body.classList.remove('imp-alv');removeEventListener('afterprint',f);};addEventListener('afterprint',f);print();};
   $('#b-reset').onclick=()=>{guarda();const F=MNT.F;mntInit(MNT.clube,MNT.form,true);MNT.F=F;mntSalvar();appRender();toast('Elenco original de volta.');};
   $('#b-img').onclick=()=>imagem();
   $('#drawer .scrim').onclick=fecha;$('#ana .scrim').onclick=anaFecha;
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(CPA.on)copFecha();else if(AP.on)apLabFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(AN.i!=null)anaFecha();else if(MEL.on)melFecha();else if(CPA.on)copFecha();else if(AP.on)apLabFecha();else if(AL.on)alvosFecha();else if(UI.dr)fecha();else saiSw();}});
   $('#b-sw').onclick=()=>{if(UI.sw)saiSw();else entraSw(null);};
   $('#sw-x').onclick=saiSw;
   appRender();
@@ -2392,7 +2425,7 @@ function appRender(){
   $('#b-undo').disabled=!UI.hist.length;$('#b-sw').classList.toggle('on',!!UI.sw);
   $('#pitch').innerHTML=`<div class="lines"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div>${ESC[MNT.clube]?`<img class="wm" src="${bigE(MNT.clube,999)}" alt="" onerror="this.onerror=null;this.src=ESC[MNT.clube]">`:''}`+MNT.SL.map(s=>slot(s,MNT.xi[s.k],false,0)).join('');
   $('#bench').innerHTML=MNT.bn.map((b,i)=>slot(null,b,true,i)).join('');
-  document.querySelectorAll('.slot').forEach(b=>b.onclick=()=>clicaSlot(b.dataset.s));
+  document.querySelectorAll('#pitch .slot,#bench .slot').forEach(b=>b.onclick=()=>clicaSlot(b.dataset.s));
   const sb=$('#swbar');sb.hidden=!UI.sw;if(UI.sw){const f=UI.sw.from&&getSl(UI.sw.from);sb.firstElementChild.textContent=f?'Trocando de lugar: toque em quem vai ficar no lugar de '+f.p.n+' (titular, reserva ou vaga vazia).':'Toque no primeiro jogador e depois no segundo para eles trocarem de lugar.';}
   placar(E);sugRender(E);abaixo(E);
   if(UI.dr)drawer();
@@ -3399,7 +3432,176 @@ function hoBloco(p){
    <p class="sub an-nt">O <b>score</b> (0 a 100) é o nosso, feito de estatísticas por 90 min contra a mesma posição e liga, sem a nota do Sofascore. O <b>índice</b> junta os três anos mais recentes com 450+ min: score + 15 × força da liga (saldo de gols por jogo) + 10 × nível do clube na tabela, com mais peso ao mais recente. Liga forte e clube forte valorizam; os pesos são escolha nossa. “O clube disputava” vem da própria tabela final (vagas e rebaixamento).${lfm!=null&&lfm<-0.4?' Este jogador passou a maior parte do tempo em ligas de nível baixo: o score vale menos quando o destino é mais forte.':''}</p></section>`;
 }
 
-Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL,apLabAbre,apLabFecha,AP,apProb,apFeat,APO:()=>APO,APJ:()=>APJ,CPA,copAbre,copFecha,copBloco,copSim,copCarrega};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
+// ===== Meu melhor time de 2026: o leitor escolhe 11 + 8 menções honrosas por país, continente e grandes ligas =====
+const MEL={on:false,esc:'Brasil',modo:'liga',pick:null,q:'',ord:'nota',todas:false,n:20};
+const MELK='mnt_mel2026_v1',MEL_NR=8;
+const MEL_ORD=[['nota','Nota',p=>p.ra],['g','Gols',p=>p.g||0],['as','Assistências',p=>p.as||0],['j','Jogos',p=>p.j||0]];
+const MEL_PAIS=[['Brasil','Brazil'],['Argentina','Argentina'],['Uruguai','Uruguay'],['Colômbia','Colombia'],['Chile','Chile'],['Paraguai','Paraguay'],['Equador','Ecuador'],['Peru','Peru'],['Venezuela','Venezuela'],['Bolívia','Bolivia']];
+const MEL_TOP5=[['Inglaterra','eng'],['Espanha','esp'],['Itália','ita'],['Alemanha','ger'],['França','fra']];
+const MEL_UEFA=new Set(['Albania','Andorra','Armenia','Austria','Azerbaijan','Belarus','Belgium','Bosnia & Herzegovina','Bulgaria','Croatia','Cyprus','Czechia','Denmark','England','Estonia','Faroe Islands','Finland','France','Georgia','Germany','Gibraltar','Greece','Hungary','Iceland','Ireland','Israel','Italy','Kazakhstan','Kosovo','Latvia','Liechtenstein','Lithuania','Luxembourg','Malta','Moldova','Montenegro','Netherlands','North Macedonia','Northern Ireland','Norway','Poland','Portugal','Romania','Russia','Scotland','Serbia','Slovakia','Slovenia','Spain','Sweden','Switzerland','Türkiye','Ukraine','Wales']);
+const melLigas=reg=>Object.keys(META.ligas).filter(k=>{const v=META.ligas[k];return v.reg===reg&&!v.seg&&!v.comp;});
+// devolve o filtro do recorte escolhido e se ele aceita a visão por nacionalidade
+function melRecorte(){
+  const e=MEL.esc,pais=MEL_PAIS.find(x=>x[0]===e),top=MEL_TOP5.find(x=>x[0]===e);
+  if(top)return {nac:false,f:p=>p.l===top[1],nome:'o campeonato da '+e.replace('Inglaterra','Inglaterra')};
+  if(e==='5 grandes ligas'){const s=new Set(MEL_TOP5.map(x=>x[1]));return {nac:false,f:p=>s.has(p.l)};}
+  if(e==='América do Sul'){const s=new Set(melLigas('America do Sul')),n=new Set(MEL_PAIS.map(x=>x[1]));return {nac:true,f:MEL.modo==='liga'?p=>s.has(p.l):p=>n.has(p.pa)};}
+  if(e==='Europa'){const s=new Set(melLigas('Europa'));return {nac:true,f:MEL.modo==='liga'?p=>s.has(p.l):p=>MEL_UEFA.has(p.pa)};}
+  const s=new Set(melLigas('America do Sul').filter(k=>nrmM(META.ligas[k].pais)===nrmM(e))),temLiga=s.size>0;
+  return {nac:true,semLiga:!temLiga,f:MEL.modo==='liga'&&temLiga?p=>s.has(p.l):p=>p.pa===pais[1]};
+}
+const nrmM=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+// ---- escolha do leitor, guardada no navegador (uma por recorte)
+let MELS=null;
+const melTudo=()=>{if(!MELS){try{MELS=JSON.parse(localStorage.getItem(MELK)||'{}')||{};}catch(e){MELS={};}}return MELS;};
+const melGrava=()=>{try{localStorage.setItem(MELK,JSON.stringify(MELS));}catch(e){}};
+const melNac=R=>R.nac&&(MEL.modo==='nac'||!!R.semLiga);
+function melTime(){
+  const R=melRecorte(),T=melTudo(),k=MEL.esc+'|'+(melNac(R)?'nac':'liga');
+  const t=T[k]||(T[k]={form:'4-3-3',xi:{},res:[]});
+  while(t.res.length<MEL_NR)t.res.push(0);
+  return {R,t,SL:mslots(t.form)};
+}
+const melP=i=>i?mntIdx().get(i)||null:null;
+// quem pode ser escolhido no recorte (450 minutos ou mais; fora "outras ligas")
+const melBase=f=>J.filter(p=>p.l!=='xx'&&p.ra!=null&&p.m>=450&&f(p));
+const melUsados=t=>new Set(Object.values(t.xi).concat(t.res).filter(Boolean));
+// completa só o que está vazio, pela nota ajustada (1.350+ minutos; desce o mínimo quando falta gente)
+function melSugere(t,SL,f){
+  const base=melBase(f).filter(p=>fam(p)).sort((a,b)=>b.ra-a.ra||b.m-a.m),usado=melUsados(t);
+  const melhor=cond=>{for(const min of [1350,900,450]){const p=base.find(q=>!usado.has(q.i)&&q.m>=min&&cond(q));if(p){usado.add(p.i);return p.i;}}return 0;};
+  const lado=s=>s.f!=='FB'&&s.f!=='W'?null:s.x<50?(s.f==='FB'?['DL']:['LW','ML']):(s.f==='FB'?['DR']:['RW','MR']);
+  SL.forEach(s=>{const L=lado(s);if(!t.xi[s.k])t.xi[s.k]=melhor(q=>L?L.includes(q.pd):fam(q)===s.f);});
+  SL.forEach(s=>{if(!t.xi[s.k])t.xi[s.k]=melhor(q=>fam(q)===s.f);});
+  ['GK','CB','FB','CM','AM','W','ST'].forEach((k,i)=>{if(!t.res[i])t.res[i]=melhor(q=>fam(q)===k);});
+  if(!t.res[7])t.res[7]=melhor(q=>fam(q)!=='GK');
+}
+// troca de formação: mantém os escolhidos por função; quem sobra vai para uma vaga vazia do banco
+function melForm(nf){
+  const {t,SL}=melTime();if(nf===t.form)return;
+  const prev=SL.map(s=>melP(t.xi[s.k])).filter(Boolean),xi={},usado=new Set();
+  const novo=mslots(nf);
+  [(p,s)=>fam(p)===s.f,(p,s)=>VIZ[s.f].includes(fam(p)),(p,s)=>s.f!=='GK'&&fam(p)!=='GK'].forEach(ok=>novo.forEach(s=>{if(xi[s.k])return;const p=prev.find(q=>!usado.has(q.i)&&ok(q,s));if(p){usado.add(p.i);xi[s.k]=p.i;}}));
+  prev.filter(p=>!usado.has(p.i)).forEach(p=>{const i=t.res.indexOf(0);if(i>=0)t.res[i]=p.i;});
+  t.form=nf;t.xi=xi;melGrava();
+}
+function melPoe(id){
+  const {t}=melTime(),k=MEL.pick;if(!k)return;
+  const get=v=>v[0]==='R'?t.res[+v.slice(1)]:t.xi[v];
+  const set=(v,x)=>{if(v[0]==='R')t.res[+v.slice(1)]=x;else t.xi[v]=x;};
+  const antigo=get(k)||0;
+  // quem já estava escalado em outra vaga troca de lugar com o que sai
+  if(id){Object.keys(t.xi).forEach(v=>{if(v!==k&&t.xi[v]===id)t.xi[v]=antigo;});t.res.forEach((x,i)=>{if('R'+i!==k&&x===id)t.res[i]=antigo;});}
+  set(k,id);melGrava();
+}
+const melOnde=p=>p.c==='Sem clube'?'sem clube':esc(p.c)+' · '+esc(lg(p.l)?lg(p.l).pais:'');
+const melNum=p=>`${p.j||0} ${p.j===1?'jogo':'jogos'} · ${p.g||0} ${p.g===1?'gol':'gols'} · ${p.as||0} assist.`;
+function melAbre(){MEL.on=true;MEL.pick=null;$('#mel').hidden=false;document.body.classList.add('lock');melRender();}
+function melFecha(){MEL.on=false;MEL.pick=null;$('#mel').hidden=true;if(!UI.dr&&AN.i==null&&!AL.on&&!AP.on&&!CPA.on)document.body.classList.remove('lock');}
+function melRender(){
+  const box=$('#mel-body');if(!box)return;
+  const {R,t,SL}=melTime(),nac_=melNac(R);
+  const ch=(a,v,l,on,dis)=>`<button type="button" class="chip${on?' on':''}" data-mel${a}="${esc(v)}" aria-pressed="${on}"${dis?' disabled style="opacity:.45"':''}>${l}</button>`;
+  const cab=(tit,sub)=>`<header class="dh"><div class="who"><div><span class="lbl">Sua opinião sobre 2026</span><h2 id="mel-t">${tit}</h2><span class="sub">${sub}</span></div></div><button type="button" class="x" id="mel-x" aria-label="Fechar">✕</button></header>`;
+  const y=$('#mel .sheet').scrollTop;
+  if(MEL.pick)box.innerHTML=cab(melVaga(t,SL).titulo,esc(MEL.esc)+' · toque em quem você escolhe')+melEscolha(R,t,SL,ch);
+  else{
+    const tit=SL.map(s=>melP(t.xi[s.k])),n=tit.filter(Boolean).length,nr=t.res.filter(i=>melP(i)).length;
+    const campo=SL.map((s,i)=>{const p=tit[i];return `<button type="button" class="slot${p?'':' vz'}" data-melv="${s.k}" style="left:${s.x}%;top:${s.y}%" aria-label="${p?esc(p.n)+', trocar':'Escolher '+s.r}">${av(p,48)}<b>${p?esc(sobren(p)):'Escolher'}</b><small>${esc(s.r)}</small></button>`;}).join('');
+    const res=t.res.map((id,i)=>{const p=melP(id);return `<li><button type="button" class="mel-li" data-melv="R${i}">${av(p,40)}<span class="mel-tx"><b>${p?esc(p.n):'Escolher menção honrosa'}</b><span class="sub">${p?crest(p.c,14)+' '+melOnde(p)+' · '+melNum(p):'vaga '+(i+1)+' de '+MEL_NR}</span></span></button></li>`;}).join('');
+    box.innerHTML=cab('Meu melhor time de 2026 · '+esc(MEL.esc),'Monte os seus 11 e até 8 menções honrosas. A escolha fica salva neste aparelho.')+
+    `<div class="an-wrap">
+     <section class="an-sec">
+      <span class="lbl">País da América do Sul</span><div class="chrow wrap">${MEL_PAIS.map(x=>ch('esc',x[0],x[0],MEL.esc===x[0])).join('')}</div>
+      <span class="lbl">Continentes e grandes ligas</span><div class="chrow wrap">${['América do Sul','Europa','5 grandes ligas'].concat(MEL_TOP5.map(x=>x[0])).map(v=>ch('esc',v,v,MEL.esc===v)).join('')}</div>
+      ${R.nac?`<span class="lbl">Quem pode entrar</span><div class="chrow wrap">${ch('modo','liga','Quem joga lá',!nac_,R.semLiga)}${ch('modo','nac','Quem nasceu lá (seleção)',nac_)}</div>`:'<p class="sub" style="margin:4px 0">Pode entrar quem joga na liga, de qualquer nacionalidade.</p>'}
+      <span class="lbl">Formação</span><div class="chrow wrap">${Object.keys(FORM).map(v=>ch('form',v,v,t.form===v)).join('')}</div>
+      ${R.semLiga?`<p class="sub" style="margin:6px 0 0">A liga de ${esc(MEL.esc)} não está na base: aqui dá para montar a seleção com quem joga fora do país, e são poucos nomes.</p>`:''}
+     </section>
+     <div class="mel-bar"><span><b>${n}</b>/11 titulares · <b>${nr}</b>/${MEL_NR} menções</span><button type="button" class="chip" data-melsug="1">Completar pelas notas</button><button type="button" class="chip" data-mellimpa="1">Limpar</button><button type="button" class="chip on" data-melimg="1"${n?'':' disabled style="opacity:.45"'}>Gerar imagem</button></div>
+     <div class="mel-gr">
+      <section><div class="pitch"><div class="lines"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div>${campo}</div></section>
+      <section class="an-sec"><h3>Menções honrosas</h3><ul class="mel-ul">${res}</ul></section>
+     </div>
+     <p class="sub">"2026" vale para o ano civil nas ligas sul-americanas e para a temporada 2025/26 na Europa. O clube mostrado é o atual, e os números são do Sofascore.</p>
+    </div>`;
+  }
+  $('#mel .sheet').scrollTop=MEL.pick?0:y;
+  box.onclick=ev=>{const b=ev.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+    if(b.id==='mel-x'){melFecha();return;}
+    if(d.melesc){MEL.esc=d.melesc;}
+    else if(d.melmodo){MEL.modo=d.melmodo;}
+    else if(d.melform){melForm(d.melform);}
+    else if(d.melv){MEL.y=$('#mel .sheet').scrollTop;MEL.pick=d.melv;MEL.q='';MEL.n=20;MEL.todas=d.melv[0]==='R';melRender();return;}
+    else if(d.melsug){const a=melTime();melSugere(a.t,a.SL,a.R.f);melGrava();}
+    else if(d.mellimpa){const a=melTime();a.t.xi={};a.t.res=[];melGrava();}
+    else if(d.melimg){melImagem();return;}
+    else if(d.melord){MEL.ord=d.melord;MEL.n=20;melLista();return;}
+    else if(d.meltodas){MEL.todas=d.meltodas==='1';MEL.n=20;melRender();return;}
+    else if(d.melmais){MEL.n+=20;melLista();return;}
+    else if(d.melid!=null||d.melvolta){if(d.melid!=null)melPoe(+d.melid);MEL.pick=null;melRender();$('#mel .sheet').scrollTop=MEL.y||0;return;}
+    else return;
+    melRender();};
+  const q=$('#mel-q');if(q)q.oninput=()=>{MEL.q=q.value;MEL.n=20;melLista();};
+  if(MEL.pick)melLista();
+}
+function melVaga(t,SL){
+  const k=MEL.pick,s=k[0]==='R'?null:SL.find(x=>x.k===k),id=s?t.xi[k]:t.res[+k.slice(1)];
+  return {s,cur:melP(id),titulo:s?'Escolher '+esc(s.r):'Menção honrosa '+(+k.slice(1)+1)};
+}
+function melEscolha(R,t,SL,ch){
+  const {s,cur}=melVaga(t,SL);
+  return `<div class="an-wrap">
+    <div class="mel-bar"><button type="button" class="chip" data-melvolta="1">← Voltar ao time</button>${cur?`<button type="button" class="chip" data-melid="0">Tirar ${esc(sobren(cur))}</button>`:''}</div>
+    <section class="an-sec">
+     <input id="mel-q" type="search" class="mel-q" placeholder="Buscar por nome ou clube" value="${esc(MEL.q)}" aria-label="Buscar jogador">
+     ${s?`<div class="chrow wrap">${ch('todas','0','Só da posição',!MEL.todas)}${ch('todas','1','Todas as posições',MEL.todas)}</div>`:''}
+     <span class="lbl">Ordenar por</span><div class="chrow wrap" id="mel-ord"></div>
+     <ul class="mel-ul" id="mel-lista"></ul>
+    </section></div>`;
+}
+// só a lista é redesenhada na busca, para o campo de texto não perder o foco
+function melLista(){
+  const {R,t,SL}=melTime(),{s}=melVaga(t,SL),q=nrmM(MEL.q.trim()),usado=melUsados(t);
+  const val=MEL_ORD.find(o=>o[0]===MEL.ord)[2];
+  const L=melBase(R.f).filter(p=>(MEL.todas||!s||fam(p)===s.f)&&(!q||nrmM(p.n+' '+p.c).includes(q))).sort((a,b)=>val(b)-val(a)||b.ra-a.ra);
+  $('#mel-ord').innerHTML=MEL_ORD.map(o=>`<button type="button" class="chip${MEL.ord===o[0]?' on':''}" data-melord="${o[0]}">${o[1]}</button>`).join('');
+  $('#mel-lista').innerHTML=L.slice(0,MEL.n).map(p=>`<li><button type="button" class="mel-li" data-melid="${p.i}">${av(p,40)}<span class="mel-tx"><b>${esc(p.n)}${usado.has(p.i)?' <span class="tg g">no seu time</span>':''}</b><span class="sub">${crest(p.c,14)} ${melOnde(p)} · ${p.a.toFixed(0)} anos · ${esc(pdn(p))}</span><span class="sub">${melNum(p)}</span></span><span class="mel-n"><b>${fmt2(p.ra)}</b><small>nota</small></span></button></li>`).join('')
+    +(L.length>MEL.n?`<li><button type="button" class="chip" data-melmais="1">Mostrar mais (${L.length-MEL.n})</button></li>`:'')||'<li class="empty">Ninguém encontrado.</li>';
+}
+// ---- imagem para postar (1080x1350): campo com os 11 e a lista das menções
+async function melImagem(){
+  const {t,SL}=melTime();let ov=$('#ov');if(ov)ov.remove();
+  ov=document.createElement('div');ov.id='ov';ov.className='ov';
+  ov.innerHTML='<div class="ovb"><button type="button" class="go" id="ov-b">Baixar imagem</button><button type="button" class="ghost" id="ov-x">Fechar</button><span id="ov-s" class="sub">Montando…</span></div><canvas id="ov-c"></canvas>';
+  document.body.appendChild(ov);$('#ov-x').onclick=()=>ov.remove();
+  const cv=$('#ov-c'),W=1080,H=1350,ctx=cv.getContext('2d');cv.width=W;cv.height=H;
+  const FN='Inter,Segoe UI,Roboto,Arial,sans-serif',FD='"Barlow Condensed",Inter,Arial,sans-serif',AC='#ffd400';
+  const T=(x_,x,y,sz,cor,w='400',al='left',fn=FN,max)=>{ctx.font=`${w} ${sz}px ${fn}`;ctx.fillStyle=cor;ctx.textAlign=al;ctx.fillText(String(x_),x,y,max);};
+  try{
+    ctx.fillStyle='#0d3b22';ctx.fillRect(0,0,W,H);
+    T('MEU MELHOR TIME DE 2026',60,92,62,'#fff','700','left',FD,960);T(MEL.esc.toUpperCase()+(melNac(melRecorte())?' · SELEÇÃO':'')+' · '+t.form,60,132,32,AC,'700','left',FD);
+    const px=60,py=158,pw=W-120,ph=850;
+    for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#1c7a45':'#208a4e';ctx.fillRect(px,py+i*ph/10,pw,ph/10);}
+    ctx.strokeStyle='#ffffff88';ctx.lineWidth=3;ctx.strokeRect(px,py,pw,ph);ctx.beginPath();ctx.moveTo(px,py+ph/2);ctx.lineTo(px+pw,py+ph/2);ctx.stroke();ctx.beginPath();ctx.arc(px+pw/2,py+ph/2,90,0,7);ctx.stroke();
+    ctx.strokeRect(px+pw*.22,py,pw*.56,ph*.14);ctx.strokeRect(px+pw*.22,py+ph*.86,pw*.56,ph*.14);
+    for(const s of SL){const p=melP(t.xi[s.k]),x=px+pw*s.x/100,y=py+ph*s.y/100,r=46;
+      ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.fillStyle='#ffffffdd';ctx.fill();
+      ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='#0f5130';ctx.fillRect(x-r,y-r,2*r,2*r);
+      const e=p&&SPR&&SPR[p.i],im=e?await folha(e[0]):null;
+      if(im)ctx.drawImage(im,(e[1]%SPN)*80,Math.floor(e[1]/SPN)*80,80,80,x-r,y-r,2*r,2*r);else if(p)T(String(p.n).split(/\s+/).map(z=>z[0]).slice(0,2).join(''),x,y+12,32,'#d6f5e3','700','center');
+      ctx.restore();
+      if(p){const nm=sobren(p);ctx.font=`700 30px ${FD}`;const w=Math.min(ctx.measureText(nm).width+18,200);ctx.fillStyle='#082515cc';ctx.fillRect(x-w/2,y+r+8,w,36);T(nm,x,y+r+36,30,'#fff','700','center',FD,w-10);}}
+    const res=t.res.map(melP).filter(Boolean);
+    if(res.length){T('MENÇÕES HONROSAS',60,1056,32,AC,'700','left',FD);
+      res.forEach((p,i)=>{const x=60+(i%2)*490,y=1096+Math.floor(i/2)*46;T(p.n,x,y,26,'#fff','700','left',FN,270);T(p.c,x+285,y,21,'#9fd9b6','500','left',FN,185);});}
+    T('@1921riuler',W/2,1296,24,'#d8efe1','700','center');T('Escolha de quem montou o time · dados Sofascore',W/2,1326,19,'#8fc4a4','500','center');
+    $('#ov-s').textContent='';
+  }catch(e){$('#ov-s').textContent='Erro ao montar: '+e.message;}
+  $('#ov-b').onclick=()=>cv.toBlob(async bl=>{if(!bl)return;const nome='meu_time_2026_'+nrmM(MEL.esc).replace(/[^\w]+/g,'_')+'.png';try{if(DL)await DL.save({filename:nome,data:bl});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nome;document.body.appendChild(a);a.click();a.remove();}$('#ov-s').textContent='Imagem salva.';}catch(e){$('#ov-s').textContent='Não salvou.';}},'image/png');
+}
+
+Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL,apLabAbre,apLabFecha,AP,apProb,apFeat,APO:()=>APO,APJ:()=>APJ,MEL,melAbre,melTime,melRecorte,CPA,copAbre,copFecha,copBloco,copSim,copCarrega};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
   // o que só enfeita ou aparece ao abrir uma ficha chega depois: a página já está usável
   const refrescar=()=>{appRender();};
   Promise.all(Array.from({length:12},(_,i)=>fetch('escudos/e'+i+'.json?v=2').then(r=>r.json()).catch(()=>({})))).then(L=>{ESC=Object.assign({},...L);refrescar();}).catch(()=>{});
