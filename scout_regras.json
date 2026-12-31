@@ -171,5 +171,242 @@
    "https://www.airedesantafe.com.ar/deportes/liga-profesional-2027-como-sera-el-nuevo-formato-del-torneo-n680989",
    "https://en.wikipedia.org/wiki/2026_AFA_Liga_Profesional_de_F%C3%BAtbol"
   ]
+ },
+ "uru": {
+  "formato": "uru2027",
+  "nome": "Campeonato Uruguayo 2027",
+  "jogos": 37,
+  "fora": [
+   "Cerro Largo",
+   "Danubio",
+   "Progreso"
+  ],
+  "promovidos": [
+   "Plaza Colonia",
+   "Rentistas",
+   "Colón"
+  ],
+  "grupos": [
+   [
+    "Club Atlético Peñarol",
+    "Deportivo Maldonado",
+    "Liverpool UY",
+    "Albion FC",
+    "Central Español",
+    "Juventud de Las Piedras",
+    "Boston River",
+    "Colón"
+   ],
+   [
+    "Montevideo City Torque",
+    "Racing de Montevideo",
+    "Nacional",
+    "Montevideo Wanderers",
+    "Defensor Sporting",
+    "CA Cerro",
+    "Plaza Colonia",
+    "Rentistas"
+   ]
+  ],
+  "descensos": {
+   "tabela": 3
+  },
+  "hist": {
+   "Club Atlético Peñarol": [
+    69,
+    37
+   ],
+   "Montevideo City Torque": [
+    65,
+    37
+   ],
+   "Racing de Montevideo": [
+    64,
+    37
+   ],
+   "Deportivo Maldonado": [
+    63,
+    37
+   ],
+   "Liverpool UY": [
+    62,
+    37
+   ],
+   "Nacional": [
+    62,
+    37
+   ],
+   "Montevideo Wanderers": [
+    57,
+    37
+   ],
+   "Albion FC": [
+    49,
+    37
+   ],
+   "Central Español": [
+    44,
+    37
+   ],
+   "Defensor Sporting": [
+    43,
+    37
+   ],
+   "CA Cerro": [
+    42,
+    37
+   ],
+   "Juventud de Las Piedras": [
+    41,
+    37
+   ],
+   "Boston River": [
+    40,
+    37
+   ]
+  },
+  "rotulos": [
+   "Campeão uruguaio",
+   "Libertadores (vagas 1 a 3)",
+   "Libertadores ou Sul-Americana",
+   "Descenso (promedios)"
+  ],
+  "extras": [
+   [
+    "Campeão do Apertura",
+    "ap"
+   ],
+   [
+    "Campeão do Clausura",
+    "cl"
+   ],
+   [
+    "Campeão do Torneo Inicial",
+    "pa"
+   ]
+  ],
+  "nota": "Regulamento 2027 (Intermedio acabou): Torneo Inicial em 2 séries de 8 (7 jogos, sorteadas pela tabela anual de 2026), Apertura e Clausura de 15 jogos; a tabela anual soma os três. Campeão: semifinal Apertura x Clausura e final contra o líder da anual. Descenso pelos promedios (pontos de 2026 + 2027; promovidos só 2027). Hipóteses do modelo: 3 descensos (o regulamento não diz quantos), semifinal e final em jogo único, Libertadores 4 (Copa AUF) fora da conta, as 4 vagas da Sul-Americana preenchidas por campeões de Apertura/Clausura/Inicial e depois pela tabela anual.",
+  "fontes": [
+   "https://ladiaria.com.uy/deporte/articulo/2026/11/se-resolvio-como-se-jugara-la-temporada-2027-no-habra-mas-intermedio/",
+   "https://laoraldeportiva.com.uy/2026/12/16/asi-se-juega-la-temporada-2027/",
+   "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2027",
+   "https://es.wikipedia.org/wiki/Campeonato_Uruguayo_de_Primera_Divisi%C3%B3n_2026"
+  ]
+ },
+ "col": {
+  "formato": "col2027",
+  "nome": "Liga BetPlay 2027 (I e II)",
+  "jogos": 40,
+  "fora": [
+   "Boyacá Chicó FC",
+   "Jaguares de Córdoba"
+  ],
+  "promovidos": [
+   "Deportes Quindío",
+   "Real Cartagena"
+  ],
+  "descensos": {
+   "tabela": 2
+  },
+  "hist": {
+   "Atlético Nacional": [
+    152,
+    76
+   ],
+   "Deportes Tolima": [
+    132,
+    76
+   ],
+   "América de Cali": [
+    137,
+    76
+   ],
+   "Independiente Santa Fe": [
+    127,
+    76
+   ],
+   "Atlético Bucaramanga": [
+    124,
+    76
+   ],
+   "Junior Barranquilla": [
+    129,
+    76
+   ],
+   "Independiente Medellín": [
+    130,
+    76
+   ],
+   "Millonarios": [
+    120,
+    76
+   ],
+   "Once Caldas": [
+    121,
+    76
+   ],
+   "Deportivo Pasto": [
+    97,
+    76
+   ],
+   "Deportivo Cali": [
+    107,
+    76
+   ],
+   "Rionegro Águilas Doradas": [
+    99,
+    76
+   ],
+   "Fortaleza FC": [
+    89,
+    76
+   ],
+   "Llaneros FC": [
+    91,
+    76
+   ],
+   "Deportivo Pereira": [
+    73,
+    76
+   ],
+   "Internacional de Bogotá": [
+    75,
+    76
+   ],
+   "Alianza Valledupar FC": [
+    93,
+    76
+   ],
+   "Cúcuta Deportivo": [
+    43,
+    38
+   ]
+  },
+  "rotulos": [
+   "Campeão em algum semestre (Liga I ou II)",
+   "Libertadores (4 vagas)",
+   "Libertadores ou Sul-Americana",
+   "Descenso (promedios)"
+  ],
+  "extras": [
+   [
+    "Campeão da Liga I",
+    "ap"
+   ],
+   [
+    "Campeão da Liga II",
+    "cl"
+   ],
+   [
+    "Quadrangulares (top 8) em algum semestre",
+    "pa"
+   ]
+  ],
+  "nota": "Formato 2027 aprovado pela Dimayor em 11/12/2026: dois torneios por ano, 20 fechas todos contra todos (volta a fecha de clássicos), os 8 melhores em 2 quadrangulares de 4 e final entre os vencedores. Hipóteses do modelo: 2 descensos e janela de promedios 2025-2027 (as fontes não dizem), quadrangulares 1-4-5-8 e 2-3-6-7 com ida e volta, final decidida por sorteio ponderado pela força, reclassificação = fase regular + pontos dos quadrangulares, Libertadores = 2 campeões + melhores da reclassificação até 4 vagas, Sul-Americana = 3 seguintes (a vaga da Copa BetPlay fica fora da conta). Promovidos e o Cúcuta contam só os anos disputados na elite.",
+  "fontes": [
+   "https://www.lafm.com.co/deportes/asamblea-dimayor-cambios-aprobados-liga-betplay-2027-419972",
+   "https://primertiempo.co/futbol/dimayor-sacude-la-liga-2027-vuelven-los-clasicos-siguen-los-cuadrangulares-y-los-derechos-de-tv-no-tienen-desenlace/",
+   "https://en.wikipedia.org/wiki/2026_Liga_DIMAYOR"
+  ]
  }
 }

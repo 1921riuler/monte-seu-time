@@ -652,8 +652,8 @@ function simCustom(clube,dS,dSa){
     const H=R.map(r=>(RGc.hist[r.c]||[0,0])[0]).concat(Array(nP).fill(0)),G=R.map(r=>(RGc.hist[r.c]||[0,0])[1]).concat(Array(nP).fill(0));
     for(let s=0;s<NC;s++){
       const be=tri(),pb=R.map(r=>J_*r.ppgBase+randn()*PTS.sd_ppg*J_);for(let k=0;k<nP;k++)pb.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
-      const dr=drawsArg(rnd,randn,tot);
-      for(const [k,d] of [['b',0],['r',J_*be*dS],['a',J_*be*dSa]]){const P=pb.slice();P[i]+=d;regSoma(accR[k],simArgSeason(P,P.map(v=>v/J_),dr,RGc,H,G),i,P[i],RGc);}
+      const dr=regDraws(RGc,rnd,randn,tot);RGc._nm=R.map(r=>r.c).concat(RGc.promovidos);
+      for(const [k,d] of [['b',0],['r',J_*be*dS],['a',J_*be*dSa]]){const P=pb.slice();P[i]+=d;regSomaX(RGc,accR[k],regSim(RGc,P,P.map(v=>v/J_),dr,H,G),i,P[i]);}
     }
     return {b:regMed(accR.b,NC),r:regMed(accR.r,NC),a:regMed(accR.a,NC)};
   }
@@ -1707,6 +1707,57 @@ function simArgSeason(P,S,dr,R,H,G){
   const ia=new Uint8Array(n);for(let s=0;s<NA;s++)ia[rA[s]]=1;
   return {pos,ca,cc,ia,r1,r2};
 }
+// ===== Uruguai 2027: Torneo Inicial (2 séries de 8, 7 jogos) + Apertura (15) + Clausura (15); tabela anual = soma dos três; campeão = semifinal Apertura x Clausura e final contra o líder da anual;
+//      Libertadores 1-3 pela tabela e 4 vagas na Sul-Americana; 3 descensos pela tabela de promedios (pontos de 2026 + 2027)
+function drawsUru(rnd,randn,n){const e=new Float64Array(n),e2=new Float64Array(n),tb=new Float64Array(n),u=new Float64Array(8);for(let i=0;i<n;i++){e[i]=randn();e2[i]=randn();tb[i]=rnd();}for(let k=0;k<8;k++)u[k]=rnd();return {e,e2,tb,u};}
+function simUruSeason(P,S,dr,R,H,G){
+  const n=P.length,nm=R._nm,J=R.jogos,A=new Float64Array(n),I=new Float64Array(n),C=new Float64Array(n);
+  for(let i=0;i<n;i++){A[i]=P[i]*15/J+2.8*dr.e[i];I[i]=P[i]*7/J+2.0*dr.e2[i];C[i]=P[i]-A[i]-I[i];}
+  const venc=(a,b,u)=>(1/(1+Math.exp(-0.6*(S[a]-S[b])))>u)?a:b;
+  const arg=(v,idx)=>{let b=idx[0];for(const i of idx)if(v[i]>v[b]||(v[i]===v[b]&&dr.tb[i]>dr.tb[b]))b=i;return b;};
+  const todos=[...Array(n).keys()],ix=Object.fromEntries(nm.map((c,i)=>[c,i]));
+  const gA=R.grupos[0].map(c=>ix[c]).filter(v=>v!=null),gB=R.grupos[1].map(c=>ix[c]).filter(v=>v!=null);
+  const ini=venc(arg(I,gA),arg(I,gB),dr.u[0]),ap=arg(A,todos),cl=arg(C,todos);
+  const ord=todos.slice().sort((a,b)=>(P[b]-P[a])||(dr.tb[b]-dr.tb[a])),pos=new Int16Array(n);ord.forEach((c,k)=>pos[c]=k+1);
+  const Y=ord[0];let champ,vice;
+  if(ap===cl){champ=ap;vice=ord.find(c=>c!==champ);}
+  else{const W=venc(ap,cl,dr.u[1]);if(W===Y){champ=W;vice=ord.find(c=>c!==champ);}else{champ=venc(W,Y,dr.u[2]);vice=champ===W?Y:W;}}
+  const lib=new Set([champ,vice]);const u3=ord.find(c=>!lib.has(c));lib.add(u3);
+  const intl=new Set(lib),sud=[];
+  const add=c=>{if(!intl.has(c)&&sud.length<4){intl.add(c);sud.push(c);}};
+  add(ap);add(cl);add(ini);for(const c of ord)add(c);
+  const prom=todos.map(i=>(H[i]+P[i])/(G[i]+J)+dr.tb[i]*1e-6),rel=new Set(todos.slice().sort((a,b)=>prom[a]-prom[b]).slice(0,R.descensos.tabela));
+  return {pos,champ,lib,intl,rel,ap,cl,ini};
+}
+function regSomaU(a,o,i,pts){a.pts+=pts;a.pos+=o.pos[i];if(o.champ===i)a.t1++;if(o.lib.has(i))a.g4++;if(o.intl.has(i))a.g6++;if(o.rel.has(i))a.z4++;if(o.ap===i)a.ap++;if(o.cl===i)a.cl++;if(o.ini===i)a.pa++;}
+// ===== Colômbia 2027: dois torneios por ano (Liga I e II), cada um com 20 fechas, os 8 primeiros em 2 quadrangulares de 4 (ida e volta) e final entre os vencedores;
+//      reclassificação anual = fase regular + pontos dos quadrangulares; Libertadores: 2 campeões + melhores da reclassificação até 4; Sul-Americana: 3 seguintes; 2 descensos por promedios
+function drawsCol(rnd,randn,n){const e=new Float64Array(n),tb=new Float64Array(n),u=new Float64Array(50);for(let i=0;i<n;i++){e[i]=randn();tb[i]=rnd();}for(let k=0;k<50;k++)u[k]=rnd();return {e,tb,u};}
+function simColSeason(P,S,dr,R,H,G){
+  const n=P.length,J=R.jogos,A=new Float64Array(n),C=new Float64Array(n),Q=new Float64Array(n),inq=new Uint8Array(n);
+  for(let i=0;i<n;i++){A[i]=P[i]/2+3.2*dr.e[i];C[i]=P[i]-A[i];}
+  const rank=v=>{const ix=[];for(let i=0;i<n;i++)ix.push(i);return ix.sort((a,b)=>(v[b]-v[a])||(dr.tb[b]-dr.tb[a]));};
+  const grupo=(g,o)=>{const pt={};g.forEach(c=>pt[c]=0);let k=0;
+    for(const a of g)for(const b of g){if(a===b)continue;const p=1/(1+Math.exp(-(0.6*(S[a]-S[b])+0.3))),u=dr.u[o+k++];
+      if(u<p*0.73)pt[a]+=3;else if(u<p*0.73+0.27){pt[a]++;pt[b]++;}else pt[b]+=3;}
+    g.forEach(c=>Q[c]+=pt[c]);
+    return g.slice().sort((a,b)=>(pt[b]-pt[a])||(dr.tb[b]-dr.tb[a]))[0];};
+  const semestre=(v,s)=>{const r=rank(v).slice(0,8);r.forEach(c=>inq[c]=1);
+    const w1=grupo([r[0],r[3],r[4],r[7]],s*24),w2=grupo([r[1],r[2],r[5],r[6]],s*24+12);
+    return (1/(1+Math.exp(-0.7*(S[w1]-S[w2])))>dr.u[48+s])?w1:w2;};
+  const ap=semestre(A,0),cl=semestre(C,1);
+  const T=new Float64Array(n);for(let i=0;i<n;i++)T[i]=P[i]+Q[i];
+  const ord=rank(T),pos=new Int16Array(n);ord.forEach((c,k)=>pos[c]=k+1);
+  const lib=new Set([ap,cl]);for(const c of ord){if(lib.size>=4)break;lib.add(c);}
+  const intl=new Set(lib);let k=0;for(const c of ord){if(k>=3)break;if(!intl.has(c)){intl.add(c);k++;}}
+  const prom=[];for(let i=0;i<n;i++)prom.push((H[i]+P[i])/(G[i]+J)+dr.tb[i]*1e-6);
+  const rel=new Set(prom.map((v,i)=>i).sort((a,b)=>prom[a]-prom[b]).slice(0,R.descensos.tabela));
+  return {pos,ch:new Set([ap,cl]),lib,intl,rel,ap,cl,inq};
+}
+function regSomaC(a,o,i,pts){a.pts+=pts;a.pos+=o.pos[i];if(o.ch.has(i))a.t1++;if(o.lib.has(i))a.g4++;if(o.intl.has(i))a.g6++;if(o.rel.has(i))a.z4++;if(o.ap===i)a.ap++;if(o.cl===i)a.cl++;if(o.inq[i])a.pa++;}
+const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):R.formato==='col2027'?drawsCol(rnd,randn,n):drawsArg(rnd,randn,n);
+const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
+const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):R.formato==='col2027'?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
 const regAcc=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0,ap:0,cl:0,pa:0});
 function regSoma(a,o,i,pts,RG){const p=o.pos[i];a.pts+=pts;a.pos+=p;if(p===1)a.t1++;if(p<=RG.vagas.lib)a.g4++;if(p<=RG.vagas.sul)a.g6++;if(i===o.r1||i===o.r2)a.z4++;if(i===o.ca)a.ap++;if(i===o.cc)a.cl++;if(o.ia[i])a.pa++;}
 const regMed=(a,N)=>({pts:a.pts/N,pos:a.pos/N,t1:a.t1/N,g4:a.g4/N,g6:a.g6/N,z4:a.z4/N,ap:a.ap/N,cl:a.cl/N,pa:a.pa/N});
@@ -1728,8 +1779,8 @@ function simGlobal(){
     const H=T.map(t=>(RGx.hist[t.c]||[0,0])[0]).concat(Array(nProm).fill(0)),G=T.map(t=>(RGx.hist[t.c]||[0,0])[1]).concat(Array(nProm).fill(0));
     for(let s=0;s<NN;s++){
       const pb=T.map(t=>J_*t.ppg+randn()*PTS.sd_ppg*J_);for(let k=0;k<nProm;k++)pb.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
-      const o=simArgSeason(pb,pb.map(v=>v/J_),drawsArg(rnd,randn,tot),RGx,H,G);
-      for(let i=0;i<nT;i++)regSoma(acc[i],o,i,pb[i],RGx);
+      RGx._nm=T.map(t=>t.c).concat(RGx.promovidos);const o=regSim(RGx,pb,pb.map(v=>v/J_),regDraws(RGx,rnd,randn,tot),H,G);
+      for(let i=0;i<nT;i++)regSomaX(RGx,acc[i],o,i,pb[i]);
     }
     const res=T.map((t,i)=>{const q=regMed(acc[i],NN);return {c:t.c,S:t.S,ppgBase:t.ppg,dS:t.dS,pc:t.pc,risco:t.risco,b:q,r:q,a:q};});
     SIMC={key,res};return res;
