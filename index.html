@@ -2839,6 +2839,7 @@ function anaRender(){
    <section class="an-sec"><h3>O elenco do ${esc(clube)} na função (${esc(FAMN[f]||'')})</h3>${D.L.length?`<div class="twrap"><table class="an-tb"><thead><tr><th>Jogador</th><th>Perfil</th><th>Idade</th><th>Min</th><th>Nota aj.</th><th>Índice</th><th title="Nota ajustada dele menos a do jogador da linha">Dele −</th><th title="Métricas em que ele está 8+ pontos acima / abaixo">Acima / abaixo</th><th title="Semelhança de estilo de jogo">Estilo</th><th></th></tr></thead><tbody>${tab}</tbody></table></div><p class="sub">“Dele −” mostra a nota ajustada dele menos a de cada jogador. “Estilo” é a semelhança de jogo: perto de 100% é o mesmo tipo de jogador.</p>`:'<p class="empty">Nenhum jogador do elenco nessa posição.</p>'}</section>
    ${ent?apBloco(p,MNT.liga,clube):''}
    ${ooBloco(p)}
+   ${hoBloco(p)}
    <section class="an-sec"><h3>Efeito no time</h3>${efHtml}</section>
    <details class="an-sec"><summary>Mercado, contrato e contexto do clube</summary>${mer}</details>
    ${det?`<details class="an-sec an-det"><summary>Forma, disponibilidade, bola parada e adaptação</summary>${det}</details>`:''}
@@ -3266,6 +3267,30 @@ function ooBloco(p){
    <div class="twrap"><table class="an-tb"><thead><tr><th></th><th>Com ele (${d.j_on})</th><th>Sem ele (${d.j_off})</th><th>Diferença</th></tr></thead><tbody>${lin}</tbody></table></div>
    <p class="sub" style="margin:6px 0 0"><b>Ajustado pelos colegas</b> (o que sobra depois de separar o jogador de quem joga junto): ${sg(rx,2)} de saldo de xG por jogo inteiro em campo${Math.abs(rx)<0.05?', praticamente nulo':''}. Em ${OO.jogos} jogos o sinal é fraco: serve para ordenar, não para provar que o jogador fez a diferença.</p>
    <p class="sub an-nt">Com ele = jogou 30+ min. Sem ele = jogos do clube entre a primeira e a última partida dele no clube em que ficou fora. Resultado de jogo depende de adversário, mando, técnico e colegas; sem controle completo disso, trate como pista.</p></section>`;
+}
+
+// ===== Trajetória do jogador: temporada a temporada, com o contexto do clube (scout_historico.json, historico_jogador.py) =====
+let HO=null,HOP=null;
+function hoCarrega(){if(HOP)return HOP;HOP=fetch('scout_historico.json').then(r=>r.json()).then(x=>{HO=x;if(AN&&AN.i!=null&&typeof anaRender==='function')try{anaRender();}catch(e){}}).catch(()=>{HOP=null;});return HOP;}
+const HO_Z={C:'Campeão',T:'Vaga grande (Champions / Libertadores)',V:'Vaga continental menor',M:'Meio de tabela',R:'Luta contra o rebaixamento',A:'Acesso',O:'Fase final / playoff'};
+const HO_C={C:'up',T:'up',V:'',M:'',R:'down',A:'up',O:''};
+function hoBloco(p){
+  if(!HO){hoCarrega();return `<section class="an-sec"><h3>Trajetória por temporada</h3><p class="sub">Carregando o histórico…</p></section>`;}
+  const d=HO.jog[p.i];if(!d||!d.r.length)return '';
+  const ord=d.r.slice().sort((a,b)=>a[0]<b[0]?-1:1);
+  const f=v=>v==null?'—':String(v).replace('.',',');
+  const lin=ord.map(r=>{const [per,ano,lg,clube,pos,n,ppg,z,m,ti,sp,lf,nv]=r;
+    return `<tr><td><b>${esc(ano||per)}</b></td><td>${esc(clube)}<div class="sub">${esc(typeof lgNome==='function'?lgNome(lg):lg)}</div></td>
+     <td class="num">${pos!=null?pos+'º de '+n:'—'}${ppg!=null?`<div class="sub">${f(ppg)} pts/jogo</div>`:''}</td>
+     <td class="${HO_C[z]||''}">${z?HO_Z[z]:'—'}</td>
+     <td class="num">${m} min${ti!=null?`<div class="sub">${Math.round(ti*100)}% do mais usado</div>`:''}</td>
+     <td class="num">${sp!=null?'<b>'+sp+'</b>':'—'}</td></tr>`;}).join('');
+  const lfs=ord.filter(r=>r[8]>=450).map(r=>r[11]);const lfm=lfs.length?lfs.reduce((a,b)=>a+b,0)/lfs.length:null;
+  const kp=(t,v,s)=>`<div class="an-cc"><span class="lbl">${t}</span><strong>${v}</strong><small>${s}</small></div>`;
+  return `<section class="an-sec"><h3>Trajetória por temporada</h3>
+   <div class="an-ccs">${kp('Índice de trajetória',d.icr!=null?Math.round(d.icr):'—','0 a 100; 50 = jogador mediano')}${kp('Anos em clube de topo',d.alta,'campeão ou vaga grande')}${kp('Anos lutando contra a queda',d.baixa,'zona de rebaixamento')}${kp('Regularidade',d.reg!=null?f(d.reg):'—','variação do score (menor = mais estável)')}</div>
+   <div class="twrap"><table class="an-tb"><thead><tr><th>Ano</th><th>Clube · liga</th><th>Tabela</th><th>O clube disputava</th><th>Minutos</th><th>Score</th></tr></thead><tbody>${lin}</tbody></table></div>
+   <p class="sub an-nt">O <b>score</b> (0 a 100) é o nosso, feito de estatísticas por 90 min contra a mesma posição e liga, sem a nota do Sofascore. O <b>índice</b> junta os três anos mais recentes com 450+ min: score + 15 × força da liga (saldo de gols por jogo) + 10 × nível do clube na tabela, com mais peso ao mais recente. Liga forte e clube forte valorizam; os pesos são escolha nossa. “O clube disputava” vem da própria tabela final (vagas e rebaixamento).${lfm!=null&&lfm<-0.4?' Este jogador passou a maior parte do tempo em ligas de nível baixo: o score vale menos quando o destino é mais forte.':''}</p></section>`;
 }
 
 Promise.all([fetch('scout_dados.json').then(r=>r.json()),fetch('scout_times.json').then(r=>r.json()).catch(()=>({})),fetch('scout_times_clubes.json').then(r=>r.json()).catch(()=>({})),fetch('calibracao.json').then(r=>r.json()).catch(()=>({})),fetch('talentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_jogos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_orcamentos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_mercado.json').then(r=>r.json()).catch(()=>({})),fetch('scout_contexto.json').then(r=>r.json()).catch(()=>({})),fetch('scout_selecao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_base.json').then(r=>r.json()).catch(()=>({})),fetch('scout_pontos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sucesso.json').then(r=>r.json()).catch(()=>({})),fetch('scout_forma.json').then(r=>r.json()).catch(()=>({})),fetch('scout_custos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_disponibilidade.json').then(r=>r.json()).catch(()=>({})),fetch('scout_sistema.json').then(r=>r.json()).catch(()=>({})),fetch('scout_bola_parada.json').then(r=>r.json()).catch(()=>({})),fetch('scout_adaptacao.json').then(r=>r.json()).catch(()=>({})),fetch('scout_calendario.json').then(r=>r.json()).catch(()=>({})),fetch('scout_grupos.json').then(r=>r.json()).catch(()=>({})),fetch('scout_copinha.json').then(r=>r.json()).catch(()=>({})),fetch('scout_financas.json').then(r=>r.json()).catch(()=>({}))]).then(([d,t,tc,cal,tal,tj,orc,mer,ctx,sel,bas,pts,suc,forma,cus,disp,sis,bp,adp,cal2,grp,cop,fin])=>{CAL2=cal2||{};GRP=grp||{};COP=cop||{};FIN=fin||{};CUST=cus||{};DISP=disp||{};SIS=sis||{};BP=bp||{};ADP=adp||{};BASE20=bas||{};PTS=pts||{};SUC=suc||{};FORMA=forma||{};TM=t;TC=tc;CAL=cal;TAL=tal;TJ=tj;ORC=(orc&&orc.clubes)||{};MERC=mer||{};CTX=(ctx&&ctx.clubes)||{};SEL=sel||{};init(d);if(window.__DEBUG_SCOUT)window.__app={MNT:()=>MNT,UI,estado,mntCands,abre,fecha,appRender,abrirClube,desfaz,imagem,anaAbre,anaFecha,AN,anaDados,alvosAbre,alvosFecha,AL,apLabAbre,apLabFecha,AP,apProb,apFeat,APO:()=>APO,APJ:()=>APJ,CPA,copAbre,copFecha,copBloco,copSim,copCarrega};if(window.__DEBUG_SCOUT)window.__scout={plausib,forcaClube,refoGlobal,reforcosMacro,J:()=>J,REF,CTX,SEL};   // só em testes
