@@ -408,5 +408,38 @@
    "https://primertiempo.co/futbol/dimayor-sacude-la-liga-2027-vuelven-los-clasicos-siguen-los-cuadrangulares-y-los-derechos-de-tv-no-tienen-desenlace/",
    "https://en.wikipedia.org/wiki/2026_Liga_DIMAYOR"
   ]
+ },
+ "chi": {
+  "formato": "tab",
+  "nome": "Liga de Primera 2027",
+  "jogos": 30,
+  "fora": [
+   "Unión La Calera",
+   "Universidad de Concepción"
+  ],
+  "promovidos": [
+   "Cobreloa",
+   "San Luis"
+  ],
+  "vagas": {
+   "lib": 2,
+   "sul": 6
+  },
+  "descensos": {
+   "tabela": 2
+  },
+  "hist": {},
+  "rotulos": [
+   "Campeão chileno",
+   "Libertadores direta (1º e 2º)",
+   "Libertadores ou Sul-Americana (top 6)",
+   "Descenso (2 últimos)"
+  ],
+  "extras": [],
+  "nota": "Pontos corridos em 30 fechas, ida e volta; os 2 últimos descem direto, sem promedios. Vagas previstas (ainda não confirmadas): 1º e 2º na Libertadores, 3º joga o pré-Libertadores contra o campeão da Copa Chile, 4º ao 6º na Sul-Americana. A vaga do campeão da Copa de la Liga e da Copa Chile fica fora da conta. A lista de 16 clubes é provisória: Deportes Limache e Cobresal respondem a processo disciplinar que prevê perda de categoria. Cobreloa e San Luis, promovidos, entram com força média de promovido.",
+  "fontes": [
+   "https://lahora.cl/deportes/2026/12/23/primera-de-chile-2027-todo-lo-que-se-sabe-hasta-ahora/",
+   "https://www.alairelibre.cl/futbol/campeonato-nacional/cupos-libertadores-sudamericana-2027-chile-1-2-3-4/"
+  ]
  }
 }

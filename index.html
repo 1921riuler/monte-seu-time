@@ -1755,9 +1755,16 @@ function simColSeason(P,S,dr,R,H,G){
   return {pos,ch:new Set([ap,cl]),lib,intl,rel,ap,cl,inq};
 }
 function regSomaC(a,o,i,pts){a.pts+=pts;a.pos+=o.pos[i];if(o.ch.has(i))a.t1++;if(o.lib.has(i))a.g4++;if(o.intl.has(i))a.g6++;if(o.rel.has(i))a.z4++;if(o.ap===i)a.ap++;if(o.cl===i)a.cl++;if(o.inq[i])a.pa++;}
-const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):R.formato==='col2027'?drawsCol(rnd,randn,n):drawsArg(rnd,randn,n);
-const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
-const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):R.formato==='col2027'?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
+// ===== liga de tabela simples com regulamento próprio (Chile 2027): pontos corridos; campeão, vagas e descensos pela posição
+function drawsTab(rnd,randn,n){const tb=new Float64Array(n);for(let i=0;i<n;i++)tb[i]=rnd();return {tb};}
+function simTabSeason(P,S,dr,R,H,G){
+  const n=P.length,ix=[];for(let i=0;i<n;i++)ix.push(i);ix.sort((a,b)=>(P[b]-P[a])||(dr.tb[b]-dr.tb[a]));
+  const pos=new Int16Array(n);ix.forEach((c,k)=>pos[c]=k+1);
+  return {pos,ch:new Set([ix[0]]),lib:new Set(ix.slice(0,R.vagas.lib)),intl:new Set(ix.slice(0,R.vagas.sul)),rel:new Set(ix.slice(n-R.descensos.tabela)),ap:-1,cl:-1,inq:new Uint8Array(n)};
+}
+const regDraws=(R,rnd,randn,n)=>R.formato==='uru2027'?drawsUru(rnd,randn,n):R.formato==='col2027'?drawsCol(rnd,randn,n):R.formato==='tab'?drawsTab(rnd,randn,n):drawsArg(rnd,randn,n);
+const regSim=(R,P,S,dr,H,G)=>R.formato==='uru2027'?simUruSeason(P,S,dr,R,H,G):R.formato==='col2027'?simColSeason(P,S,dr,R,H,G):R.formato==='tab'?simTabSeason(P,S,dr,R,H,G):simArgSeason(P,S,dr,R,H,G);
+const regSomaX=(R,a,o,i,pts)=>R.formato==='uru2027'?regSomaU(a,o,i,pts):(R.formato==='col2027'||R.formato==='tab')?regSomaC(a,o,i,pts):regSoma(a,o,i,pts,R);
 const regAcc=()=>({pts:0,pos:0,t1:0,g4:0,g6:0,z4:0,ap:0,cl:0,pa:0});
 function regSoma(a,o,i,pts,RG){const p=o.pos[i];a.pts+=pts;a.pos+=p;if(p===1)a.t1++;if(p<=RG.vagas.lib)a.g4++;if(p<=RG.vagas.sul)a.g6++;if(i===o.r1||i===o.r2)a.z4++;if(i===o.ca)a.ap++;if(i===o.cc)a.cl++;if(o.ia[i])a.pa++;}
 const regMed=(a,N)=>({pts:a.pts/N,pos:a.pos/N,t1:a.t1/N,g4:a.g4/N,g6:a.g6/N,z4:a.z4/N,ap:a.ap/N,cl:a.cl/N,pa:a.pa/N});
