@@ -561,5 +561,49 @@
    "https://www.metroecuador.com.ec/deportes/2026/12/14/ligapro-confirmo-la-distribucion-de-cupos-internacionales-para-2027-asi-se-repartiran-los-boletos/",
    "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A"
   ]
+ },
+ "per": {
+  "formato": "per2027",
+  "nome": "Liga 1 do Peru 2027",
+  "jogos": 34,
+  "fora": [
+   "FC Cajamarca",
+   "Universidad Técnica de Cajamarca"
+  ],
+  "promovidos": [
+   "Universidad San Martín",
+   "Carlos A. Mannucci"
+  ],
+  "descensos": {
+   "tabela": 2
+  },
+  "hist": {},
+  "rotulos": [
+   "Campeão nacional (playoff)",
+   "Libertadores (4 vagas)",
+   "Libertadores ou Sul-Americana",
+   "Descenso (2 últimos da acumulada)"
+  ],
+  "extras": [
+   [
+    "Campeão do Apertura",
+    "ap"
+   ],
+   [
+    "Campeão do Clausura",
+    "cl"
+   ],
+   [
+    "Entra no playoff do título",
+    "pa"
+   ]
+  ],
+  "nota": "ATENÇÃO: o formato de 2027 ainda não foi confirmado (a FPF avalia a divisão em dois grupos por causa do El Niño, e o número de clubes depende da licença de Sport Boys e Binacional). Usei o desenho de 2026, que a Wikipedia repete para 2027: 18 clubes, Apertura e Clausura de 17 fechas, tabela acumulada, 2 descensos. Hipóteses: playoff do título com 3 clubes (campeões dos dois torneios mais os melhores da acumulada; o melhor da acumulada vai direto à final), jogos decisivos tratados como confronto único; Libertadores = campeão, vice, perdedor da semifinal e melhor da acumulada restante; Sul-Americana = 3 seguintes (a vaga do campeão da Copa de la Liga fica fora). Com 17 ou 19 clubes os descensos seriam 2 ou 3.",
+  "fontes": [
+   "https://www.infobae.com/peru/deportes/2026/12/30/la-liga-1-2027-ya-tiene-fecha-de-inicio-confirmada-el-numero-de-equipos-y-descensos-sigue-sin-definirse/",
+   "https://libero.pe/futbol-peruano/liga-1/2026/12/25/liga-1-2027-formato-como-se-jugara-torneo-cuando-empieza-futbol-peruano-1953644",
+   "https://es.wikipedia.org/wiki/Liga1_2027_(Per%C3%BA)",
+   "https://es.wikipedia.org/wiki/Liga1_2026_(Per%C3%BA)"
+  ]
  }
 }
