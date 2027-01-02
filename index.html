@@ -323,6 +323,7 @@ details.an-sec[open]>summary{margin-bottom:10px}
   <details><summary>Como os números são calculados</summary>
   <ul>
     <li><b>Nota</b>: nota média do Sofascore de cada jogador nas últimas temporadas, ajustada pela força da liga em que jogou (um 7,0 na Argentina vale menos que um 7,0 no Brasileirão) e puxada para a média da posição quando ele jogou pouco.</li>
+    <li><b>Elencos</b>: Série A 2027, com os quatro clubes que subiram. Chegadas e saídas até 02/01/2027 vêm do Transfermarkt; reforço que não estava na base de jogadores não aparece. O "Meu time de 2026" mantém o clube em que o jogador esteve em 2026.</li>
     <li><b>Pontos esperados</b>: o elenco original de cada clube passa pelo modelo de força entre clubes do Brasileirão (2022 a 2026). As trocas mexem na nota média ponderada pelos minutos (titulares pesam mais que reservas). Como trocar jogadores dentro do mesmo clube rende menos do que a diferença entre clubes, os pontos aparecem com uma faixa. A temporada é simulada 2.000 vezes para posição, título, G4, G6 e rebaixamento.</li>
     <li><b>Chance de dar certo</b>: modelo treinado com contratações reais (o jogador virou titular e rendeu acima da média do elenco?), a partir do ganho de nota projetado e da idade. "Contando o risco de adaptação" pondera cada reforço por essa chance.</li>
     <li><b>Encaixe</b>: média dos percentis do jogador nas métricas que o time mais precisa (0 a 100). <b>Estilo do clube de origem</b>: semelhança entre o jeito de jogar do clube de onde ele vem e o do seu clube.</li>
@@ -573,7 +574,7 @@ const FORM={
   '5-3-2':[['GK',50,91,'GOL'],['FB',8,61,'ALA'],['CB',28,71,'ZAG'],['CB',50,74,'ZAG'],['CB',72,71,'ZAG'],['FB',92,61,'ALA'],['CM',29,48,'MC'],['CM',50,56,'VOL'],['CM',71,48,'MC'],['ST',36,16,'ATA'],['ST',64,16,'ATA']]};
 const mslots=fm=>{const c={};return FORM[fm].map(([f,x,y,r])=>{c[f]=(c[f]||0)+1;return {k:f+c[f],f,x,y,r};});};
 const VIZ={GK:[],CB:['FB','CM'],FB:['W','CB'],CM:['AM','CB'],AM:['CM','W'],W:['AM','FB','ST'],ST:['W','AM']};
-const MMX=2900,MMB=700,NB=9,MNTK='scout_mnt_v2';
+const MMX=2900,MMB=700,NB=9,MNTK='scout_mnt_v3';
 const MF0=()=>({q:'',pa:null,nac:'',idmin:17,idmax:34,min:900,vmax:'',orc:false,plaus:false,contr:0,cs:0,fit:0,niv:'-9',tend:'',pe:'',ord:'encaixe',seg:false,bra:true,bf:''});
 let MNT=null,JID=null;
 const rrv=p=>p?rr(p):6.8;
@@ -1864,9 +1865,11 @@ function simGlobal(){
   const clubes=lg==='bra'?Object.keys(CTX).filter(c=>CTX[c].div==='A'&&!CTX[c].liga):((LCFG[lg]&&LCFG[lg].clubes)||[]).filter(c=>!((regraDe(lg)||{}).fora||[]).includes(c));
   const T=clubes.map(c=>{const el=J.filter(p=>p.l===lg&&p.c===c).sort((a,b)=>b.m-a.m);const pc=lg==='bra'?pacote(c,el,n):[];
     return {c,el,S:forcaElenco(el),pc,dS:pc.reduce((s,r)=>s+r.dS,0),risco:emRisco(el)};});
-  const nProm=lg==='bra'?20-T.length:(regraDe(lg)?regraDe(lg).promovidos.length:0),delta=(PTS.ppg_promovido-PTS.media_ppg)/PTS.b_pre,Sm=(T.reduce((s,t)=>s+t.S,0)+nProm*delta)/T.length;
-  T.forEach(t=>{t.ppg=PTS.media_ppg+PTS.b_pre*(t.S-Sm);});
-  const ZP=T.length+nProm-3,B=bPts(),rnd=mulberry32(20270101),N=3000,J_=jogosT();
+  // promovidos da lista (sub): a média deles vale a média histórica de quem sobe, porque a nota da Série B infla; entre eles vale a diferença de elenco
+  const SUB=lg==='bra'?T.filter(t=>CTX[t.c]&&CTX[t.c].sub):[],A_=T.filter(t=>!SUB.includes(t)),mSub=SUB.reduce((s,t)=>s+t.S,0)/(SUB.length||1);
+  const nProm=lg==='bra'?20-A_.length:(regraDe(lg)?regraDe(lg).promovidos.length:0),delta=(PTS.ppg_promovido-PTS.media_ppg)/PTS.b_pre,Sm=(A_.reduce((s,t)=>s+t.S,0)+nProm*delta)/A_.length;
+  T.forEach(t=>{t.ppg=SUB.includes(t)?PTS.ppg_promovido+PTS.b_pre*(t.S-mSub):PTS.media_ppg+PTS.b_pre*(t.S-Sm);});
+  const nGen=nProm-SUB.length,ZP=T.length+nGen-3,B=bPts(),rnd=mulberry32(20270101),N=3000,J_=jogosT();
   const randn=()=>{let u=0,v=0;while(!u)u=rnd();v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);};
   const tri=()=>{const u=rnd(),c=(B.mid-B.lo)/(B.hi-B.lo);return u<c?B.lo+Math.sqrt(u*(B.hi-B.lo)*(B.mid-B.lo)):B.hi-Math.sqrt((1-u)*(B.hi-B.lo)*(B.hi-B.mid));};
   const RGx=regraDe(lg);
@@ -1874,7 +1877,7 @@ function simGlobal(){
     const nT=T.length,tot=nT+nProm,NN=1500,acc=T.map(()=>regAcc());
     const H=T.map(t=>(RGx.hist[t.c]||[0,0])[0]).concat(Array(nProm).fill(0)),G=T.map(t=>(RGx.hist[t.c]||[0,0])[1]).concat(Array(nProm).fill(0));
     for(let s=0;s<NN;s++){
-      const pb=T.map(t=>J_*t.ppg+randn()*PTS.sd_ppg*J_);for(let k=0;k<nProm;k++)pb.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
+      const pb=T.map(t=>J_*t.ppg+randn()*PTS.sd_ppg*J_);for(let k=0;k<nGen;k++)pb.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
       RGx._nm=T.map(t=>t.c).concat(RGx.promovidos);const o=regSim(RGx,pb,pb.map(v=>v/J_),regDraws(RGx,rnd,randn,tot),H,G);
       for(let i=0;i<nT;i++)regSomaX(RGx,acc[i],o,i,pb[i]);
     }
@@ -1886,7 +1889,7 @@ function simGlobal(){
   const soma=(o,pts,pos)=>{o.pts+=pts;o.pos+=pos;if(pos===1)o.t1++;if(pos<=4)o.g4++;if(pos<=6)o.g6++;if(pos>=ZP)o.z4++;};
   for(let s=0;s<N;s++){
     const be=tri(),pb=T.map(t=>J_*t.ppg+randn()*PTS.sd_ppg*J_),ex=[];
-    for(let k=0;k<nProm;k++)ex.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
+    for(let k=0;k<nGen;k++)ex.push(J_*PTS.ppg_promovido+randn()*PTS.sd_ppg*J_);
     const d=T.map(t=>J_*be*t.dS),base=pb.concat(ex),todos=pb.map((v,i)=>v+d[i]).concat(ex);
     T.forEach((t,i)=>{
       let pb_=1,pr_=1,pa_=1;const mine=pb[i]+d[i];
@@ -2350,7 +2353,21 @@ function setModo(m,lg){
   else{UI.modo='bra';AL.pre='Perto do Brasil';const cs=clubesA();abrirClube(cs.find(c=>/cruzeiro/i.test(c))||cs[0]);}
 }
 function abrirClube(c){MNLIGA=UI.modo==='lib'?UI.lg:'bra';UI.hist=[];UI.dr=null;AN.i=null;$('#ana').hidden=true;mntInit(c);padrao(c);try{localStorage.setItem('mnt_clube',c);}catch(e){}appRender();}
+function aplicaJanela(W){
+  const prom=new Set((W&&W.promovidos)||[]),idx=mntIdx();
+  prom.forEach(c=>{if(CTX[c])CTX[c].sub=true;});
+  const muda=(p,c,l)=>{if(p.c0===undefined){p.c0=p.c;p.l0=p.l;}p.c=c;p.l=l;};
+  J.forEach(p=>{if(p.l==='bra2'&&prom.has(p.c))muda(p,p.c,'bra');});
+  for(const [i,[c,l]] of Object.entries((W&&W.moves)||{})){const p=idx.get(+i);if(p)muda(p,c,l);}
+  // estilo e força dos clubes que subiram passam a valer também na chave da Série A
+  prom.forEach(c=>{[TC.clubes,META.forca_clube].forEach(o=>{if(o&&o['bra2|'+c]&&!o['bra|'+c])o['bra|'+c]=o['bra2|'+c];});
+    // sem balanço coletado: orçamento estimado em 12% do valor do elenco
+    if(CTX[c]&&CTX[c].orc==null)CTX[c].orc=0.12*valorGrupo(J.filter(p=>p.l==='bra'&&p.c===c))/1e6;});
+}
 function appInit(){
+  fetch('scout_janela.json').then(r=>r.json()).catch(()=>null).then(W=>{aplicaJanela(W);appStart();});
+}
+function appStart(){
   $('#load').hidden=true;
   const cs=clubesA();let c0=null;try{c0=localStorage.getItem('mnt_clube');}catch(e){}
   if(!cs.includes(c0))c0=cs.find(c=>/cruzeiro/i.test(c))||cs[0];
@@ -2407,7 +2424,7 @@ function estado(){
   return {K,me,sim,orc,orcDef,liq,pts0,pts,lo,hi,ptsA,chM};
 }
 // --------- cores do clube: [escuro, principal, destaque, texto sobre o destaque] ---------
-const CORES=[[/athletico/i,['#1b1b1b','#c8102e','#ffffff','#111111']],[/atl[eé]tico m/i,['#000000','#2c2c2c','#ffffff','#111111']],[/bahia/i,['#0b2f6b','#1456b8','#e30613','#ffffff']],[/corinthians/i,['#000000','#262626','#ffffff','#111111']],[/coritiba/i,['#0b4d2c','#16794a','#ffffff','#111111']],[/cruzeiro/i,['#0a2480','#1e4fc2','#ffffff','#0a2480']],[/flamengo/i,['#7a0b14','#c8102e','#111111','#ffffff']],[/fluminense/i,['#5e0d27','#8f1b3c','#ffffff','#5e0d27']],[/gr[eê]mio/i,['#0b1f3a','#0f66c4','#ffffff','#0b1f3a']],[/mirassol/i,['#0b5d2a','#13803a','#ffd400','#1a1a00']],[/palmeiras/i,['#0b4a24','#12803c','#ffffff','#0b4a24']],[/bragantino/i,['#8e0a14','#d11a2a','#ffffff','#8e0a14']],[/santos/i,['#111111','#2b2b2b','#ffffff','#111111']],[/s[aã]o paulo/i,['#1a1a1a','#d3142a','#ffffff','#1a1a1a']],[/vasco/i,['#111111','#2a2a2a','#ffffff','#111111']],[/vit[oó]ria/i,['#1a1a1a','#b30f22','#ffffff','#1a1a1a']]];
+const CORES=[[/^fortaleza$/i,['#0a2a6b','#c8102e','#ffffff','#0a2a6b']],[/juventude/i,['#0b4a24','#12803c','#ffffff','#0b4a24']],[/novorizontino/i,['#111111','#2b2b2b','#ffd400','#111111']],[/vila nova/i,['#7a0b14','#c8102e','#ffffff','#7a0b14']],[/athletico/i,['#1b1b1b','#c8102e','#ffffff','#111111']],[/atl[eé]tico m/i,['#000000','#2c2c2c','#ffffff','#111111']],[/bahia/i,['#0b2f6b','#1456b8','#e30613','#ffffff']],[/corinthians/i,['#000000','#262626','#ffffff','#111111']],[/coritiba/i,['#0b4d2c','#16794a','#ffffff','#111111']],[/cruzeiro/i,['#0a2480','#1e4fc2','#ffffff','#0a2480']],[/flamengo/i,['#7a0b14','#c8102e','#111111','#ffffff']],[/fluminense/i,['#5e0d27','#8f1b3c','#ffffff','#5e0d27']],[/gr[eê]mio/i,['#0b1f3a','#0f66c4','#ffffff','#0b1f3a']],[/mirassol/i,['#0b5d2a','#13803a','#ffd400','#1a1a00']],[/palmeiras/i,['#0b4a24','#12803c','#ffffff','#0b4a24']],[/bragantino/i,['#8e0a14','#d11a2a','#ffffff','#8e0a14']],[/santos/i,['#111111','#2b2b2b','#ffffff','#111111']],[/s[aã]o paulo/i,['#1a1a1a','#d3142a','#ffffff','#1a1a1a']],[/vasco/i,['#111111','#2a2a2a','#ffffff','#111111']],[/vit[oó]ria/i,['#1a1a1a','#b30f22','#ffffff','#1a1a1a']]];
 function aplicaCores(c){
   const k=(CORES.find(([r])=>r.test(c))||[0,['#176a3b','#1c7a45','#ffd400','#1a1a00']])[1],s=document.documentElement.style;
   s.setProperty('--g2',k[0]);s.setProperty('--g',k[1]);s.setProperty('--ac',k[2]);s.setProperty('--acx',k[3]);
@@ -3451,12 +3468,12 @@ const melLigas=reg=>Object.keys(META.ligas).filter(k=>{const v=META.ligas[k];ret
 // devolve o filtro do recorte escolhido e se ele aceita a visão por nacionalidade
 function melRecorte(){
   const e=MEL.esc,pais=MEL_PAIS.find(x=>x[0]===e),top=MEL_TOP5.find(x=>x[0]===e);
-  if(top)return {nac:false,f:p=>p.l===top[1],nome:'o campeonato da '+e.replace('Inglaterra','Inglaterra')};
-  if(e==='5 grandes ligas'){const s=new Set(MEL_TOP5.map(x=>x[1]));return {nac:false,f:p=>s.has(p.l)};}
-  if(e==='América do Sul'){const s=new Set(melLigas('America do Sul')),n=new Set(MEL_PAIS.map(x=>x[1]));return {nac:true,f:MEL.modo==='liga'?p=>s.has(p.l):p=>n.has(p.pa)};}
-  if(e==='Europa'){const s=new Set(melLigas('Europa'));return {nac:true,f:MEL.modo==='liga'?p=>s.has(p.l):p=>MEL_UEFA.has(p.pa)};}
+  if(top)return {nac:false,f:p=>melL(p)===top[1],nome:'o campeonato da '+e.replace('Inglaterra','Inglaterra')};
+  if(e==='5 grandes ligas'){const s=new Set(MEL_TOP5.map(x=>x[1]));return {nac:false,f:p=>s.has(melL(p))};}
+  if(e==='América do Sul'){const s=new Set(melLigas('America do Sul')),n=new Set(MEL_PAIS.map(x=>x[1]));return {nac:true,f:MEL.modo==='liga'?p=>s.has(melL(p)):p=>n.has(p.pa)};}
+  if(e==='Europa'){const s=new Set(melLigas('Europa'));return {nac:true,f:MEL.modo==='liga'?p=>s.has(melL(p)):p=>MEL_UEFA.has(p.pa)};}
   const s=new Set(melLigas('America do Sul').filter(k=>nrmM(META.ligas[k].pais)===nrmM(e))),temLiga=s.size>0;
-  return {nac:true,semLiga:!temLiga,f:MEL.modo==='liga'&&temLiga?p=>s.has(p.l):p=>p.pa===pais[1]};
+  return {nac:true,semLiga:!temLiga,f:MEL.modo==='liga'&&temLiga?p=>s.has(melL(p)):p=>p.pa===pais[1]};
 }
 const nrmM=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 // ---- escolha do leitor, guardada no navegador (uma por recorte)
@@ -3470,9 +3487,11 @@ function melTime(){
   while(t.res.length<MEL_NR)t.res.push(0);
   return {R,t,SL:mslots(t.form)};
 }
+// aqui vale o clube em que o jogador esteve em 2026, não o de 2027 (janela)
+const melC=p=>p.c0===undefined?p.c:p.c0,melL=p=>p.l0===undefined?p.l:p.l0;
 const melP=i=>i?mntIdx().get(i)||null:null;
 // quem pode ser escolhido no recorte (450 minutos ou mais; fora "outras ligas")
-const melBase=f=>J.filter(p=>p.l!=='xx'&&p.ra!=null&&p.m>=450&&f(p));
+const melBase=f=>J.filter(p=>melL(p)!=='xx'&&p.ra!=null&&p.m>=450&&f(p));
 const melUsados=t=>new Set(Object.values(t.xi).concat(t.res).filter(Boolean));
 // completa só o que está vazio, pela nota ajustada (1.350+ minutos; desce o mínimo quando falta gente)
 function melSugere(t,SL,f){
@@ -3502,7 +3521,7 @@ function melPoe(id){
   if(id){Object.keys(t.xi).forEach(v=>{if(v!==k&&t.xi[v]===id)t.xi[v]=antigo;});t.res.forEach((x,i)=>{if('R'+i!==k&&x===id)t.res[i]=antigo;});}
   set(k,id);melGrava();
 }
-const melOnde=p=>p.c==='Sem clube'?'sem clube':esc(p.c)+' · '+esc(lg(p.l)?lg(p.l).pais:'');
+const melOnde=p=>melC(p)==='Sem clube'?'sem clube':esc(melC(p))+' · '+esc(lg(melL(p))?lg(melL(p)).pais:'');
 const melNum=p=>`${p.j||0} ${p.j===1?'jogo':'jogos'} · ${p.g||0} ${p.g===1?'gol':'gols'} · ${p.as||0} assist.`;
 function melAbre(){MEL.on=true;MEL.pick=null;$('#mel').hidden=false;document.body.classList.add('lock');melRender();}
 function melFecha(){MEL.on=false;MEL.pick=null;$('#mel').hidden=true;if(!UI.dr&&AN.i==null&&!AL.on&&!AP.on&&!CPA.on)document.body.classList.remove('lock');}
@@ -3516,7 +3535,7 @@ function melRender(){
   else{
     const tit=SL.map(s=>melP(t.xi[s.k])),n=tit.filter(Boolean).length,nr=t.res.filter(i=>melP(i)).length;
     const campo=SL.map((s,i)=>{const p=tit[i];return `<button type="button" class="slot${p?'':' vz'}" data-melv="${s.k}" style="left:${s.x}%;top:${s.y}%" aria-label="${p?esc(p.n)+', trocar':'Escolher '+s.r}">${av(p,48)}<b>${p?esc(sobren(p)):'Escolher'}</b><small>${esc(s.r)}</small></button>`;}).join('');
-    const res=t.res.map((id,i)=>{const p=melP(id);return `<li><button type="button" class="mel-li" data-melv="R${i}">${av(p,40)}<span class="mel-tx"><b>${p?esc(p.n):'Escolher menção honrosa'}</b><span class="sub">${p?crest(p.c,14)+' '+melOnde(p)+' · '+melNum(p):'vaga '+(i+1)+' de '+MEL_NR}</span></span></button></li>`;}).join('');
+    const res=t.res.map((id,i)=>{const p=melP(id);return `<li><button type="button" class="mel-li" data-melv="R${i}">${av(p,40)}<span class="mel-tx"><b>${p?esc(p.n):'Escolher menção honrosa'}</b><span class="sub">${p?crest(melC(p),14)+' '+melOnde(p)+' · '+melNum(p):'vaga '+(i+1)+' de '+MEL_NR}</span></span></button></li>`;}).join('');
     box.innerHTML=cab('Meu melhor time de 2026 · '+esc(MEL.esc),'Monte os seus 11 e até 8 menções honrosas. A escolha fica salva neste aparelho.')+
     `<div class="an-wrap">
      <section class="an-sec">
@@ -3531,7 +3550,7 @@ function melRender(){
       <section><div class="pitch"><div class="lines"><i class="mid"></i><i class="circ"></i><i class="box b1"></i><i class="box b2"></i></div>${campo}</div></section>
       <section class="an-sec"><h3>Menções honrosas</h3><ul class="mel-ul">${res}</ul></section>
      </div>
-     <p class="sub">"2026" vale para o ano civil nas ligas sul-americanas e para a temporada 2025/26 na Europa. O clube mostrado é o atual, e os números são do Sofascore.</p>
+     <p class="sub">"2026" vale para o ano civil nas ligas sul-americanas e para a temporada 2025/26 na Europa. O clube mostrado é o de 2026, e os números são do Sofascore.</p>
     </div>`;
   }
   $('#mel .sheet').scrollTop=MEL.pick?0:y;
@@ -3572,9 +3591,9 @@ function melEscolha(R,t,SL,ch){
 function melLista(){
   const {R,t,SL}=melTime(),{s}=melVaga(t,SL),q=nrmM(MEL.q.trim()),usado=melUsados(t);
   const val=MEL_ORD.find(o=>o[0]===MEL.ord)[2];
-  const L=melBase(R.f).filter(p=>(MEL.todas||!s||fam(p)===s.f)&&(!q||nrmM(p.n+' '+p.c).includes(q))).sort((a,b)=>val(b)-val(a)||b.ra-a.ra);
+  const L=melBase(R.f).filter(p=>(MEL.todas||!s||fam(p)===s.f)&&(!q||nrmM(p.n+' '+melC(p)).includes(q))).sort((a,b)=>val(b)-val(a)||b.ra-a.ra);
   $('#mel-ord').innerHTML=MEL_ORD.map(o=>`<button type="button" class="chip${MEL.ord===o[0]?' on':''}" data-melord="${o[0]}">${o[1]}</button>`).join('');
-  $('#mel-lista').innerHTML=L.slice(0,MEL.n).map(p=>`<li><button type="button" class="mel-li" data-melid="${p.i}">${av(p,40)}<span class="mel-tx"><b>${esc(p.n)}${usado.has(p.i)?' <span class="tg g">no seu time</span>':''}</b><span class="sub">${crest(p.c,14)} ${melOnde(p)} · ${p.a.toFixed(0)} anos · ${esc(pdn(p))}</span><span class="sub">${melNum(p)}</span></span><span class="mel-n"><b>${fmt2(p.ra)}</b><small>nota</small></span></button></li>`).join('')
+  $('#mel-lista').innerHTML=L.slice(0,MEL.n).map(p=>`<li><button type="button" class="mel-li" data-melid="${p.i}">${av(p,40)}<span class="mel-tx"><b>${esc(p.n)}${usado.has(p.i)?' <span class="tg g">no seu time</span>':''}</b><span class="sub">${crest(melC(p),14)} ${melOnde(p)} · ${p.a.toFixed(0)} anos · ${esc(pdn(p))}</span><span class="sub">${melNum(p)}</span></span><span class="mel-n"><b>${fmt2(p.ra)}</b><small>nota</small></span></button></li>`).join('')
     +(L.length>MEL.n?`<li><button type="button" class="chip" data-melmais="1">Mostrar mais (${L.length-MEL.n})</button></li>`:'')||'<li class="empty">Ninguém encontrado.</li>';
 }
 // ---- imagem para postar (1080x1350): campo com os 11 e a lista das menções
@@ -3602,7 +3621,7 @@ async function melImagem(){
       if(p){const nm=sobren(p);ctx.font=`700 30px ${FD}`;const w=Math.min(ctx.measureText(nm).width+18,200);ctx.fillStyle='#082515cc';ctx.fillRect(x-w/2,y+r+8,w,36);T(nm,x,y+r+36,30,'#fff','700','center',FD,w-10);}}
     const res=t.res.map(melP).filter(Boolean);
     if(res.length){T('MENÇÕES HONROSAS',60,1056,32,AC,'700','left',FD);
-      res.forEach((p,i)=>{const x=60+(i%2)*490,y=1096+Math.floor(i/2)*46;T(p.n,x,y,26,'#fff','700','left',FN,270);T(p.c,x+285,y,21,'#9fd9b6','500','left',FN,185);});}
+      res.forEach((p,i)=>{const x=60+(i%2)*490,y=1096+Math.floor(i/2)*46;T(p.n,x,y,26,'#fff','700','left',FN,270);T(melC(p),x+285,y,21,'#9fd9b6','500','left',FN,185);});}
     T('@1921riuler',W/2,1296,24,'#d8efe1','700','center');T('Opinião pessoal de quem montou o time',W/2,1326,19,'#8fc4a4','500','center');
     $('#ov-s').textContent='';
   }catch(e){$('#ov-s').textContent='Erro ao montar: '+e.message;}
