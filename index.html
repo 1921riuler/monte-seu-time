@@ -2619,39 +2619,73 @@ function card(x,acao,restante,impr){
    <div class="ms">${o.ent?`<div><span>Chance de dar certo</span>${meter(o.ch||0)}<b>${pc0(o.ch)}</b></div>`:''}<div><span>Encaixe no time</span>${meter(o.fit||0,100)}<b>${o.fit==null?'—':o.fit.toFixed(0)}</b></div>${o.ent?`<div><span>Estilo do clube de origem</span>${meter(o.cs||0,100)}<b>${o.cs==null?'—':o.cs.toFixed(0)+'%'}</b></div>`:''}</div>
    <div class="cdf"><div class="tags">${tags.map(([k,s])=>`<span class="tg ${k}">${esc(s)}</span>`).join('')}<span class="tg">${esc(arq(p).k)}</span></div><div class="bt"><button type="button" class="ghost an" data-an="${p.i}" title="Compara com o elenco: o que agrega, deficiências, riscos e efeito em pontos">Analisar</button><button type="button" class="go" data-pk="${p.i}">${acao}</button></div></div></article>`;
 }
+// ---- score próprio (0-100): percentis das estatísticas de jogo, com peso por posição; não usa a nota pronta
+const SCP={F:{xg:.5,gols:.5,xa:.4,assist:.4,passechave:.6,chancecriada:.5,dribles:.6,chutes:.4,sofrefalta:.3,perda:.5,aereo:.2},
+  M:{xa:.5,passechave:.9,chancecriada:.6,terco:.9,passe:.6,dribles:.6,desarmes:.45,intercep:.45,duelos:.6,xg:.6,perda:.6,sofrefalta:.2},
+  D:{desarmes:.6,intercep:.6,cortes:.8,duelos:.8,aereo:.8,passe:.7,terco:.7,xa:.4,dribles:.3,perda:.5},
+  G:{gp:2,passe:.5}};
+// encolhe para 50 quando jogou pouco e desconta pela força da liga em que jogou
+function scorePr(p){
+  const W=SCP[p.p];if(!W||!p.pc)return null;
+  let s=0,t=0;metIdx[p.p].forEach(([k],i)=>{const w=W[k];if(w&&p.pc[i]!=null){s+=w*p.pc[i];t+=w;}});
+  if(!t)return null;
+  const f=(META.ligas[p.l0===undefined?p.l:p.l0]||{}).f||1;
+  return Math.max(0,Math.min(100,(50+(s/t-50)*p.m/(p.m+300))*f));
+}
+const scoreTime=ps=>{const v=ps.map(scorePr).filter(x=>x!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null;};
 // --------- imagem para compartilhar ---------
 const folhas={};const folha=n=>folhas[n]||(folhas[n]=imgDe('fotos/s'+n+'.jpg'));
 async function imagem(){
-  const E=UI.E||estado(),K=E.K;let ov=$('#ov');if(ov)ov.remove();
+  const E=UI.E||estado();let ov=$('#ov');if(ov)ov.remove();
   ov=document.createElement('div');ov.id='ov';ov.className='ov';
   ov.innerHTML='<div class="ovb"><button type="button" class="go" id="ov-b">Baixar imagem</button><button type="button" class="ghost" id="ov-x">Fechar</button><span id="ov-s" class="sub">Montando…</span></div><canvas id="ov-c"></canvas>';
   document.body.appendChild(ov);$('#ov-x').onclick=()=>ov.remove();
-  const cv=$('#ov-c'),W=1080,H=1350,ctx=cv.getContext('2d');cv.width=W;cv.height=H;
+  const cv=$('#ov-c'),W=1080,H=1350,ctx=cv.getContext('2d'),K=E.K;cv.width=W;cv.height=H;
   const FN='Inter,Segoe UI,Roboto,Arial,sans-serif',FD='"Barlow Condensed",Inter,Arial,sans-serif',AC='#ffd400';
-  const T=(t,x,y,sz,cor,w='400',al='left',fn=FN)=>{ctx.font=`${w} ${sz}px ${fn}`;ctx.fillStyle=cor;ctx.textAlign=al;ctx.fillText(String(t),x,y);};
+  const T=(t,x,y,sz,cor,w='400',al='left',fn=FN,max)=>{ctx.font=`${w} ${sz}px ${fn}`;ctx.fillStyle=cor;ctx.textAlign=al;ctx.fillText(String(t),x,y,max);};
+  const cabe=(im,x,y,w,h)=>{const k=Math.min(w/im.width,h/im.height);ctx.drawImage(im,x+(w-im.width*k)/2,y+(h-im.height*k)/2,im.width*k,im.height*k);};
   try{
+    try{await copCarrega();}catch(e){}
     ctx.fillStyle='#0d3b22';ctx.fillRect(0,0,W,H);
-    const e0=(await imgDe(bigE(MNT.clube,999)))||(await imgDe(ESC[MNT.clube]));if(e0)ctx.drawImage(e0,60,40,80,80);
-    T('MEU '+MNT.clube.toUpperCase(),e0?160:60,92,58,'#fff','700','left',FD);T('2027 · '+MNT.form,e0?160:60,128,30,AC,'700','left',FD);
-    const px=60,py=160,pw=W-120,ph=840;
+    const e0=(await imgDe(bigE(MNT.clube,999)))||(await imgDe(ESC[MNT.clube]));if(e0)cabe(e0,60,36,84,84);
+    T('MEU '+MNT.clube.toUpperCase(),e0?164:60,88,58,'#fff','700','left',FD,850);T('2027 · '+MNT.form,e0?164:60,122,28,AC,'700','left',FD);
+    const px=60,py=140,pw=W-120,ph=730;
     for(let i=0;i<10;i++){ctx.fillStyle=i%2?'#1c7a45':'#208a4e';ctx.fillRect(px,py+i*ph/10,pw,ph/10);}
-    ctx.strokeStyle='#ffffff88';ctx.lineWidth=3;ctx.strokeRect(px,py,pw,ph);ctx.beginPath();ctx.moveTo(px,py+ph/2);ctx.lineTo(px+pw,py+ph/2);ctx.stroke();ctx.beginPath();ctx.arc(px+pw/2,py+ph/2,90,0,7);ctx.stroke();
+    ctx.strokeStyle='#ffffff88';ctx.lineWidth=3;ctx.strokeRect(px,py,pw,ph);ctx.beginPath();ctx.moveTo(px,py+ph/2);ctx.lineTo(px+pw,py+ph/2);ctx.stroke();ctx.beginPath();ctx.arc(px+pw/2,py+ph/2,80,0,7);ctx.stroke();
     ctx.strokeRect(px+pw*.22,py,pw*.56,ph*.14);ctx.strokeRect(px+pw*.22,py+ph*.86,pw*.56,ph*.14);
-    for(const s of MNT.SL){const c=MNT.xi[s.k],p=c&&c.p,x=px+pw*s.x/100,y=py+ph*s.y/100,r=46,ent=p&&!ehDoClube(p);
-      ctx.beginPath();ctx.arc(x,y,r+5,0,7);ctx.fillStyle=ent?AC:'#ffffffdd';ctx.fill();
+    // só três marcas d'água discretas sobre o campo
+    ctx.save();ctx.font=`700 30px ${FD}`;ctx.textAlign='center';ctx.fillStyle='rgba(255,255,255,.10)';
+    [[.2,.28],[.5,.62],[.8,.28]].forEach(([a,b])=>{ctx.save();ctx.translate(px+pw*a,py+ph*b);ctx.rotate(-Math.PI/7);ctx.fillText('@1921riuler',0,0);ctx.restore();});ctx.restore();
+    for(const s of MNT.SL){const c=MNT.xi[s.k],p=c&&c.p,x=px+pw*s.x/100,y=py+ph*(s.y*.96)/100,r=39,ent=p&&!ehDoClube(p);
+      ctx.beginPath();ctx.arc(x,y,r+4,0,7);ctx.fillStyle=ent?AC:'#ffffffdd';ctx.fill();
       ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.fillStyle='#0f5130';ctx.fillRect(x-r,y-r,2*r,2*r);
       const e=p&&SPR&&SPR[p.i],im=e?await folha(e[0]):null;
-      if(im)ctx.drawImage(im,(e[1]%SPN)*80,Math.floor(e[1]/SPN)*80,80,80,x-r,y-r,2*r,2*r);else if(p)T(String(p.n).split(/\s+/).map(z=>z[0]).slice(0,2).join(''),x,y+12,32,'#d6f5e3','700','center');
+      if(im)ctx.drawImage(im,(e[1]%SPN)*80,Math.floor(e[1]/SPN)*80,80,80,x-r,y-r,2*r,2*r);else if(p)T(String(p.n).split(/\s+/).map(z=>z[0]).slice(0,2).join(''),x,y+10,28,'#d6f5e3','700','center');
       ctx.restore();
-      if(p){const nm=sobren(p);ctx.font=`700 30px ${FD}`;const w=ctx.measureText(nm).width+18;ctx.fillStyle='#08251599';ctx.fillRect(x-w/2,y+r+8,w,36);T(nm,x,y+r+36,30,'#fff','700','center',FD);}}
-    const tl=[E.me?['PONTOS',E.pts.toFixed(0),'original '+E.pts0.toFixed(0)]:null,E.sim?['POSIÇÃO',p1(E.sim.r.pos)+'º',LB()[1]+' '+pc0(E.sim.r.g4)]:null,['NOTA',fmt2(K.Sn),fmtD(K.dS)],['REFORÇOS',String(K.ents.length),fmtV(K.gasto-K.rec)]].filter(Boolean);
-    const tw=(W-120-(tl.length-1)*16)/tl.length;
-    tl.forEach((t,i)=>{const x=60+i*(tw+16),y=1030;ctx.fillStyle='#ffffff14';ctx.fillRect(x,y,tw,140);T(t[0],x+tw/2,y+36,24,'#9fd9b6','700','center',FD);T(t[1],x+tw/2,y+98,60,AC,'700','center',FD);T(t[2],x+tw/2,y+128,22,'#d8efe1','500','center');});
-    const novos=K.ents.map(e=>e.p.n).slice(0,5).join(' · ');if(novos)T('Reforços: '+novos,W/2,1222,26,'#ffffff','600','center');
-    T('@1921riuler',W/2,1282,24,'#d8efe1','700','center');T('Notas ajustadas pela liga (dados Sofascore) · estimativa, não previsão',W/2,1314,19,'#8fc4a4','500','center');
-    ctx.save();ctx.translate(W/2,H/2);ctx.rotate(-Math.PI/7);ctx.fillStyle='rgba(255,255,255,.12)';ctx.textAlign='center';
-    for(let yy=-H;yy<=H;yy+=150)for(let xx=-W;xx<=W;xx+=330){const ox=xx+(Math.round(yy/150)%2?165:0);ctx.font=`700 30px ${FD}`;ctx.fillText('@1921riuler',ox,yy);}
-    ctx.restore();
+      if(p){const sc=scorePr(p),nm=sobren(p),st=sc==null?'':' '+sc.toFixed(0);ctx.font=`700 26px ${FD}`;const wn=ctx.measureText(nm).width,ws=ctx.measureText(st).width,w=wn+ws+16;
+        ctx.fillStyle='#082515cc';ctx.fillRect(x-w/2,y+r+5,w,32);T(nm,x-w/2+8,y+r+30,26,'#fff','700','left',FD);if(st)T(st,x-w/2+8+wn,y+r+30,26,AC,'700','left',FD);}}
+    const sc=scoreTime(MNT.SL.map(s=>MNT.xi[s.k]&&MNT.xi[s.k].p).filter(Boolean)),sc0=scoreTime(MNT.SL.map(s=>MNT.base[s.k]).filter(Boolean));
+    const tl=[E.me?['PONTOS',E.pts.toFixed(0),'original '+E.pts0.toFixed(0)]:null,E.sim?['POSIÇÃO MÉDIA',p1(E.sim.r.pos)+'º','em 38 jogos']:null,['SCORE DO TIME',sc==null?'—':sc.toFixed(0),sc0==null?'de 0 a 100':'original '+sc0.toFixed(0)],['REFORÇOS',String(K.ents.length),fmtV(K.gasto-K.rec)]].filter(Boolean);
+    const tw=(W-120-(tl.length-1)*12)/tl.length;
+    tl.forEach((t,i)=>{const x=60+i*(tw+12),y=884;ctx.fillStyle='#ffffff14';ctx.fillRect(x,y,tw,108);T(t[0],x+tw/2,y+28,21,'#9fd9b6','700','center',FD);T(t[1],x+tw/2,y+76,48,AC,'700','center',FD);T(t[2],x+tw/2,y+100,18,'#d8efe1','500','center');});
+    // probabilidades por competição, com o logo de cada uma
+    const comps=[];
+    if(E.sim)comps.push({logo:MNT.liga==='bra'?'comp/bra.png':null,nome:MNT.liga==='bra'?'BRASILEIRÃO':String((LCFG[MNT.liga]||{}).nome||'LIGA').toUpperCase(),v:LB().map((l,i)=>[l,E.sim.r[['t1','g4','g6','z4'][i]]])});
+    const ci=copClube();
+    if(ci!==undefined&&CPA.base){const V=copVar(ci,copDelta(E)),lib=V.lib[ci],sud=V.sud[ci];
+      if(CPA.base.lib[ci][0]>0.001)comps.push({logo:'comp/lib.webp',nome:'LIBERTADORES',v:[['Oitavas',lib[1]],['Semifinal',lib[3]],['Final',lib[4]],['Título',lib[5]]]});
+      if(sud[6]>=0.005)comps.push({logo:'comp/sul.webp',nome:'SUL-AMERICANA',v:[['Oitavas',sud[2]],['Semifinal',sud[4]],['Final',sud[5]],['Título',sud[6]]]});}
+    let y=1004;
+    for(const c of comps){
+      ctx.fillStyle='#ffffff14';ctx.fillRect(60,y,W-120,84);ctx.fillStyle='#fff';ctx.fillRect(68,y+6,76,72);
+      const lg_=c.logo?await imgDe(c.logo):null;if(lg_)cabe(lg_,72,y+9,68,66);
+      T(c.nome,162,y+50,28,'#fff','700','left',FD,190);
+      const cw=(W-60-370)/c.v.length;
+      c.v.forEach(([l,v],i)=>{const x=370+i*cw+cw/2;T(pc0(v),x,y+46,40,AC,'700','center',FD);T(l,x,y+70,17,'#d8efe1','500','center',FN,cw-6);});
+      y+=90;
+    }
+    const novos=K.ents.map(e=>e.p.n).slice(0,4).join(' · ');if(novos)T('Reforços: '+novos,W/2,1296,23,'#ffffff','600','center',FN,W-120);
+    T('@1921riuler · score pelas estatísticas de jogo · estimativa, não previsão',W/2,1330,19,'#8fc4a4','600','center');
     $('#ov-s').textContent='';
   }catch(e){$('#ov-s').textContent='Erro ao montar: '+e.message;}
   $('#ov-b').onclick=()=>cv.toBlob(async bl=>{if(!bl)return;const nome='meu_'+norm(MNT.clube).replace(/[^\w]+/g,'_')+'_2027.png';try{if(DL)await DL.save({filename:nome,data:bl});else{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nome;document.body.appendChild(a);a.click();a.remove();}$('#ov-s').textContent='Imagem salva.';}catch(e){$('#ov-s').textContent='Não salvou.';}},'image/png');
